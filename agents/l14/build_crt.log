@@ -1,0 +1,46 @@
+⚠ [2122/2127] Replayed Erdos883.Sieve
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.Field.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.GCD.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2123/2127] Ran Erdos883.Sieve:irArts
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.Field.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.GCD.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2126/2127] Built Erdos883.AsymCRT (558s)
+warning: Erdos883/AsymCRT.lean:731:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/AsymCRT.lean:731:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/AsymCRT.lean:732:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/AsymCRT.lean:732:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Build completed successfully (2127 jobs).
+
+real	9m20.497s
+user	8m15.493s
+sys	0m19.389s

@@ -1,0 +1,259 @@
+⚠ [1921/2283] Replayed Erdos883.Imports
+warning: Erdos883/Imports.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Data.Nat.GCD.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1922/2283] Ran Erdos883.Imports:irArts
+warning: Erdos883/Imports.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Data.Nat.GCD.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1959/2283] Replayed Erdos883.Imports2
+warning: Erdos883/Imports2.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Logic.Equiv.Fin.Rotate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.List.GetD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.List.Nodup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1960/2283] Ran Erdos883.Imports2:irArts
+warning: Erdos883/Imports2.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Piecewise` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Logic.Equiv.Fin.Rotate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.List.GetD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Imports2.lean: imports `Mathlib.Data.List.Nodup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1963/2283] Replayed Erdos883.TheoremP
+warning: Erdos883/TheoremP.lean:30:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/TheoremP.lean:34:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2009/2283] Replayed Erdos883.Lists
+warning: Erdos883/Lists.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Lists.lean: imports `Mathlib.Algebra.Order.Ring.Cast` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Lists.lean: imports `Mathlib.Data.Nat.Cast.Order.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Lists.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2010/2283] Ran Erdos883.Lists:irArts
+warning: Erdos883/Lists.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Lists.lean: imports `Mathlib.Algebra.Order.Ring.Cast` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Lists.lean: imports `Mathlib.Data.Nat.Cast.Order.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Lists.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2015/2283] Replayed Erdos883.LemmaG
+warning: Erdos883/LemmaG.lean: imports `Mathlib.Combinatorics.Hall.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2016/2283] Ran Erdos883.LemmaG:irArts
+warning: Erdos883/LemmaG.lean: imports `Mathlib.Combinatorics.Hall.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2029/2283] Replayed Erdos883.Domination
+warning: Erdos883/Domination.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2030/2283] Ran Erdos883.Domination:irArts
+warning: Erdos883/Domination.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2161/2283] Replayed Erdos883.Sieve
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.Field.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.GCD.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2162/2283] Ran Erdos883.Sieve:irArts
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.PrimeFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.Field.Rat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Order.Interval.Finset.Nat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/Sieve.lean: imports `Mathlib.Data.Nat.GCD.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2199/2283] Replayed Erdos883.TreeCert2
+warning: Erdos883/TreeCert2.lean:83:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/TreeCert2.lean:83:36: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/TreeCert2.lean:84:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/TreeCert2.lean:84:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2357/2461] Replayed Erdos883.TreeCert3
+warning: Erdos883/TreeCert3.lean:114:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2539/2563] Replayed Erdos883.TreeCert4
+warning: Erdos883/TreeCert4.lean:224:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/TreeCert4.lean:253:71: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2543/2563] Replayed Erdos883.TreeCert4b
+warning: Erdos883/TreeCert4b.lean:103:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2545/2563] Replayed Erdos883.TreeCert4c
+warning: Erdos883/TreeCert4c.lean:155:4: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [2653/2887] Replayed Erdos883.CnBasic
+warning: Erdos883/CnBasic.lean: imports `Mathlib.Combinatorics.Hall.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2654/2887] Ran Erdos883.CnBasic:irArts
+warning: Erdos883/CnBasic.lean: imports `Mathlib.Combinatorics.Hall.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2655/2887] Replayed Erdos883.CnModel
+warning: Erdos883/CnModel.lean:259:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/CnModel.lean:259:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/CnModel.lean:259:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/CnModel.lean:261:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/CnModel.lean:261:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/CnModel.lean:261:40: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/CnModel.lean:264:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/CnModel.lean:264:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/CnModel.lean:264:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/CnModel.lean:275:72: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/CnModel.lean:276:54: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2657/2887] Replayed Erdos883.CnShapes
+warning: Erdos883/CnShapes.lean:81:40: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos883/CnShapes.lean:93:21: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos883/CnShapes.lean:293:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [2659/2887] Replayed Erdos883.CnCheck
+warning: Erdos883/CnCheck.lean:327:56: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos883/CnCheck.lean:327:69: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Erdos883/CnCheck.lean:370:15: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true_eq, pU] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos883/CnCheck.lean:370:33: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true, pU] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos883/CnCheck.lean:379:15: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true_eq, pT] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos883/CnCheck.lean:379:33: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true, pT] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3733/3749] Replayed Erdos883.CnTab2
+warning: Erdos883/CnTab2.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Erdos883/CnTab2.lean:143:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/CnTab2.lean:144:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/CnTab2.lean:215:30: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3734/3749] Ran Erdos883.CnTab2:irArts
+warning: Erdos883/CnTab2.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3847/4137] Replayed Erdos883.CnCheck3
+warning: Erdos883/CnCheck3.lean:54:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Erdos883/CnCheck3.lean:57:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Erdos883/CnCheck3.lean:105:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [4506/4507] Built Erdos883.Main (3.0s)
+Build completed successfully (4507 jobs).

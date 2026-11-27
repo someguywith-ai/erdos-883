@@ -1,0 +1,65 @@
+def Erdos883.MainConjectureUpTo : ℕ → Prop :=
+fun N =>
+  ∀ n ≤ N, ∀ A ⊆ Finset.Icc 1 n, Erdos883.f n < A.card → ∀ (m : ℕ), 1 ≤ m → m ≤ n / 6 → Erdos883.HasCycle A (2 * m + 1)
+def Erdos883.HasCycle : Finset ℕ → ℕ → Prop :=
+fun A k => ∃ c, Function.Injective c ∧ (∀ (i : Fin k), c i ∈ A) ∧ ∀ (i : Fin k), (c i).Coprime (c ((finRotate k) i))
+def Erdos883.f : ℕ → ℕ :=
+fun n => n / 2 + n / 3 - n / 6
+Erdos883.erdos883_proved : ∀ (n : ℕ) (A : Finset ℕ) (m : ℕ),
+  A ⊆ Finset.Icc 1 n → Erdos883.f n < A.card → 1 ≤ m → m ≤ n / 6 → n ≤ 1700 ∨ m = 1 → Erdos883.HasCycle A (2 * m + 1)
+Erdos883.MainConjectureUpTo defined in Erdos883.Defs
+Erdos883.MainConjectureAt defined in Erdos883.Defs
+Erdos883.HasCycle defined in Erdos883.Defs
+Erdos883.f defined in Erdos883.Defs
+Erdos883.MainConjecture defined in Erdos883.Defs
+Erdos883.Cn.mainConjectureUpTo_1700 defined in Erdos883.CnMain
+Erdos883.CnP.mainConjectureUpTo_P800 defined in Erdos883.CnPMain
+Erdos883.erdos883_proved defined in Erdos883.Main
+Erdos883.erdos883_upTo_1700 defined in Erdos883.Main
+constants named like canonical defs under Erdos883: [Erdos883.MainConjectureUpTo,
+ Erdos883.units,
+ Erdos883.HasCycle,
+ Erdos883.MainConjecture,
+ Erdos883.MainConjectureAt,
+ Erdos883.coprimeAdj,
+ Erdos883.f]
+Erdos883.Cn.mainConjectureUpTo_1700: type syntactically == canonical MainConjectureUpTo 1700: true; type = Erdos883.MainConjectureUpTo
+  1700
+Erdos883.erdos883_upTo_1700: type syntactically == canonical MainConjectureUpTo 1700: true; type = Erdos883.MainConjectureUpTo
+  1700
+Erdos883.CnP.mainConjectureUpTo_P800: type syntactically == canonical MainConjectureUpTo 800: true; type = Erdos883.MainConjectureUpTo
+  800
+Erdos883.Cn.mainConjectureUpTo_600: type syntactically == canonical MainConjectureUpTo 600: true; type = Erdos883.MainConjectureUpTo
+  600
+'Erdos883.Cn.mainConjectureUpTo_1700' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.erdos883_upTo_1700' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.erdos883_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.mainConjectureUpTo_P800' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.leaf2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.chkM_of_chkM2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.primeB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.mem_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.hc_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.h1_ofF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.h2_ofF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.h3_ofF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.h4_ofF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.h5_ofF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.validB_of_validB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.swarGood_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.leaf3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.chkT3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.statement_one_m3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.statement_of_parts3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.N1698.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.Cn.N1691.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.cnCheckP_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.leafP_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.leafG_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.boxOK_of_chkG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.statement_of_boxOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.rhoAB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.checkLo_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.G0797.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.CnP.I0605.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit=0 peakRSS=29875MB peakAnon=2982MB]

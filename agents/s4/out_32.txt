@@ -1,0 +1,6 @@
+n=32 N=11 bud=10 m=1: none nodes=286
+n=32 N=11 bud=10 m=2: none nodes=578
+n=32 N=11 bud=10 m=3: none nodes=1993
+n=32 N=11 bud=10 m=4: none nodes=8278
+n=32 N=11 bud=10 m=5: none nodes=29135
+wall_seconds=0

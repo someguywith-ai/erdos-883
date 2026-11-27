@@ -1,0 +1,6 @@
+plateau 0 n tested 40 evals 656 first n 81578 min gap over tests (5.056222083333333, 81578, '3/5,0,19/20')
+plateau 1 n tested 40 evals 374 first n 187891 min gap over tests (1534.6521596428572, 187891, '11/20,0,19/20')
+plateau 2 n tested 40 evals 374 first n 1113959 min gap over tests (11458.626110511696, 1113959, '11/20,0,19/20')
+plateau 3 n tested 40 evals 591 first n 1616615 min gap over tests (17102.49030138889, 1616615, '11/20,0,19/20')
+plateau 4 n tested 40 evals 320 first n 7159295 min gap over tests (78481.12599742063, 7159295, '7/10,0,19/20')
+decreases vs first-n gap (per box, per model): 0

@@ -1,0 +1,6 @@
+negative control OK, rejected: while replaying declaration 'bogus':
+(kernel) declaration type mismatch, 'bogus' has type
+  4 = 4
+but it is expected to have type
+  4 = 5
+[exit=0 peakRSS=10181MB peakAnon=615MB]

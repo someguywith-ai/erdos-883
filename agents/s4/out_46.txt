@@ -1,0 +1,8 @@
+n=46 N=15 bud=14 m=1: none nodes=680
+n=46 N=15 bud=14 m=2: none nodes=1788
+n=46 N=15 bud=14 m=3: none nodes=9339
+n=46 N=15 bud=14 m=4: none nodes=49477
+n=46 N=15 bud=14 m=5: none nodes=212493
+n=46 N=15 bud=14 m=6: none nodes=784600
+n=46 N=15 bud=14 m=7: none nodes=2438511
+wall_seconds=7

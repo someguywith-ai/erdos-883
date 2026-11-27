@@ -1,0 +1,65 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\small,align=center},
+  box/.style={draw,rounded corners=2pt,thick,minimum height=1.3cm,inner sep=3pt},
+  wide/.style={box,text width=3.6cm},
+  nar/.style={box,text width=2.05cm},
+  hand/.style={fill=green!12,draw=cHand},
+  exact/.style={fill=blue!10,draw=cExact},
+  ia/.style={fill=violet!12,draw=cIA},
+  num/.style={fill=orange!18,draw=cNum},
+  xc/.style={fill=gray!10,draw=gray,dashed},
+  ar/.style={-{Stealth[length=2.4mm]},thick,gray!65!black}]
+% ---------------- row 0: foundations
+\node[wide,hand]  (F1) at (2.4,0)  {\textbf{F1}\\ classes, $f(n)=n-N$,\\ length identity,\\ cycle assembly};
+\node[wide,hand]  (F2) at (7.6,0)  {\textbf{F2}\\ Lemma G, shift,\\ interleave, last-element,\\ Lemma X, rank dom.};
+\node[wide,hand]  (F3) at (12.8,0) {\textbf{F3}\\ pool counts (Möbius),\\ $W_2(n)$, $e(n)=2^{W_2}$};
+\node[wide,ia]    (F4) at (18.4,0) {\textbf{F4}\\ Rankin constants (IA),\\ CRT $C=799$,\\ Lemma C (inherited)};
+% ---------------- row 1
+\node[nar,hand]  (WL)  at (1.2,-3.8)  {\textbf{N1}\\ Window\\ Lemma};
+\node[nar,exact] (EX)  at (3.6,-3.8)  {\textbf{N2}\\ exhaustive\\ $n\le53$\\ (S4 audit)};
+\node[nar,hand]  (CD)  at (6.0,-3.8)  {\textbf{N3}\\ $C(n)\Rightarrow$\\ theorem\\ (P2; Q1)};
+\node[nar,hand]  (DOM) at (8.5,-3.8)  {\textbf{N4}\\ domination,\\ defect\\ existence};
+\node[nar,num]   (CELL) at (11.0,-3.8) {\textbf{N5}\\ Cell Lemma,\\ general $M$\\ (inherited)};
+\node[nar,hand]  (S1)  at (15.6,-3.8) {\textbf{N6}\\ S1 small $\kappa$\\ $n\ge24{,}089$\\ (O1 audit)};
+\node[nar,num]   (ST)  at (18.0,-3.8) {\textbf{N7}\\ O3 strip\\ $n\ge46{,}440$\\ (unaudited)};
+\node[nar,num]   (Z2)  at (20.4,-3.8) {\textbf{N8}\\ O3 $Z_2$\\ $n\ge P_7$\\ (unaudited)};
+% ---------------- row 2
+\node[nar,hand]  (TP)  at (1.2,-7.4)  {\textbf{N9}\\ Theorem P\\ triangle\\ $m=1$};
+\node[nar,exact] (CR)  at (5.4,-7.4)  {\textbf{N10}\\ $C(n)$ passes\\ $6\le n\le$\\ $140{,}316$};
+\node[nar,xc]    (O4)  at (8.0,-7.4)  {\textbf{N11}\\ O4 M-pipeline\\ (cross-check)};
+\node[nar,exact] (P1)  at (10.6,-7.4) {\textbf{N12}\\ P1 certificate\\ $81{,}578$\\ (Q2 rerun)};
+\node[nar,hand]  (UL)  at (13.2,-7.4) {\textbf{N13}\\ Uniform\\ Lemma + 5\\ plateau runs};
+\node[nar,num]   (RES) at (20.4,-7.4) {\textbf{N14}\\ RES $=16$,\\ box cover};
+% ---------------- row 3
+\node[box,very thick,fill=yellow!20,text width=5.2cm,minimum height=1.5cm] (main) at (10.4,-11.2) {\large\textbf{Main theorem}\\ all $n\ge6$, $m\le\lfloor n/6\rfloor$\\ (conditional)};
+% ---------------- edges
+\draw[ar] (F1.south) -- (EX.north);
+\draw[ar] (F1.south) -- (CD.north);
+\draw[ar] (F2.south) -- (CD.north);
+\draw[ar] (F2.south) -- (DOM.north);
+\draw[ar] (F2.south) -- (CELL.north);
+\draw[ar] (F2.south) -- (S1.north);
+\draw[ar] (F3.south) -- (CD.north);
+\draw[ar] (F3.south) -- (DOM.north);
+\draw[ar] (F4.south) -- (DOM.north);
+\draw[ar] (F4.south) -- (S1.north);
+\draw[ar] (F4.south) -- (ST.north);
+\draw[ar] (F4.south) -- (Z2.north);
+\draw[ar] (WL.south) -- (TP.north);
+\draw[ar] (CD.south) -- (CR.north);
+\draw[ar,dashed] (O4.west) -- (CR.east);
+\draw[ar] (DOM.south) -- (P1.north);
+\draw[ar] (CELL.south) -- (P1.north);
+\draw[ar] (CELL.south) -- (UL.north);
+\draw[ar] (P1.east) -- (UL.west);
+\draw[ar] (RES.west) -- (UL.east);
+\draw[ar] (RES.north) -- (Z2.south);
+\draw[ar] (TP.south) |- ([yshift=-3mm]main.west);
+\draw[ar] (EX.south) |- ([yshift=3mm]main.west);
+\draw[ar] (CR.south) -- (main.north west);
+\draw[ar] (UL.south) -- (main.north east);
+\draw[ar] (S1.south) |- ([yshift=4mm]main.east);
+\draw[ar] (ST.south) |- (main.east);
+\draw[ar] (Z2.east) -- ++(0.6,0) |- ([yshift=-4mm]main.east);
+\end{tikzpicture}}

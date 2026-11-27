@@ -1,0 +1,2952 @@
+\documentclass[11pt,a4paper]{article}
+
+%===================================================================
+% Packages
+%===================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[parfill]{parskip}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,width=0.92\textwidth}
+
+\setlength{\jot}{8pt}
+\setlist{itemsep=0.55em,topsep=0.6em}
+\setlength{\LTpre}{1em}
+\setlength{\LTpost}{1em}
+\emergencystretch=3em
+\makeatletter\def\verbatim@font{\small\ttfamily}\makeatother
+
+% generous display spacing
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{15pt plus 3pt minus 3pt}%
+  \setlength{\belowdisplayskip}{15pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{13pt plus 3pt}%
+  \setlength{\belowdisplayshortskip}{13pt plus 3pt minus 3pt}%
+}
+
+%===================================================================
+% Theorem environments
+%===================================================================
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% a proof environment for sketches, clearly labelled
+\newenvironment{sketch}[1]{\begin{proof}[\textcolor{cSk}{Proof sketch --- see #1}]}{\end{proof}}
+
+%===================================================================
+% Macros
+%===================================================================
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cert}{\operatorname{cert}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Mass}{\operatorname{Mass}}
+\newcommand{\IL}{\operatorname{IL}}
+\newcommand{\RUNS}{\mathrm{RUNS}}
+\newcommand{\RES}{\mathrm{RES}}
+\newcommand{\THR}{\mathrm{THR}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\Tb}{\mathsf T}
+\newcommand{\Eb}{\mathsf E}
+\newcommand{\Sb}{\mathsf S}
+\newcommand{\Ub}{\mathsf U}
+\newcommand{\LB}{\mathrm{LB}}
+\definecolor{cLean}{RGB}{0,90,170}
+\definecolor{cHand}{RGB}{0,110,40}
+\definecolor{cSk}{RGB}{190,90,0}
+\definecolor{cExact}{RGB}{110,40,150}
+\newcommand{\LEAN}{\textcolor{cLean}{\textsc{Lean-checked}}}
+\newcommand{\HAND}{\textcolor{cHand}{\textsc{proved by hand}}}
+\newcommand{\EXACT}{\textcolor{cExact}{\textsc{exact computation}}}
+\newcommand{\SKETCH}{\textcolor{cSk}{\textsc{proof sketch in this text}}}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\makeatletter\def\UrlBreaks{\do\/\do\_\do\.\do\-}\makeatother
+\Urlmuskip=0mu plus 1mu
+
+\title{\bfseries Odd cycles in the coprime graph above the bipartite threshold\\[0.5em]
+\Large A complete argument for Erd\H{o}s Problem \#883, Question~1\\[0.7em]
+\large\mdseries Lean-verified for $n\le 4800$ and for triangles; computer-assisted hand proof for $n\ge 4801$\\[0.3em]
+\large\mdseries\itshape Review-ready draft --- not yet independently refereed}
+\author{Erd\H{o}s \#883 working group\\[0.2em]
+\small (consolidated manuscript, agent W1; sources in \texttt{/home/user/erdos883})}
+\date{23 November 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+For a finite set $A$ of positive integers, the \emph{coprime graph} $G(A)$ has vertex set $A$, two vertices being adjacent when they are coprime.
+Let
+\[
+f(n)=\Big\lfloor\frac n2\Big\rfloor+\Big\lfloor\frac n3\Big\rfloor-\Big\lfloor\frac n6\Big\rfloor ,
+\]
+the number of integers in $[1,n]$ divisible by $2$ or $3$.
+Erd\H{o}s asked (Problem \#883, Question~1) whether every $A\subseteq[1,n]$ with $|A|>f(n)$ has an odd cycle $C_{2m+1}$ in $G(A)$ for \emph{every} $1\le m\le n/6$.
+This manuscript collects, in one place and with full proofs where they exist, an argument that the answer is yes for every $n$.
+
+\medskip
+\noindent
+The argument has three parts.
+(i) For $n\le 4800$ (all $m$), and for $m=1$ (all $n$), the statement is \emph{proved in Lean~4}; the proof is kernel-checked with \texttt{decide +kernel} and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+(ii) For $4801\le n\le 81{,}578$ an \emph{interval-exact} box certificate, evaluated once on each of seven intervals in exact rational arithmetic, proves the statement relative to a set of hand-proved lemmas.
+(iii) For $n\ge 81{,}578$ an asymptotic certificate (CRT model with Rankin-type tail bounds), a uniform monotonicity lemma over five plateaus of $n$, and a boundary argument prove the statement relative to the same lemmas and a few further ones.
+
+\medskip
+\noindent
+\textbf{Status.} Parts (ii) and (iii) are \emph{not} machine-checked.
+Every lemma they use has been written out and audited by at least one agent other than its author, but all authors and auditors are AI agents working in one framework, and no human referee has read the argument.
+Where a source contains only a sketch, this text says so explicitly.
+The result should be regarded as a complete, computer-assisted proposal awaiting independent expert review, not as an established theorem.
+\end{abstract}
+
+\vspace{1.2em}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{9.5cm}@{}}
+\toprule
+\textbf{Label} & \textbf{Meaning}\\
+\midrule
+\LEAN & formally proved in Lean~4, kernel-checked, standard axioms only\\
+\HAND & complete proof written in this manuscript (not formalised)\\
+\EXACT & finite computation in integer / rational arithmetic, reproducible\\
+\SKETCH & only a summary is given here; the full argument is in the cited source\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\tableofcontents
+\newpage
+%===================================================================
+\section{Introduction and statement}
+\label{sec:intro}
+%===================================================================
+
+\subsection{The problem}
+
+For $A\subseteq[n]:=\{1,2,\dots,n\}$ the \emph{coprime graph} $G(A)$ has vertex set $A$, and two distinct vertices $a,b$ are adjacent exactly when $\gcd(a,b)=1$.
+
+The set $A_0$ of integers in $[n]$ that are divisible by $2$ or by $3$ has, by inclusion--exclusion,
+\[
+|A_0| \;=\; f(n) \;=\; \Big\lfloor \frac n2\Big\rfloor+\Big\lfloor\frac n3\Big\rfloor-\Big\lfloor\frac n6\Big\rfloor
+\]
+elements.
+Its coprime graph is bipartite: two even numbers are never coprime, two multiples of $3$ are never coprime, so every edge of $G(A_0)$ joins an even number that is not a multiple of $3$ to an odd multiple of $3$.
+Hence $G(A_0)$ has no odd cycle at all, and $f(n)$ is the natural threshold for odd cycles.
+
+\medskip
+Erd\H{o}s Problem \#883, Question~1 (as quoted by secondary sources) asks:
+
+\begin{quote}
+\emph{If $A\subseteq[n]$ and $|A|>f(n)$, must $G(A)$ contain every odd cycle of length at most $n/3+1$?}
+\end{quote}
+
+An odd length $2m+1$ satisfies $2m+1\le n/3+1$ exactly when $m\le n/6$, that is, $m\le\lfloor n/6\rfloor$.
+
+\begin{theorem}[Main Theorem]
+\label{thm:main}
+Let $n\ge1$ and let $A\subseteq[n]$ with $|A|>f(n)$.
+Then $G(A)$ contains a cycle $C_{2m+1}$ for every integer $m$ with $1\le m\le\lfloor n/6\rfloor$.
+\end{theorem}
+
+For $n\le5$ the statement is vacuous, because $\lfloor n/6\rfloor=0$.
+The status of the proof is described in Section~\ref{sec:status}; in short, it is formally verified for $n\le4800$ and for $m=1$, and it is a computer-assisted hand proof for $n\ge4801$.
+
+\begin{remark}[Sharpness]
+The bound $|A|>f(n)$ cannot be lowered: $A_0$ has $f(n)$ elements and no odd cycle.
+An integer linear program confirmed that $f(n)$ is exactly the largest size of a subset of $[n]$ with bipartite coprime graph for $3\le n\le60$ (agent T4); this is not needed for the theorem.
+\end{remark}
+
+\subsection{Prior work and literature status}
+
+\begin{itemize}
+\item \textbf{Erd\H{o}s and S\'ark\"ozy} (\emph{On cycles in the coprime graph of integers}, Electron.\ J.\ Combin.\ \textbf{4}(2) (1997), \#R8) proved that $|A|>f(n)$ forces all odd cycles of length up to $cn$ for some small absolute constant $c>0$.
+The question of the full range $2m+1\le n/3+1$ was left open.
+We could not obtain the paper itself (the publisher's site is blocked in our sandbox), so we do not use or compare with their method.
+\item \textbf{Triangles.} The case $m=1$ is a special case of a 1962 conjecture of Erd\H{o}s on pairwise coprime $(k+1)$-sets; Choi (Trans.\ Amer.\ Math.\ Soc.\ \textbf{183} (1973)) states that the cases $k=1,2$ are known.
+We could not trace a primary source, so we give our own proof (Theorem~\ref{thm:P}), which is also formalised in Lean.
+\item \textbf{Status of the problem.} The canonical page \url{https://www.erdosproblems.com/883} could not be fetched from our sandbox.
+Secondary sources (a snapshot of T.~Tao's \texttt{erdosproblems} problem list to 30 June 2026, and a third-party mirror seen through search snippets) list Question~1 as \textbf{open}.
+\item \textbf{Other claims.} Several unrefereed claims of a complete solution exist: a Lean/Zenodo project ``creelie/erdos-sar'', a computer-assisted project ``wizardscurtain/erdos-883-ordered-weight-proof'', and prize-submission pull requests.
+\textbf{We have not examined any of them} and make no claim of priority or novelty.
+\end{itemize}
+
+All literature information is second-hand and must be re-checked before any public claim is made.
+
+\subsection{Honest status of the argument}
+\label{sec:status}
+
+The proof splits the pairs $(n,m)$ into ranges.
+Table~\ref{tab:status} lists each range, how it is proved, and how strong the guarantee is.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+range & method & guarantee\\
+\midrule
+$m=1$, all $n$ & Window Lemma and pigeonhole (Theorem~\ref{thm:P}) & \LEAN{} and \HAND\\
+$n\le4800$, all $m$ & kernel-checked certificates of a finite criterion $C(n)$, search trees, lift lemmas (Section~\ref{sec:lean}) & \LEAN\\
+$4801\le n\le81{,}578$, $m\ge2$ & interval-exact box certificate on seven intervals (Section~\ref{sec:m1}) & \HAND{} + \EXACT; not formalised\\
+$n\ge81{,}578$, $m\ge2$ & CRT/Rankin certificate, Uniform Lemma over five plateaus, small-$\kappa$, strip, $Z_2$ lemma (Section~\ref{sec:p1}) & \HAND{} + \EXACT; strip and $Z_2$ parts are \SKETCH\\
+boundary instances & explicit cycle (Case K) and reduction (Case R) (Section~\ref{sec:boundary}) & \HAND; also \LEAN{} as a reduction\\
+\bottomrule
+\end{tabular}
+\caption{What is proved how. ``Not formalised'' means that the logic has been written out and audited by AI agents, and the numerical inputs are exact and reproducible, but no proof assistant has checked the argument.}
+\label{tab:status}
+\end{table}
+
+\paragraph{What is machine-checked.}
+The Lean development (\code{lean/Erdos883/}) proves, with no \texttt{sorry} and no \texttt{native\_decide}, the theorems
+\begin{itemize}
+\item \code{erdos883_upTo_4800}: Theorem~\ref{thm:main} for every $n\le4800$ and every $m$;
+\item \code{erdos883_triangle}: Theorem~\ref{thm:main} for $m=1$ and every $n$;
+\item \code{erdos883_proved}: Theorem~\ref{thm:main} whenever $n\le4800$ or $m=1$.
+\end{itemize}
+Their only axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The definitions they refer to were audited for faithfulness three times (audits V1, V2, V3).
+
+\paragraph{What is proved by hand, with exact computation.}
+For $n\ge4801$ and $m\ge2$ the proof is a pen-and-paper argument whose finite part is a computation in exact rational arithmetic: one evaluation of a box inequality per interval of $n$ (seven intervals below $81{,}578$, five plateaus above).
+Each lemma used has been audited by an agent other than its author (audits V4 and V5 for the range $[4801,81578]$; earlier audits O1, Q1, Q2, T6, U1--U4 for the rest).
+Lean contains a \emph{specification} of this part (\code{asymTop_of_remaining'}: four named hypotheses imply the statement for all $n\ge81{,}578$), and some of its ingredients are formalised, but the four hypotheses themselves are not.
+
+\paragraph{What is needed.}
+An independent expert review of Sections~\ref{sec:core}--\ref{sec:boundary}, in particular of the Domination Theorem, the explicit-defect model, the Cell Lemma, the Uniform Lemma, the box cover and its tight-option rule, and the strip and $Z_2$ arguments.
+These are the places where an error would not be caught by any computation in this project.
+
+\subsection{How the proof works}
+
+\paragraph{Common skeleton (Sections~\ref{sec:notation} and~\ref{sec:core}).}
+Write $A$ as the multiples of $2$ or $3$, minus a deleted set, plus a set $U$ of $k\ge1$ integers coprime to $6$.
+An exact length identity (Lemma~\ref{lem:length}) shows that an odd cycle must use an odd number of ``defect'' edges between a unit and an odd multiple of $3$ or between two units.
+We fix explicit cycle shapes with exactly one defect edge.
+All other positions of the cycle are ``demands'': each must be filled by a distinct vertex coprime to its two neighbours.
+Filling them is a system-of-distinct-representatives problem, solved by a sorted Hall condition (Lemma~G).
+To verify Lemma~G one needs lower bounds for the number of candidates of each demand; these come from sieve counts and depend on the arithmetic weight $\rho(x)=\prod_{p\mid x,\,p\ge5}(1-1/p)$ of the two neighbours.
+
+\paragraph{Small $n$ (Section~\ref{sec:lean}).}
+For each $n\le4800$ a finite criterion $C(n)$ covers all adversary parameters by boxes and checks Lemma~G on a pessimistic ``model list'' for each box.
+A verified checker for $C(n)$ is proved sound in Lean, and the certificates are checked by the Lean kernel.
+
+\paragraph{Triangles (Section~\ref{sec:triangle}).}
+Any $5$ of $6$ consecutive integers contain $3$ pairwise coprime ones; a pigeonhole argument over windows of six finishes the proof.
+
+\paragraph{Large $n$ (Sections~\ref{sec:regimes}--\ref{sec:boundary}).}
+For large $n$ the adversary's choices are described by the normalised parameters $\kappa=k/q$, $\rho_T=r/q$, $\mu=m/q$ with $q=n/6$.
+The parameter space is cut into $12{,}180$ boxes of side $1/20$.
+For each box, Lemma~G is verified on a model list whose entries are lower bounds valid for every instance in the box.
+The model needs a lower bound for the distribution of $\rho$ over the units and over the odd multiples of $3$.
+Below $81{,}578$ this distribution is taken \emph{exactly} from the integers in an interval of $n$ (Section~\ref{sec:m1}); above $81{,}578$ it comes from the Chinese Remainder Theorem modulo $\prod_{5\le p\le31}p$ and a Rankin-type tail bound (Section~\ref{sec:p1}).
+Two special regions of parameter space ($\kappa<1/20$, and a diagonal ``strip'') and the instances outside every box (``boundary'') have their own arguments.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},bar/.style={line width=8pt}]
+\draw[-{Stealth[length=3mm]},thick] (0,0) -- (14.2,0) node[right]{$n$};
+\foreach \x/\l in {0.3/6, 3.6/4800, 3.9/{}, 8.4/{81{,}578}, 12.2/{P_7}} {
+  \draw[thick] (\x,0.12) -- (\x,-0.12);
+  \node[below=3pt] at (\x,0) {$\l$};
+}
+\node[below=3pt] at (4.4,0) {$4801$};
+\draw[bar,cLean!55] (0.3,1.1) -- (3.6,1.1);
+\node[above=3pt] at (1.95,1.25) {Lean, all $m$};
+\draw[bar,cHand!45] (3.9,1.1) -- (8.4,1.1);
+\node[above=3pt] at (6.15,1.25) {M1 interval certificate};
+\draw[bar,cHand!70] (8.4,1.1) -- (14.0,1.1);
+\node[above=3pt] at (11.2,1.25) {P1 asymptotic certificate};
+\draw[bar,cSk!45] (12.2,2.15) -- (14.0,2.15);
+\node[left] at (12.1,2.15) {additionally the $Z_2$ lemma};
+\draw[bar,cLean!35] (0.3,3.0) -- (14.0,3.0);
+\node[above=3pt] at (7.1,3.15) {Theorem P (triangles, $m=1$): Lean, every $n$};
+\end{tikzpicture}
+\caption{Coverage of the Main Theorem (schematic, not to scale). Every $n$ lies under exactly one of the three bars of the bottom row; the top bar covers $m=1$ for every $n$. $P_7=37{,}182{,}145$ is the first $n$ at which an integer with $\rho<1/2$ exists.}
+\label{fig:ranges}
+\end{figure}
+
+\paragraph{Reading Figure~\ref{fig:ranges}.}
+The horizontal axis is $n$.
+The bottom row shows the three arguments for $m\ge2$: the Lean proof up to $4800$, agent M1's interval certificate from $4801$ to $81{,}578$, and agent P1's asymptotic certificate from $81{,}578$ on.
+Above $P_7$ the asymptotic certificate needs one more ingredient, the $Z_2$ lemma about vertices with small $\rho$.
+The top bar is the triangle theorem.
+The figure also shows that the two hand-proved ranges meet at $81{,}578$ with no gap.
+
+\subsection{Provenance}
+
+The argument was built by many agents (labelled by letters and numbers such as P1, M1, U3); the chronology, including every correction, is in \code{docs/STATE.md} (Updates 1--55).
+We name the agent responsible for each component so that the source can be found.
+Appendix~\ref{app:audit} summarises the audits, Appendix~\ref{app:errata} lists every erratum and the fix that appears in this text, and Appendix~\ref{app:files} is a file map.
+
+%===================================================================
+\section{Notation and definitions}
+\label{sec:notation}
+%===================================================================
+
+\subsection{The four residue classes}
+
+Partition $[n]$ by residues modulo $6$:
+
+\begin{itemize}
+\item $\Tb=\{x\le n:\ x\equiv 3 \pmod 6\}$, the odd multiples of $3$;
+\item $\Eb=\{x\le n:\ x\equiv 2,4\pmod 6\}$, the even numbers not divisible by $3$;
+\item $\Sb=\{x\le n:\ x\equiv 0\pmod 6\}$, the multiples of $6$;
+\item $\Ub=\{x\le n:\ \gcd(x,6)=1\}$, the \emph{units}.
+\end{itemize}
+
+We write $q=n/6$ (a real number), $N=|\Ub|$, $N_T=|\Tb|$, $N_E=|\Eb|$, and $A_0=\Tb\cup\Eb\cup\Sb$.
+
+\begin{lemma}[Class sizes; \HAND, \LEAN]
+\label{lem:sizes}
+Write $n=6a+b$ with $0\le b\le5$.
+Then
+\[
+|\Ub|=2a+[b\ge1]+[b\ge5],\qquad |\Tb|=a+[b\ge3]=\Big\lfloor\frac{n+3}{6}\Big\rfloor,\qquad f(n)=n-|\Ub| .
+\]
+In particular $|\Tb|\le q+\tfrac12$ and $|\Ub|\le 2q+\tfrac23$.
+\end{lemma}
+
+\begin{proof}
+Each block $\{6j+1,\dots,6j+6\}$ contains exactly two units, $6j+1$ and $6j+5$, and one element $6j+3$ of $\Tb$.
+The partial block $\{6a+1,\dots,6a+b\}$ contains the unit $6a+1$ iff $b\ge1$, the unit $6a+5$ iff $b\ge5$, and $6a+3$ iff $b\ge3$.
+Finally $A_0$ is the complement of $\Ub$ in $[n]$, and $|A_0|=f(n)$ by inclusion--exclusion.
+The two inequalities follow by checking the six residues $b$.
+\end{proof}
+
+\begin{lemma}[Possible edges; \HAND]
+\label{lem:classes}
+In any coprime graph on a subset of $[n]$:
+\begin{enumerate}[label=(\alph*)]
+\item there are no edges inside $\Eb$, inside $\Tb$, inside $\Sb$, between $\Eb$ and $\Sb$, or between $\Tb$ and $\Sb$;
+\item consequently the only possible edge types are $\Eb\Tb$, $\Eb\Ub$, $\Tb\Ub$, $\Sb\Ub$ and $\Ub\Ub$;
+\item $G(A_0)$ is bipartite, with parts $\Eb\cup\Sb$ and $\Tb$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Two elements of $\Eb\cup\Sb$ are both even; two elements of $\Tb\cup\Sb$ are both divisible by $3$.
+Parts (b) and (c) follow from (a).
+\end{proof}
+
+So an odd cycle must contain at least one unit, and the units are the only class with edges to all other classes and among themselves.
+
+\subsection{Reduction to \texorpdfstring{$|A|=f(n)+1$}{|A|=f(n)+1} and the parameters}
+
+Containing $C_{2m+1}$ is monotone: if $A''\subseteq A$ and $G(A'')$ has a cycle, so does $G(A)$.
+Hence it suffices to prove the Main Theorem for $|A|=f(n)+1$.
+Since $f(n)=n-N$, the complement $[n]\setminus A$ then has exactly $N-1$ elements.
+
+Write
+\[
+U=A\cap\Ub,\qquad k=|U| .
+\]
+Let $D_T=\Tb\setminus A$, $D_E=\Eb\setminus A$, $D_S=\Sb\setminus A$ be the deleted elements of the three non-unit classes, and put
+\[
+r=|D_T|,\qquad D=|D_E|+|D_S| .
+\]
+We use the same letter $D$ for the set $D_E\cup D_S$ when no confusion is possible.
+The surviving parts of the classes are $T_A=\Tb\setminus D_T$, $E_A=\Eb\setminus D_E$ and $S_A=\Sb\setminus D_S$.
+
+\begin{lemma}[Budget identity; \HAND, \LEAN]
+\label{lem:budget}
+If $|A|=f(n)+1$, then
+\[
+k \;=\; r+D+1 .
+\]
+In particular $k\ge1$ and $r\le k-1$.
+\end{lemma}
+
+\begin{proof}
+$A$ is the disjoint union of $T_A$, $E_A$, $S_A$ and $U$, so
+\[
+f(n)+1=|A|=(|\Tb|-r)+(|\Eb|+|\Sb|-D)+k=f(n)-r-D+k .
+\qedhere
+\]
+\end{proof}
+
+For the large-$n$ part we use the normalised parameters
+\[
+\kappa=\frac kq\in(0,\,2+\tfrac1q],\qquad \rho_T=\frac rq\in[0,\,1+\tfrac1{2q}],\qquad \mu=\frac mq\in(0,1],\qquad \delta=\frac Dq .
+\]
+
+\subsection{The arithmetic weight \texorpdfstring{$\rho$}{rho} and ranks}
+
+For a positive integer $x$ put
+\[
+\rho(x)=\prod_{p\mid x,\ p\ge5}\Big(1-\frac1p\Big).
+\]
+For squarefree $g$ coprime to $6$, $\rho(g)$ is the density of integers coprime to $g$.
+We call a vertex \emph{light} if $\rho$ is large (it has few small prime factors) and \emph{heavy} if $\rho$ is small.
+Within $\Ub$ and within $\Tb$ we order the elements by the key $(\rho(x),x)$ and call the position in this order the \emph{rank}; rank $1$ is the heaviest element.
+
+\begin{lemma}[Small $\rho$ is rare; \HAND]
+\label{lem:P7}
+If $\rho(x)<1/2$ then $x$ has at least $7$ distinct prime factors $\ge5$, so $x\ge P_7:=5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23=37{,}182{,}145$.
+If $x$ has at most $6$ distinct prime factors $\ge5$, then
+\[
+\rho(x)\ \ge\ \tfrac45\cdot\tfrac67\cdot\tfrac{10}{11}\cdot\tfrac{12}{13}\cdot\tfrac{16}{17}\cdot\tfrac{18}{19}\ =\ 0.51307\ldots
+\]
+\end{lemma}
+
+\begin{proof}
+$\rho(x)$ is smallest, for a given number of prime factors $\ge5$, when these are the smallest such primes.
+The product over the first six primes $\ge5$ is $0.51307\ldots>1/2$, and over the first seven it is $0.4908\ldots<1/2$.
+\end{proof}
+
+So for $n<P_7$ every integer in $[n]$ has $\rho>1/2$; this is used repeatedly.
+
+\subsection{The length identity}
+
+\begin{lemma}[Exact length identity; \HAND, \LEAN]
+\label{lem:length}
+Let $C$ be a cycle in a coprime graph on a subset of $[n]$.
+Let $t$ and $j$ be the numbers of vertices of $C$ in $\Tb$ and in $\Ub$, and let $\varepsilon_{XY}$ be the number of edges of $C$ between classes $X$ and $Y$.
+Then
+\[
+|C| \;=\; 2t+2j-\varepsilon_{TU}-\varepsilon_{UU}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $e$ and $s$ be the numbers of vertices of $C$ in $\Eb$ and $\Sb$.
+Every vertex of $C$ has degree $2$ on $C$, and only the edge types of Lemma~\ref{lem:classes}(b) occur.
+Counting edge ends class by class gives four equations:
+\begin{align*}
+2e&=\varepsilon_{ET}+\varepsilon_{EU},\\
+2t&=\varepsilon_{ET}+\varepsilon_{TU},\\
+2s&=\varepsilon_{SU},\\
+2j&=\varepsilon_{EU}+\varepsilon_{TU}+\varepsilon_{SU}+2\varepsilon_{UU}.
+\end{align*}
+Subtracting the second equation from the first gives
+\[
+e=t+\tfrac12(\varepsilon_{EU}-\varepsilon_{TU}).
+\]
+The third and fourth give
+\[
+s=\tfrac12\varepsilon_{SU}=j-\tfrac12\varepsilon_{EU}-\tfrac12\varepsilon_{TU}-\varepsilon_{UU}.
+\]
+Substituting both into $|C|=e+t+s+j$ yields the claim.
+\end{proof}
+
+\begin{corollary}
+\label{cor:parity}
+$|C|$ is odd if and only if $\varepsilon_{TU}+\varepsilon_{UU}$ is odd.
+A cycle with exactly one edge of type $\Tb\Ub$ or $\Ub\Ub$ (its \emph{defect edge}) has length $2(t+j)-1$.
+So a cycle $C_{2m+1}$ with a single defect edge uses exactly $t+j=m+1$ vertices from $\Tb\cup\Ub$.
+\end{corollary}
+
+An earlier inherited version of this identity, $|C|=2t+j-\varepsilon_{TU}+\varepsilon_{UU}$, is false (agent T4 found $237$ violations in $290$ random cycles); the form above had none and is formalised as \code{length_identity} in \code{LengthIdentity.lean}.
+
+\subsection{Cycle shapes and demands}
+\label{sec:shapes}
+
+Fix integers $t\ge0$, $j\ge1$ with $t+j=m+1$.
+All cycles we build have exactly one defect edge.
+
+\paragraph{TU shape ($t\ge1$).}
+Choose distinct \emph{bridges} $w_1,\dots,w_j=u^*$ in $U$, a \emph{block} of distinct $\tau_1,\dots,\tau_t\in T_A$ with $\gcd(u^*,\tau_1)=1$, and connector vertices.
+The cycle is
+\[
+u^*-\tau_1-e_1-\tau_2-e_2-\cdots-\tau_t-e_t-w_1-l_1-w_2-\cdots-w_{j-1}-l_{j-1}-u^* .
+\]
+Here $e_1,\dots,e_{t-1}\in E_A$ are \emph{connectors}, $e_t\in E_A$ is the \emph{pad}, and the \emph{links} $l_i$ lie in the pool
+\[
+P:=E_A\cup S_A\cup(T_A\setminus\{\tau_1,\dots,\tau_t\}).
+\]
+A link taken from $T_A$ is called a \emph{$T$-link}.
+The defect edge is $u^*\tau_1$; the forced block vertex $\tau_1$ is called $\tau_{\mathrm{def}}$.
+
+\paragraph{UU shape ($t\ge1$).}
+With a defect edge $u^*u'$ between two units, a block of $t$ elements and $j-2$ further bridges:
+\[
+u^*-u'-e_1-\tau_1-e_2-\cdots-\tau_t-e_{t+1}-w_1-l_1-\cdots-w_{j-2}-l_{j-2}-u^* .
+\]
+
+\paragraph{UU0 shape ($t=0$).}
+The cycle is
+\[
+u'-l_1-w_1-l_2-\cdots-w_{j-2}-l_{j-1}-u^*-u' .
+\]
+
+In every shape the vertex count is $2(t+j)-1=2m+1$.
+The positions filled by connectors, pads and links are the \emph{demands}; there are exactly $m$ of them.
+Each demand has two \emph{sockets} (its neighbours on the cycle), and its \emph{candidate set} consists of the vertices of the allowed pool that are coprime to both sockets.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  Tv/.style={rectangle,draw,thick,fill=orange!20,minimum size=6mm,inner sep=1pt},
+  Ev/.style={circle,draw,thick,fill=blue!12,minimum size=6mm,inner sep=1pt},
+  Uv/.style={diamond,draw,thick,fill=green!18,minimum size=9mm,inner sep=0.3pt},
+  Lv/.style={circle,draw,thick,dashed,fill=gray!15,minimum size=8mm,inner sep=0.5pt},
+  ed/.style={thick}]
+\node[Tv] (t1) at (0,2.4) {$\tau_1$};
+\node[Ev] (e1) at (1.35,2.4) {$e_1$};
+\node[Tv] (t2) at (2.7,2.4) {$\tau_2$};
+\node     (d1) at (3.85,2.4) {$\cdots$};
+\node[Tv] (tt) at (5.0,2.4) {$\tau_t$};
+\node[Ev] (et) at (6.35,2.4) {$e_t$};
+\node[Uv] (w1) at (7.7,1.2) {$w_1$};
+\node[Lv] (l1) at (6.35,0) {$l_1$};
+\node[Uv] (w2) at (5.0,0) {$w_2$};
+\node     (d2) at (3.85,0) {$\cdots$};
+\node[Lv] (lj) at (1.35,0) {\scriptsize$l_{j\!-\!1}$};
+\node[Uv] (us) at (-1.3,1.2) {$u^*$};
+\draw[ed,red!80!black,line width=2.2pt] (us) -- (t1);
+\node[text=red!70!black,align=center] at (-1.45,2.4) {defect\\edge};
+\draw[ed] (t1)--(e1)--(t2)--(d1)--(tt)--(et);
+\draw[ed] (et) -- node[right]{\ pad} (w1);
+\draw[ed] (w1)--(l1)--(w2)--(d2)--(lj)--(us);
+\end{tikzpicture}
+\caption{The TU cycle shape. The thick red edge $u^*\tau_1$ is the single defect edge. The top path is the block, joined by connectors from $E_A$; the pad joins the block to the bridge chain at the bottom, whose bridges are joined by links. Circles are demands.}
+\label{fig:cycle}
+\end{figure}
+
+\paragraph{Reading Figure~\ref{fig:cycle}.}
+Going around the cycle from $u^*$: the defect edge to $\tau_1$ is the only edge of type $\Tb\Ub$ or $\Ub\Ub$, so it carries the odd parity (Corollary~\ref{cor:parity}).
+Two consecutive block elements are odd multiples of $3$ and cannot be adjacent, so each consecutive pair needs a connector from $E_A$ coprime to both.
+The pad joins the last block vertex to the first bridge.
+Along the bottom, consecutive bridges are joined by a link, which may be even or an unused element of $T_A$; a $T$-link adds two $\Tb\Ub$ edges, which keeps the parity.
+
+\begin{lemma}[Cycle assembly; \HAND, \LEAN]
+\label{lem:assembly}
+Suppose that, in one of the three shapes, the $m$ demands have a system of distinct representatives, where the representative of a connector or pad lies in $E_A$, the representative of a link lies in $P$, and every representative is coprime to both of its sockets.
+Then $G(A)$ contains $C_{2m+1}$.
+\end{lemma}
+
+\begin{proof}
+Bridges come from $U$, block vertices from $T_A$, connectors and pads from $E_A$, and links from $P$.
+These sets are pairwise disjoint, except that connectors, pads and even links share $E_A$, and $T$-links share $T_A$ with the block.
+Since all demands are served by one system of distinct representatives, the chosen vertices are distinct; and $T$-links lie in $T_A$ minus the block by the definition of $P$.
+All edges of the cycle are coprime pairs: the defect edge by choice, the others by the choice of representatives.
+The vertex count is $2(t+j)-1=2m+1$.
+\end{proof}
+
+In Lean this is \code{assembly_TU}, \code{assembly_UU} and \code{assembly_UU0} (\code{AssemblyShapes.lean}).
+
+\subsection{Lists of lower bounds}
+\label{sec:lists}
+
+\begin{definition}[Good lists]
+For a finite multiset $\Lambda$ of reals let $N_\Lambda(v)=\#\{\lambda\in\Lambda:\lambda\le v\}$.
+For $\Delta\ge0$ we call $\Lambda$ \emph{$\Delta$-good} if
+\[
+N_\Lambda(v)\ \le\ \max(0,\,v-\Delta)\qquad\text{for all } v\ge 0,
+\]
+and \emph{good} if it is $0$-good.
+Equivalently, if $\lambda_{(1)}\le\lambda_{(2)}\le\cdots$ is the sorted list, $\Lambda$ is $\Delta$-good if and only if
+\[
+\lambda_{(i)}\ \ge\ i+\Delta\qquad\text{for every } i .
+\]
+\end{definition}
+
+The meaning: if $\lambda_d$ is a lower bound for the number of candidates of demand $d$, a $\Delta$-good list has, at every level, $\Delta$ more room than needed.
+
+\begin{definition}[Interleave]
+For a list $x_1\le x_2\le\cdots\le x_L$ the \emph{heavy/light interleave} is
+\[
+\IL(x)=(x_L,\ x_1,\ x_{L-1},\ x_2,\ x_{L-2},\ \dots),
+\]
+whose last entry is $x_{\lceil L/2\rceil}$.
+A chain of bridges or block vertices arranged as $\IL$ puts the largest-$\rho$ vertices next to the smallest-$\rho$ ones, so that every consecutive pair has a large product of $\rho$-values.
+\end{definition}
+
+\begin{definition}[Gap in demands]
+When a list of lower bounds has been certified to be $\Delta$-good, we say that it has a \emph{gap} of $\Delta$ demands.
+In the large-$n$ part, lower bounds are measured in units of $q$, and a slack $G$ in $q$-units corresponds to a gap of $Gq$ demands.
+\end{definition}
+%===================================================================
+\section{Small \texorpdfstring{$n$}{n}: the Lean verification for \texorpdfstring{$n\le4800$}{n<=4800}}
+\label{sec:lean}
+%===================================================================
+
+This section explains what the Lean development proves and how.
+We do not reproduce code; we describe the mathematics that the verified checkers implement, the certificates they consume, and how the pieces are chained.
+All theorems named here are in the Lean project \code{lean/} (Lean \texttt{v4.36.0}, Mathlib \texttt{v4.36.0}).
+
+\subsection{The formal statement}
+
+The file \code{Erdos883/Defs.lean} defines
+\begin{itemize}
+\item $f(n)$ as \texttt{n/2 + n/3 - n/6} (natural-number division, i.e.\ floors);
+\item \texttt{HasCycle A k}: there is an \emph{injective} map $c:\mathrm{Fin}\,k\to\N$ with all values in $A$ such that $c(i)$ is coprime to $c(i+1 \bmod k)$ for every $i$;
+\item \texttt{MainConjecture}: for every $n$, every finite $A\subseteq[1,n]$ with $f(n)<|A|$ and every $1\le m\le n/6$, \texttt{HasCycle A (2m+1)};
+\item \texttt{MainConjectureUpTo N} (the same for $n\le N$) and \texttt{MainConjectureAt m} (the same for one $m$).
+\end{itemize}
+
+For $k\ge3$ an injective cyclic sequence with coprime consecutive entries is exactly a cycle $C_k$ in $G(A)$, so \texttt{MainConjecture} is a faithful rendering of Theorem~\ref{thm:main}.
+The audits checked this point explicitly: V1 wrote sanity tests showing that injectivity matters and that a variant with a non-strict threshold $f(n)\le|A|$ is false already at $n=6$; V3 checked the statement definitionally (by \texttt{Iff.rfl}) against a spelled-out version of the conjecture and found no redefinitions or shadowing.
+
+\begin{theorem}[\LEAN]
+\label{thm:lean}
+The Lean development proves
+\begin{itemize}
+\item \code{erdos883_upTo_4800 : MainConjectureUpTo 4800};
+\item \code{erdos883_triangle : MainConjectureAt 1};
+\item \code{erdos883_proved}: for all $n$, $A\subseteq[1,n]$ with $|A|>f(n)$ and $1\le m\le n/6$, if $n\le4800$ or $m=1$ then \texttt{HasCycle A (2m+1)}.
+\end{itemize}
+Each depends only on the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+\end{theorem}
+
+\subsection{Architecture of the proof for \texorpdfstring{$n\le4800$}{n<=4800}}
+
+The theorem \texttt{MainConjectureUpTo 4800} is reached by a chain of steps, each extending the range by one value of $n$ or by a short interval.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+range of $n$ & method & Lean modules (agent)\\
+\midrule
+$m=1$, all $n$ & Theorem P (Section~\ref{sec:triangle}) & \code{TheoremP} (L0)\\
+$n\le23$ & explicit cycle-cover certificates & \code{SmallN}, \code{Certs/}, \code{UpTo23} (L0)\\
+$n\le53$ & hitting-set search trees & \code{TreeCert*}, \code{Certs2/}, \code{UpToN53} (L2)\\
+$54\le n\le600$ & verified checker \texttt{cnCheck} for a conservative mode-E criterion; one certificate per $n$, plus lift lemmas & \code{CnBasic}, \code{CnModel}, \code{CnShapes}, \code{CnCheck}, \code{CnLift}, \code{CnCerts/} (L6, L7)\\
+$601\le n\le1800$ & the same criterion with proved speed-ups & \code{CnCheck2}, \code{CnCheck3}, \code{CnTab2}, \code{CnTab3}, \code{CnSplit}, \code{CnMain} (L8, L11)\\
+$1801\le n\le4800$ & verified mode-P checker with $m$-ranges and family~C (Lemma~D, corrected pad), interval certificates for $n\in\{6k-1,6k,6k+1\}$, lift for the other residues & \code{CnCheck4}, \code{CnP2Base}, \code{CnCertsX/}, \code{CnMainX} (L12, L13, L11)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The general principle.}
+Every certificate is untrusted data produced by an external program (C or Python).
+Lean contains a checker, written as an ordinary function returning a Boolean, together with a \emph{soundness theorem}: if the checker returns \texttt{true} on a certificate for $n$, then the statement holds at $n$ (or on an interval).
+The kernel then evaluates the checker on the certificate by \texttt{decide +kernel}.
+This tactic reduces the Boolean expression inside the Lean kernel itself; it adds no axiom and trusts no compiled code.
+(The alternative \texttt{native\_decide}, which would trust the compiler and add the axiom \texttt{Lean.ofReduceBool}, is not used anywhere; the build script greps for it.)
+
+\subsection{Very small \texorpdfstring{$n$}{n}: covers and search trees}
+
+\paragraph{The hitting-set reformulation.}
+Since $f(n)=n-N$ (Lemma~\ref{lem:sizes}), the statement fails at $(n,m)$ if and only if there is a set $D\subseteq[n]$ with $|D|\le N-1$ such that $G([n]\setminus D)$ has no $C_{2m+1}$.
+Equivalently, the statement holds at $(n,m)$ if no set of at most $N-1$ integers meets every $(2m+1)$-cycle of $G([n])$.
+
+\paragraph{Cover certificates ($n\le23$).}
+A certificate is a list $L$ of $(2m+1)$-cycles of $G([n])$, each checked to be a cycle (\texttt{CycOk}).
+A branching checker \texttt{noHit d L}, proved sound by \code{noHit_sound}, verifies that no set of at most $d=N-1$ integers meets every cycle in $L$.
+Then \code{cycle_of_certB} gives the statement: if $|A|>f(n)$, the complement of $A$ has at most $N-1$ elements, so some cycle of $L$ lies inside $A$.
+The lists were produced by a greedy set cover in Python; only the kernel check is trusted.
+
+\paragraph{Search trees ($n\le53$).}
+For larger $n$ a static list is too long, so the certificate is a search tree.
+At each node, with current deletion set $D$, the tree supplies a $(2m+1)$-cycle avoiding $D$; any killing superset of $D$ must contain one of its vertices, so the node branches on these vertices, down to depth $N-1$.
+The checkers \texttt{goT2}/\texttt{goT3} are proved sound.
+To keep the trees small, the reduction lemma \code{exists_cycle_of_dc} lets a vertex $x$ be replaced by a vertex $y$ with $y\mid x^6$ (every prime factor of $y$ divides $x$): such a $y$ is coprime to everything $x$ is coprime to, so a cycle through $x$ becomes a cycle through $y$.
+In total $150$ modules with $588{,}147$ tree nodes are checked; this gives \code{mainConjectureUpTo_53}.
+Independently, the same statement was established by exhaustive search in C (agents T3, R3, R7, audited by S4 with its own program), and an independent Lean proof by brute-force certificates reaches $n\le84$ (\code{erdos883_upTo_84_independent}, agent L7).
+
+\subsection{The finite criterion \texorpdfstring{$C(n)$}{C(n)}}
+\label{sec:Cn}
+
+For $54\le n\le4800$ the certificates instantiate a finite sufficient criterion $C(n)$ designed by agent P2 (\code{agents/p2/REPORT.md}) and audited by agent Q1 with an independent implementation.
+The criterion is the finite, rank-based version of the strategy used in the rest of the paper, so we describe it in some detail.
+
+\paragraph{Ranks.}
+$\Ub$ and $\Tb$ are each totally ordered (by $(\rho(x),x)$ in the programs); rank $1$ is the smallest.
+Any fixed total order gives a valid criterion; the $\rho$-order is simply the one that makes it pass.
+
+\paragraph{Pool bounds.}
+Four functions of two ranks are used, each nondecreasing in both arguments:
+\begin{itemize}
+\item $L_{Ev}(a,b)$, a lower bound for the number of even $x\le n$ coprime to $uu'$, for distinct units $u,u'$ of ranks $\ge a$ and $\ge b$;
+\item $L_T(a,b)$, the same with $x\in\Tb$;
+\item $L_{TT}(a,b)$, a lower bound for the number of $x\in\Eb$ coprime to $\tau\tau'$, for distinct $\tau,\tau'\in\Tb$ of ranks $\ge a,b$;
+\item $L_{TU}(a,b)$, the same for $\tau\in\Tb$ of rank $\ge a$ and a unit of rank $\ge b$.
+\end{itemize}
+In \emph{mode E} these are exact minima, computed by inclusion--exclusion followed by two-dimensional suffix minima.
+In \emph{mode P} they are product bounds from the pool lemma (Lemma~\ref{lem:pool}), for example
+\[
+L_{Ev}(a,b)=\Big\lceil \tfrac n2\,\rho_a\rho_b-2^{W_2(n)-1}\Big\rceil ,
+\qquad
+L_{TT}(a,b)=\Big\lceil \tfrac n3\,\rho_a\rho_b-\tfrac23\,2^{W_2(n)}\Big\rceil ,
+\]
+where $\rho_a$ is the $\rho$-value of the element of rank $a$ and $W_2(n)$ is defined in Lemma~\ref{lem:W2}.
+
+\paragraph{Defect-partner thresholds.}
+$X(k,r)$ is a $\Tb$-rank: in mode E, the minimum over units $u$ of rank $\ge k$ of the $(r+1)$-th largest $\Tb$-rank among elements coprime to $u$.
+$Y(k)$ is a $\Ub$-rank: the minimum over units $u$ of rank $R\ge k$ of
+\[
+\max\big\{\,y\le R:\ (y-1)+\#\{v:\ y\le\mathrm{rank}(v)<R,\ \gcd(v,u)>1\}\le k-2\,\big\}.
+\]
+They guarantee (Lemma~\ref{lem:X}) that the defect partner $\tau_{\mathrm{def}}$ or $u'$ exists with at least this rank.
+Mode P uses sieve-count versions of the same quantities.
+
+\paragraph{Model lists.}
+Put $D_E=\min(D_1,N_E)$ and, for two unit ranks,
+\[
+\mathrm{link}(a,b)=\max\big(0,\,L_{Ev}(a,b)-D_1\big)+\max\big(0,\,L_T(a,b)-r_1-t\big).
+\]
+The first term counts even link candidates (pool $\Eb\cup\Sb$ minus all deletions), the second counts $T$-links (minus deleted and block elements).
+For the TU shape with parameters $(j,t;k_0,r_1,D_1)$ the bridge chain is $b=\IL(k_0-j+1,\dots,k_0)$ (ranks), the block chain is $c=(X,\ \IL(N_T-r_1-t+1,\dots,N_T-r_1-1))$, and the model list consists of
+\begin{gather*}
+\text{$j-1$ link entries } \mathrm{link}(b_p,b_{p+1}),\\
+\text{$t-1$ connector entries } L_{TT}(c_p,c_{p+1})-D_E,\\
+\text{and the pad } L_{TU}(c_{\mathrm{last}},b_{\mathrm{last}})-D_E .
+\end{gather*}
+The UU and UU0 lists are analogous, with $Y$ in place of $X$ and the extra connector $L_{TU}(c_1,Y)-D_E$.
+Each model list has exactly $m$ entries, and it \emph{passes} if it is good.
+
+\paragraph{Boxes and families.}
+A box is $[D_0,D_1]\times[r_0,r_1]\times[m_0,m_1]$, with $k_0=D_0+r_0+1$.
+It passes if one option from one of three families gives a good model list:
+\begin{itemize}
+\item \textbf{Family A} ($j$ fixed, $t=m+1-j$ varies with $m$): evaluate at $t=m_1+1-j$;
+\item \textbf{Family B} ($t$ fixed, $j$ varies): evaluate at $j=m_1+1-t$;
+\item \textbf{Family C} (single $m$; as $r$ grows from $r_0$ to $r_1$, $j$ grows and $t$ shrinks with $r+t$ fixed): the list of Lemma~\ref{lem:D} below.
+\end{itemize}
+$C(n)$ holds if an adaptive cover of $R(n)=\{(D,r,m):D+r+1\le N,\ r\le N_T,\ 1\le m\le\lfloor n/6\rfloor\}$ by passing boxes exists.
+
+\begin{theorem}[$C(n)$ implies the statement at $n$ (P2); \HAND, audited by Q1; \LEAN{} for the variants used in Lean]
+\label{thm:Cn}
+If $C(n)$ holds, then for every $A\subseteq[n]$ with $|A|>f(n)$ and every $1\le m\le\lfloor n/6\rfloor$, $G(A)$ contains $C_{2m+1}$.
+\end{theorem}
+
+\begin{proof}
+The proof uses the lemmas of Section~\ref{sec:core}; we give it in nine steps.
+
+\emph{Step 1 (reduction).}
+By monotonicity assume $|A|=f(n)+1$.
+Then $(D,r,m)\in R(n)$ and $|D_E|\le\min(D,N_E)$.
+
+\emph{Step 2 (strategy).}
+Let $u^*$ be the highest-rank element of $U$.
+In the TU shape the bridges are the top $j$ elements of $U$, arranged in $\IL$ order with $u^*$ at the defect end; $\tau_{\mathrm{def}}$ is the highest-rank element of $T_A$ coprime to $u^*$; the rest of the block is the top $t-1$ of $T_A\setminus\{\tau_{\mathrm{def}}\}$, in $\IL$ order.
+In the UU shape $u'$ is the highest-rank element of $U\setminus\{u^*\}$ coprime to $u^*$, the free bridges are the top $j-2$ of $U\setminus\{u^*,u'\}$, and the block is the top $t$ of $T_A$.
+
+\emph{Step 3 (rank domination).}
+By Lemma~\ref{lem:rankdom}, $\mathrm{rank}(u^*)\ge k\ge k_0$, and every chain position holds an element whose rank is at least the model rank at that position.
+
+\emph{Step 4 (forced vertices).}
+At most $r\le r_1$ of the $\Tb$-elements coprime to $u^*$ are deleted, so by the definition of $X$ and Lemma~\ref{lem:X}, $\tau_{\mathrm{def}}$ exists and has rank $\ge X(k_0,r_1)$.
+Likewise $u'$ exists with rank $\ge Y(k)$.
+Removing a forced vertex from a chain lowers the $i$-th largest remaining rank to at worst the $(i+1)$-th largest (Lemma~\ref{lem:X}), and the model chains already start one rank lower.
+
+\emph{Step 5 (pool bounds).}
+The candidate set of a demand has at least as many elements as the class count of elements coprime to both sockets, minus deletions, minus block elements.
+The even pool $E_A\cup S_A$ and the $T$-pool $T_A\setminus\text{block}$ are disjoint, so their counts add, as in $\mathrm{link}(a,b)$.
+
+\emph{Step 6 (position-wise domination).}
+Every bound is nondecreasing in both ranks, so the true candidate count at each position of the actual list is at least the model entry at the same position.
+
+\emph{Step 7 ($m$-ranges).}
+For $m<m_1$ in a box of family A or B, the actual chains are shorter than the model chains: the actual chain is the model chain with its lowest elements removed.
+By Lemma~\ref{lem:interleave}(b), the pairs of the shorter chain dominate an injected sublist of the model pairs, and by Lemma~\ref{lem:last} the last element (a socket of the pad or of the closing link) is also dominated.
+Lemma~\ref{lem:mono}(a),(b) transfer goodness.
+
+\emph{Step 8 (family C).}
+This is Lemma~\ref{lem:D}.
+
+\emph{Step 9 (conclusion).}
+The actual list of candidate counts dominates a good list, hence is good (Lemma~\ref{lem:mono}).
+Lemma~G (Lemma~\ref{lem:G}) gives a system of distinct representatives and Lemma~\ref{lem:assembly} assembles $C_{2m+1}$.
+\end{proof}
+
+Because every bound depends only on ranks, no hypothesis on the actual $\rho$-values is needed: domination is automatic.
+This is what distinguishes $C(n)$ from an older ``pipeline'' (agents T3/R4/S3) that used exact counts at specific model vertices, which are not monotone in rank; agent O4 showed that its passes did not transfer to arbitrary $A$, and it is not used anywhere.
+
+\subsection{Lemma D (family C) and the corrected pad}
+
+\begin{lemma}[Lemma D (P2), with the pad correction of L5; \LEAN]
+\label{lem:D}
+Consider a box $[D_0,D_1]\times[r_0,r_1]\times\{m\}$ with $w=r_1-r_0$, $k_0=D_0+r_0+1$, and an option $(j_0,t_0)$ with $j_0+t_0=m+1$.
+At an actual $r\in[r_0,r_1]$ use $j=j_0+(r-r_0)$ bridges and $t=t_0-(r-r_0)$ block vertices.
+Put $b=k_0-j_0$ and $a=N_T-r_0-t_0$.
+Let the model list consist of
+\begin{enumerate}[label=(\roman*)]
+\item the links on $\IL(b+1,\dots,b+j_0)$ (for UU: $\IL(b+1,\dots,b+j_0-2,\ k_0)$), with $T$-penalty $r_0+t_0$;
+\item the block: $X$ (TU) or $Y$ (UU), followed by $\IL(a+1,\dots,a+L)$, where $L=t_0-w-1$ (TU) or $L=t_0-w$ (UU) and $L\ge1$;
+\item the pad, whose bridge socket has rank $k_0$ in general, but rank $b+1$ in the case UU, $j_0=2$, $w\ge1$;
+\item $w$ copies of
+\[
+\lambda_x=\min\Big(\mathrm{link}(b+c,\,b+c+1),\ L_{TT}(a+c',\,a+c'+1)-D_E\Big),
+\]
+with $c=\max(1,\lfloor(\text{bridge length})/2\rfloor)$ and $c'=\max(1,\lfloor L/2\rfloor)$, indices clamped downward.
+\end{enumerate}
+If this list is good, then every instance of the box contains $C_{2m+1}$.
+\end{lemma}
+
+\begin{proof}
+Within the box, $r+t=r_0+t_0$ is constant, so the $T$-link penalty $r+t$ equals the model's; and $j\le k$, $t\le N_T-r$ hold automatically.
+The actual $k=D+r+1\ge k_0+(r-r_0)$, so the top $j$ units occupy ranks $\ge k-j+i\ge b+i$ ($i=1,\dots,j$): the bridge chain has a \emph{fixed bottom}.
+Likewise the top $t$ elements of $T_A$ have ranks $\ge N_T-r-t+i=a+i$ by Lemma~\ref{lem:rankdom}.
+The actual chains are longer than the model chains by $r-r_0\le w$ elements.
+The pairs of the actual interleave that correspond to pairs of the length-$j_0$ model are dominated position by position (Lemma~\ref{lem:interleave}); the remaining pairs number at most $w$, and each of them has both sockets at ranks at least $b+c$ and $b+c+1$ (or $a+c'$ and $a+c'+1$ in the block), so each is at least $\lambda_x$.
+
+The pad needs care.
+Its bridge socket is the last element of the actual bridge chain.
+In the UU shape with $j_0=2$ and $w\ge1$ the model bridge chain consists of $k_0$ alone, but the actual chain has $j-2=r-r_0\ge1$ free bridges whose last element is guaranteed only rank $b+1=k_0-1$.
+P2's original criterion used rank $k_0$ for this socket, which is too optimistic (agent L5 found the counterexample $k_0=5$, $b=3$, where $\IL(4,6)$ ends in $4$).
+With the socket at rank $b+1$ (the fix, proved in Lean as \code{IL_last_free_profile}), the pad is dominated.
+Hence the actual list dominates the model list plus $w$ copies of $\lambda_x$, and Lemma~\ref{lem:mono}(b) and Lemma~G finish the proof.
+\end{proof}
+
+\begin{remark}[The erratum and its effect]
+\label{rem:padfix}
+The pad error was found in Update~34 of \code{docs/STATE.md}.
+Agent P4 re-ran the C program with the fix (\code{agents/p4/crit_fixed.c}): $C(n)$ still passes for every $6\le n\le140{,}316$, and every per-$n$ result is identical, because the affected case (family C, UU, $j_0=2$) was never used by the production cover.
+A negative control shows the fix bites when the case is enumerated directly (for example $6$--$8$ boxes at $n=200$ pass with the old pad and fail with the new one).
+The Lean checker \code{CnCheck4} implements the corrected pad (\code{famC_UU}).
+The Python validator \code{agents/p2/validate.py} still carries the old pad and must not be reused unpatched.
+\end{remark}
+
+\subsection{The verified checkers}
+
+\paragraph{\texttt{cnCheck} (L6), $54\le n\le600$.}
+A deliberately conservative variant of mode E.
+Pool bounds are \emph{separable}: the candidate count of a demand with sockets $u,v$ in class $C$ is bounded below by $|C|-h_C(u)-h_C(v)-(\text{deletions})$, where $h_C(x)$ is the number of elements of $C$ sharing a prime with $x$, taken from one-dimensional suffix-maximum tables.
+Forced vertices are found by counting.
+There are no $m$-ranges and no family C; leaf boxes are $[D_0,D_1]\times[r_0,r_1]$ for each $m$.
+The rank order is supplied by the certificate; any order is sound.
+Soundness: \code{cnCheck_sound} (\code{cnCheck n C = true} implies the supply condition for all $A$ and $m$) and \code{statement_of_cnCheck}.
+
+\paragraph{Speed-ups (L8), $601\le n\le1800$.}
+Each speed-up is a new checker \emph{proved equal} (or proved sound) relative to the old one: \code{leaf2_eq} (CnCheck2), prime-factor table bounds (CnTab2), bitset duplicate tests (CnTab3), and a SIMD-within-a-register goodness test \code{swarGood_sound} (CnCheck3).
+For $1701\le n\le1800$ agent L11 split the largest checks across declarations (\code{CnSplit}) to bound memory.
+
+\paragraph{\texttt{CnCheck4} (L12), $1801\le n\le4800$.}
+A mode-P checker with the two features of P2's criterion that the earlier checkers lacked: $m$-range boxes (families A and B, one model list for all $m\in[m_0,m_1]$) and family~C with the corrected pad.
+Instead of sorting lists, each actual demand is mapped injectively to a position of the model list whose socket descriptors it dominates (\code{famA_TU}, \code{famB_TU}, \code{famA_UU}, \code{famB_UU}, \code{famC_TU}, \code{famC_UU}); goodness is transferred along this injection (\code{good_core}).
+Main results: \code{leaf4_sound}, \code{chkT4_sound}, \code{statement_of_boxOK4}.
+The sieve inputs are L4's proved lemmas (\code{Sieve.lean}, \code{SieveW.lean}: \code{LEv_lower}, \code{LT_lower}, \code{LE_lower}, \ldots), and the $\rho$- and prime-factor data come from kernel-checked \emph{bases} (\code{CnP2Base}, agent L13: \code{BaseOK}, with \code{baseOK_restrict} letting one base serve many $n$).
+No floating point is trusted.
+
+\paragraph{Interval certificates.}
+A certificate \code{CnCertsX/Q<6k-1>} covers the three values $n\in\{6k-1,6k,6k+1\}$.
+The bases are $300$ wide above $3001$ (\code{CnCertsX/BX03301} to \code{BX04801}).
+
+\subsection{Lift lemmas}
+
+The remaining values of $n$ cost nothing, by two elementary lemmas (agent L7, \code{TreeCert4d.lean}, \code{CnLift.lean}).
+
+\begin{lemma}[Non-unit lift; \LEAN]
+\label{lem:liftnonunit}
+Suppose $n+1$ is divisible by $2$ or $3$, and the statement holds at $n$ for a given $m\le\lfloor n/6\rfloor$.
+Then it holds at $n+1$ for the same $m$.
+\end{lemma}
+
+\begin{proof}
+Since $n+1\in A_0$, $f(n+1)=f(n)+1$.
+If $A\subseteq[n+1]$ has $|A|>f(n+1)$, then $A\setminus\{n+1\}\subseteq[n]$ has more than $f(n)$ elements, so it contains $C_{2m+1}$.
+\end{proof}
+
+\begin{lemma}[Prime lift; \LEAN]
+\label{lem:liftprime}
+Suppose $p=n+1\ge5$ is prime and the statement holds at $n$ for $m$.
+Then it holds at $n+1$ for $m$.
+\end{lemma}
+
+\begin{proof}
+Here $f(n+1)=f(n)$.
+Let $|A|>f(n)$, $A\subseteq[n+1]$.
+If $p\notin A$, apply the statement at $n$.
+If $p\in A$ and $|A\setminus\{p\}|>f(n)$, likewise.
+Otherwise $|A\setminus\{p\}|=f(n)<n$, so some $x\in[n]$ is missing; the set $B=(A\setminus\{p\})\cup\{x\}$ has $f(n)+1$ elements and a cycle $C_{2m+1}$.
+Replace $x$ by $p$ in that cycle: $p$ is coprime to every integer in $[n]$, so all edges remain, and $p\notin B$, so the result is still a cycle, now inside $A$.
+\end{proof}
+
+When $6\mid n+1$, a new value $m=(n+1)/6$ appears; \code{upTo_succ_top} combines Lemma~\ref{lem:liftnonunit} for the old $m$ with a certificate for the new top $m$.
+In \code{CnMainX} the chain alternates: a certificate for $n\in\{6k-1,6k,6k+1\}$, then Lemma~\ref{lem:liftnonunit} for $6k+2$, $6k+3$, $6k+4$ (all non-units, and no new $m$ appears).
+Audit V3 parsed the chain and confirmed that it covers $1801,\dots,4800$ exactly once.
+
+\subsection{Trust base, audits and reproduction}
+
+\paragraph{Trust base.}
+The kernel of Lean~4 and the three standard axioms.
+\texttt{decide +kernel} adds no axiom.
+There is no \texttt{sorry}, no \texttt{native\_decide}, no \texttt{unsafe}, no \texttt{implemented\_by}; a grep over all source files is part of the check script.
+
+\paragraph{Audits.}
+\begin{itemize}
+\item \textbf{V1} ($n\le600$): faithfulness of \code{Defs.lean} with sanity tests; trust grep over $854$ files; \texttt{\#print axioms}; independent kernel replay (\texttt{Environment.replay}) of all $36$ top-level modules and $6$ certificate modules; the induction chain over $54..600$ ($547$ steps, contiguous).
+\item \textbf{V2} ($n\le1700$ and the mode-P route to $800$): syntactic type equality with \texttt{MainConjectureUpTo}; transitive closure of the proof terms free of extra axioms; replay of $11$ top-level modules and $11$ certificates including the largest; chain $54..1700$ ($1647$ steps) and $601..800$ ($33$ intervals) contiguous.
+\item \textbf{V3} ($n\le4800$, and the asymptotic specification): statement checked by \texttt{Iff.rfl}; replay of \code{CnCertsX.Q4211}, \code{BX04501}, \code{CnCheck4}; chain $1801..4800$ covered exactly once. V3 also found a specification issue in the (unproved) asymptotic part, fixed since (Section~\ref{sec:leanasym}).
+\end{itemize}
+
+\paragraph{Independent Lean routes (cross-checks).}
+Besides the main chain, Lean proves \texttt{MainConjectureUpTo 84} by brute-force certificates alone (L7), \texttt{MainConjectureUpTo 800} by a verified mode-P checker using L4's sieve lemmas end to end (\code{CnP.mainConjectureUpTo_P800}, L10), and \texttt{MainConjectureUpTo 1750} through \code{CnCheck4} (\code{CnP4.mainConjectureUpTo_Q1750}, L12).
+
+\paragraph{How to reproduce.}
+\begin{verbatim}
+export PATH=$HOME/.elan/bin:$PATH
+cd /home/user/erdos883/lean
+scripts/check_all.sh --no-build    # are all headline modules up to date?
+                                   # then: sorry/native_decide grep + axioms
+scripts/check_all.sh               # build the headline modules one at a time
+lake env lean Erdos883/MainAxioms.lean   # prints the axioms
+\end{verbatim}
+\code{check_all.sh} builds, in dependency order, \code{Defs}, \code{TheoremP}, \code{Lists}, \code{LemmaG}, \code{AssemblyCn}, \code{Bridge}, \code{Domination}, \code{Sieve}, \code{SieveW}, \code{UpTo23}, \code{UpToN53}, \code{UpToN84}, \code{CnMain}, \code{CnPMain}, \code{CnCheck4Main}, \code{CnMainX}, \code{AsymBoundary} and \code{Main}, then greps for \texttt{sorry}/\texttt{native\_decide} and runs \code{MainAxioms.lean}, which prints \texttt{\#print axioms} for every headline theorem and fails on \texttt{sorryAx} or \texttt{Lean.ofReduceBool}.
+On a clean checkout the certificate modules take many hours of kernel time; they should be prebuilt one at a time (\code{scripts/cert_build.sh}, \code{cert3_build.sh}, \code{cn_build2.sh}) to keep memory bounded (single Lean processes peak at $2$--$6.5$\,GB).
+Mathlib must be built from source in this sandbox (only the closure of the imports, about $1930$ modules).
+On the original machine the mode-P interval certificates took $540$--$840$\,s per $100$ values of $n$.
+
+\subsection{What is not formalised}
+
+\begin{itemize}
+\item The statement for $n>4800$ and $m\ge2$.
+Lean contains the pool lemmas (L4), rank domination and Lemma D (L5), and a \emph{specification} of the asymptotic part (Section~\ref{sec:leanasym}), but not the box certificates, the Cell Lemma, the Uniform Lemma, the strip or the small-$\kappa$ regime.
+\item Agent L12 estimated that extending the kernel-checked $C(n)$ route to $81{,}577$ would cost $1{,}200$--$3{,}400$ CPU-hours; this is why the range $[4801,81578]$ is covered by a hand proof (Section~\ref{sec:m1}).
+\end{itemize}
+
+\begin{remark}[A second, unformalised route for $4801\le n\le140{,}316$]
+\label{rem:critc}
+The C program \code{agents/p2/crit.c} (with the pad fix, \code{agents/p4/crit_fixed.c}) verifies $C(n)$ for \emph{every} $6\le n\le140{,}316$: mode E for $n\le3000$ and mode P for $3001\le n\le140{,}316$ (mode P alone fails only at $42$ values below $98$, all covered by mode E).
+Agent Q1 re-implemented the check independently and confirmed it pointwise for $n\le300$, box by box at eight values of $n$ up to $140{,}316$, and on four sub-ranges in full.
+Together with Theorem~\ref{thm:Cn} this is an independent computational proof for $4801\le n\le140{,}316$, which overlaps the hand-proved certificates of Sections~\ref{sec:m1} and~\ref{sec:p1}.
+It is not formalised, mode P uses double-precision $\rho$-products with a guard of $10^{-7}$ (an argued, not interval-enclosed, error bound), and the full range $[17{,}732,140{,}316]$ was spot-checked rather than re-run by Q1.
+We record it as a cross-check and do not use it in the main line of the proof.
+\end{remark}
+%===================================================================
+\section{Triangles: Theorem P}
+\label{sec:triangle}
+%===================================================================
+
+The large-$n$ box certificates treat only $m\ge2$, so the case $m=1$ needs its own proof.
+The following argument is due to agent P3; it is short, self-contained, valid for every $n\ge3$, and formalised in Lean (\code{TheoremP.lean}).
+
+\begin{lemma}[Window Lemma; \HAND, \LEAN]
+\label{lem:window}
+Among any $5$ of $6$ consecutive integers there are $3$ that are pairwise coprime.
+\end{lemma}
+
+\begin{proof}
+Let the window be $W=\{x,x+1,\dots,x+5\}$.
+A prime dividing two elements of $W$ divides their difference, which is at most $5$; so it is $2$, $3$ or $5$.
+Two odd elements of $W$ differ by $2$ or $4$, so they share no prime at all.
+Hence the three odd elements of $W$ are pairwise coprime.
+
+\emph{Case 1: the removed element is even.}
+The three odd elements remain, and we are done.
+
+\emph{Case 2: the removed element is odd.}
+Two odd elements $o_1,o_2$ remain, coprime to each other, together with all three even elements.
+It suffices to find an even $e\in W$ coprime to both $o_1$ and $o_2$.
+An even $e$ and an odd $o$ in $W$ have odd difference $|e-o|\in\{1,3,5\}$, so they share a prime only if $|e-o|=3$ and $3\mid o$, or $|e-o|=5$ and $5\mid o$.
+
+\begin{itemize}
+\item The three odd elements of $W$ are $o,o+2,o+4$, which are distinct modulo $3$; so exactly one of them is divisible by $3$.
+If it sits at position $p\in\{0,\dots,5\}$ of $W$, exactly one of $p-3$ and $p+3$ lies in $\{0,\dots,5\}$.
+So divisibility by $3$ excludes at most one even element.
+\item A difference of $5$ inside $W$ occurs only for the pair $\{x,x+5\}$, which consists of one even and one odd element.
+So divisibility by $5$ excludes at most one even element.
+\end{itemize}
+
+At most $2$ of the $3$ even elements are excluded, so a suitable $e$ exists, and $\{o_1,o_2,e\}$ is pairwise coprime.
+\end{proof}
+
+Since all primes involved are $2$, $3$ or $5$, the coprimality pattern of $W$ depends only on $x\bmod30$.
+The Lean proof reduces the gcds to $x\bmod 60$ and checks the $60\times6$ cases by \texttt{decide}.
+
+\begin{theorem}[Theorem P (P3); \HAND, \LEAN]
+\label{thm:P}
+For every $n\ge3$ and every $A\subseteq[n]$ with $|A|>f(n)$, the graph $G(A)$ contains a triangle.
+The bound is sharp.
+\end{theorem}
+
+\begin{proof}
+First,
+\[
+f(n+6)=f(n)+3+2-1=f(n)+4 ,
+\]
+because each block of six consecutive integers contains $3$ multiples of $2$, $2$ multiples of $3$ and $1$ multiple of $6$.
+
+Write $n=s+6\ell$ with $s\in\{3,4,5,6,7,8\}$ and $\ell\ge0$, and partition
+\[
+[n]=[s]\ \cup\ W_1\cup\cdots\cup W_\ell,\qquad W_i=\{s+6(i-1)+1,\ \dots,\ s+6i\},
+\]
+so that each $W_i$ consists of six consecutive integers and $f(n)=f(s)+4\ell$.
+If $|A|\ge f(s)+4\ell+1$, then by pigeonhole either $|A\cap W_i|\ge5$ for some $i$, and Lemma~\ref{lem:window} gives a triangle; or $|A\cap[s]|\ge f(s)+1$.
+
+It remains to show that every subset of $[s]$ with $f(s)+1$ elements contains a triangle, for $3\le s\le8$.
+The values are
+\[
+f(3)=2,\quad f(4)=f(5)=3,\quad f(6)=f(7)=4,\quad f(8)=5 .
+\]
+
+\begin{itemize}
+\item $s=3,4$: the subset contains $\{1,2,3\}$, a triangle (for $s=4$, a $4$-subset of $[4]$ is $[4]$ itself).
+\item $s=5$: a $4$-subset of $[5]$ either omits $1$, and then it is $\{2,3,4,5\}$, which contains the triangle $\{3,4,5\}$; or it contains $1$, which is adjacent to everything, together with three elements of $\{2,3,4,5\}$; the only non-edge there is $\{2,4\}$, so these three contain an edge, which forms a triangle with $1$.
+\item $s=6$: $[6]$ is itself a window of six, and Lemma~\ref{lem:window} applies.
+\item $s=7$: if $1\notin A$, then $A$ has $5$ elements of the window $\{2,\dots,7\}$.
+If $1\in A$, then $A$ has $4$ elements of $\{2,\dots,7\}$; the largest set of pairwise non-coprime elements there is $\{2,4,6\}$, so $A$ contains an edge, which forms a triangle with $1$.
+\item $s=8$: if $A$ has $5$ elements of the window $\{3,\dots,8\}$ we are done.
+Otherwise $A\supseteq\{1,2\}$ and $A$ has $4$ elements of $\{3,\dots,8\}$, one of which is odd (there are only three evens); that odd element is adjacent to $1$ and $2$.
+\end{itemize}
+
+Sharpness: $A_0$ has $f(n)$ elements and bipartite coprime graph (Lemma~\ref{lem:classes}(c)).
+\end{proof}
+
+The Lean proof (\code{theoremP}) uses strong induction $n\to n-6$ with pigeonhole on the top window, and checks the base cases by \texttt{decide +kernel} over all subsets.
+Independently, the hitting-set program \code{agents/p3/tri_hs.c} confirms the statement for every $3\le n\le60$, and \code{agents/p3/triangle_check.py} checks the Window Lemma for every $x\le10^5$.
+The statement is false for $n=1,2$ (no triangle fits).
+
+\subsection{Two structural remarks (agent M2)}
+
+Agent M2 explored a sieve-free approach (\code{agents/m2/m2_structural.tex}).
+It does not give a full proof, but two of its observations are useful for understanding.
+
+\begin{remark}[Parity reformulation]
+\label{rem:parity}
+Two even numbers are never adjacent, and two elements of $\Tb$ are never adjacent; so an edge joining two odd numbers has an endpoint in $\Ub$.
+Conversely, every odd cycle contains an edge between two odd vertices, since otherwise the cycle alternates between odd and even vertices and is even.
+So a $C_{2m+1}$ can always be written as
+\[
+y,\ x_0,\ e_1,\ x_1,\ e_2,\ \dots,\ e_{m-1},\ x_{m-1},\ e_m ,
+\]
+with $m+1$ odd vertices $y,x_0,\dots,x_{m-1}$, $m$ even vertices $e_i$, and one odd--odd edge $yx_0$.
+The odd part of $A$ has $|\Tb|+D+1$ elements (Lemma~\ref{lem:budget}), so in the extreme case $m=|\Tb|$, $D=0$ (possible when $n\equiv0,1,2\pmod 6$) the cycle must use \emph{every} odd element of $A$.
+This is the structural reason why sieve bounds with error terms need large $n$, and why small $n$ needs exact computation.
+\end{remark}
+
+\begin{proposition}[The case $k=1$ (M2); \HAND]
+\label{prop:k1}
+Let $n\ge6$ and $|A|>f(n)$, and suppose $A$ contains exactly one unit $u$.
+Then $G(A)$ contains $C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+\end{proposition}
+
+\begin{proof}
+Since $|A\setminus\{u\}|\ge f(n)=|A_0|$ and $A\setminus\{u\}\subseteq A_0$, we have $A=A_0\cup\{u\}$.
+Let $\tau_i=6i-3$ ($i\ge1$) be the elements of $\Tb$.
+The even numbers strictly between $\tau_i$ and $\tau_{i+1}$ are $\tau_i+1$, $\tau_i+3$, $\tau_i+5$.
+Here $\gcd(\tau_i+1,\tau_i)=1$ and $\gcd(\tau_i+1,\tau_i+6)$ divides $5$; symmetrically $\gcd(\tau_i+5,\tau_i+6)=1$ and $\gcd(\tau_i+5,\tau_i)$ divides $5$.
+Since $5$ cannot divide both $\tau_i$ and $\tau_i+1$, one of $c_i\in\{\tau_i+1,\tau_i+5\}$ is coprime to both $\tau_i$ and $\tau_{i+1}$.
+For $1\le m\le\lfloor n/6\rfloor\le|\Tb|$ consider
+\[
+u,\ \tau_1{=}3,\ c_1,\ \tau_2,\ c_2,\ \dots,\ c_{m-1},\ \tau_m,\ 2 .
+\]
+All vertices lie in $A$.
+The $c_i$ lie in the disjoint open intervals $(\tau_i,\tau_{i+1})$, so they are distinct, and $c_i\ge4$, so none equals $2$.
+The edges are $u\tau_1$ ($u$ is coprime to $3$), the edges $\tau_ic_i$ and $c_i\tau_{i+1}$ (by the choice of $c_i$), $\tau_m2$ and $2u$ (odd numbers are coprime to $2$).
+There are $m+1$ odd and $m$ even vertices, so this is a $C_{2m+1}$.
+\end{proof}
+
+The case $k=1$ is also covered by the general arguments (the small-$\kappa$ regime and, for $n\le4800$, Lean), so Proposition~\ref{prop:k1} is not used; it is a useful independent check.
+M2 also showed that purely local (window) arguments cannot work for $m\ge2$: for example the window $[1144,1155]$ contains $9$ elements with no $C_5$ among them, and the gap $(12815,12831)$ between two odd numbers has no even number coprime to both.
+%===================================================================
+\section{Core lemmas}
+\label{sec:core}
+%===================================================================
+
+This section collects the lemmas that the finite criterion and both large-$n$ certificates rest on.
+Sections~\ref{sec:listlemmas}--\ref{sec:pool} are elementary; Sections~\ref{sec:dom}--\ref{sec:uniform} concern the box model of the large-$n$ part.
+
+\subsection{The list toolbox}
+\label{sec:listlemmas}
+
+\begin{lemma}[Lemma G, sorted Hall; \HAND, \LEAN]
+\label{lem:G}
+Let $(X_d)_{d}$ be finite sets indexed by finitely many demands $d$, and let $\lambda_d\le|X_d|$ be numbers.
+If the list $\{\lambda_d\}$ is good, then the sets $X_d$ have a system of distinct representatives.
+\end{lemma}
+
+\begin{proof}
+Process the demands in increasing order of $\lambda_d$ and choose greedily.
+When the $i$-th demand is processed, at most $i-1$ elements have been used, and its set has $|X_d|\ge\lambda_{(i)}\ge i$ elements, so an unused one remains.
+\end{proof}
+
+Only the \emph{sizes} of the candidate sets matter, so different demands may draw from different, overlapping pools (connectors from $E_A$, links from $P$).
+In Lean: \code{lemmaG}, via Mathlib's finite Hall theorem.
+
+\begin{lemma}[Monotone operations; \HAND, \LEAN]
+\label{lem:mono}
+\begin{enumerate}[label=(\alph*)]
+\item A sublist of a $\Delta$-good list is $\Delta$-good.
+\item If $\varphi:\Lambda'\to\Lambda$ is injective with $\lambda'\ge\varphi(\lambda')$ for all $\lambda'\in\Lambda'$, and $\Lambda$ is $\Delta$-good, then $\Lambda'$ is $\Delta$-good.
+\item If $\Lambda$ is $\Delta$-good and $0\le\sigma\le\Delta$, then $\{\max(0,\lambda-\sigma):\lambda\in\Lambda\}$ is $(\Delta-\sigma)$-good.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a), (b): in both cases $N_{\Lambda'}(v)\le N_\Lambda(v)$ for every $v$.
+(c): for $v\ge0$ the new count at $v$ equals $N_\Lambda(v+\sigma)\le\max(0,v+\sigma-\Delta)$.
+\end{proof}
+
+Part (c) is why an inclusion--exclusion error $e$ that affects every demand does not accumulate: lowering every lower bound by the same $e$ costs $e$ once, not once per demand.
+
+\begin{lemma}[Shift Lemma, corrected form (R5 Lemma 1.4); \HAND, \LEAN]
+\label{lem:shift}
+Let $\Lambda$ be $\Delta$-good, let $\mathrm{Ins}$ be a multiset of $s$ numbers, each at least $I$, and let $\Theta$ be a good list with $|\Theta|\le\tau$.
+If
+\[
+\Delta\ \ge\ s+\tau\qquad\text{and}\qquad \big(s=0\ \text{ or }\ I\ \ge\ s+\tau\big),
+\]
+then $\Lambda\uplus\mathrm{Ins}\uplus\Theta$ is good.
+\end{lemma}
+
+\begin{proof}
+Fix $v\ge0$ and count elements $\le v$.
+If $v<\Delta$, then $N_\Lambda(v)=0$.
+Either $v<I$, and the count is $N_\Theta(v)\le v$; or $v\ge I\ge s+\tau$, and the count is at most $s+\tau\le v$.
+If $v\ge\Delta$, the count is at most $(v-\Delta)+s+\tau\le v$.
+\end{proof}
+
+The meaning: a list with $\Delta$ spare room can absorb $s$ extra demands, provided each extra demand itself has many candidates.
+The inherited version required the inserted values only to be at least $s$; the correct requirement is ``at least $s+\tau$'' (or, in the form with a margin $c$, ``at least $s+c$'').
+Agent T6 found $110{,}000$ violations of the old form and none of the new one in $200{,}000$ random cases; Lean's \code{shift_lemma} is the corrected form.
+
+\begin{lemma}[Interleaving (R5 Lemma 1.5); \HAND, \LEAN]
+\label{lem:interleave}
+Let $x_1\le\cdots\le x_L$ and consider the consecutive pairs of $\IL(x)$, compared by the product of their entries (or by any function nondecreasing in both entries).
+\begin{enumerate}[label=(\alph*)]
+\item If $y_i\ge x_i$ for all $i$ (same length), every consecutive pair of $\IL(y)$ dominates the corresponding pair of $\IL(x)$ in both entries.
+\item \emph{(Removing the lowest values.)} If $y$ has length $L'=L-s$ and $y_i\ge x_{s+i}$ for all $i\le L'$, then the consecutive pairs of $\IL(y)$ dominate an injected sublist of the pairs of $\IL(x)$.
+\item Removing the \emph{highest} values is not monotone in this sense: $x=(1,1,10,10)$ has pair products $(10,10,10)$, while $(1,1,10)$ has $(10,1)$.
+\item Inserting a run of $e\ge1$ new vertices between two consecutive vertices of a path removes one pair and adds $e+1$ pairs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Each pair of $\IL(y)$ has the form $(y_{L+1-i},y_i)$ or $(y_i,y_{L-i})$, and each entry dominates the corresponding entry of $x$.
+(b) The pairs of $\IL(y)$ are $(y_{L'+1-i},y_i)$ and $(y_i,y_{L'-i})$.
+They dominate $(x_{L+1-i},x_{s+i})$ and $(x_{s+i},x_{L-i})$, because $y_{L'+1-i}\ge x_{s+L'+1-i}=x_{L+1-i}$ and $y_{L'-i}\ge x_{L-i}$.
+These in turn dominate the pairs $(x_{L+1-i},x_i)$ and $(x_i,x_{L-i})$ of $\IL(x)$, and the index ranges for $y$ lie inside those for $x$, which gives the injection.
+(c) and (d) are direct.
+\end{proof}
+
+\begin{lemma}[Last-element lemma (P2); \HAND, \LEAN]
+\label{lem:last}
+In the situation of Lemma~\ref{lem:interleave}(b),
+\[
+\mathrm{last}(\IL(y))=y_{\lceil L'/2\rceil}\ \ge\ x_{\lceil L/2\rceil}=\mathrm{last}(\IL(x)).
+\]
+\end{lemma}
+
+\begin{proof}
+$y_{\lceil L'/2\rceil}\ge x_{s+\lceil L'/2\rceil}$ and
+\[
+s+\lceil L'/2\rceil=L-\lfloor L'/2\rfloor\ \ge\ \lceil L/2\rceil .
+\qedhere
+\]
+\end{proof}
+
+This matters because the last element of a chain is a socket of the pad or of the closing link.
+In Lean: \code{il_pair_domination}, \code{il_last_element}.
+
+\begin{lemma}[Rank domination; \HAND, \LEAN]
+\label{lem:rankdom}
+Let a class be totally ordered by rank ($1$ = lowest).
+In any $k$-subset, the $i$-th largest element has rank at least $k-i+1$.
+If $r$ elements of a class of size $N_T$ are deleted, the $s$-th largest survivor has rank at least $N_T-r-s+1$.
+More generally, the $i$-th smallest element of a subset is at least the $i$-th smallest element of the whole class (in any order-preserving value).
+\end{lemma}
+
+\begin{proof}
+At most $i-1$ elements of the subset exceed its $i$-th largest element, and the subset has $k$ elements, so at least $k-i+1$ ranks lie at or below it.
+The second claim is the same count applied to the survivors: among the top $s+r$ elements of the class, at least $s$ survive.
+\end{proof}
+
+\begin{lemma}[Forced vertices, ``Lemma X'' (R2 B3); \HAND, \LEAN]
+\label{lem:X}
+Let $V$ be a finite multiset of reals and $F\subseteq V$ with $|F|=f$.
+If $B=F\cup\{\text{the } w-f \text{ largest elements of } V\setminus F\}$, then the $i$-th largest element of $B\setminus F$ is at least the $(i+f)$-th largest element of $V$.
+\end{lemma}
+
+\begin{proof}
+Removing $f$ elements from a multiset lowers its $i$-th largest value to at worst its $(i+f)$-th largest value.
+\end{proof}
+
+In the models, Lemma~\ref{lem:X} is applied with $f\le4$ forced vertices ($u^*$, the defect partner, and at most two pad partners), which is why the large-$n$ models shift every window down by $\SH=4/q$.
+
+\begin{lemma}[Slack; \HAND]
+\label{lem:slack}
+For every $m\le\lfloor n/6\rfloor$,
+\[
+|T_A|+k-(m+1)\;=\;|\Tb|+D-m\;\ge\;D .
+\]
+So after discarding any $x\le D$ vertices of $T_A\cup U$ one can still choose $t\le|T_A|$ and $j\le k$ with $t+j=m+1$.
+\end{lemma}
+
+\begin{proof}
+$|T_A|=|\Tb|-r$ and $k=r+D+1$ (Lemma~\ref{lem:budget}), and $m\le\lfloor n/6\rfloor\le|\Tb|$.
+\end{proof}
+
+\subsection{Pool counts and the inclusion--exclusion error}
+\label{sec:pool}
+
+\begin{lemma}[Pool lemma; \HAND, \LEAN{} (L4)]
+\label{lem:pool}
+Let $g$ be squarefree and coprime to $6$, with $\omega(g)=w$ prime factors.
+Then
+\begin{align*}
+\#\{x\le n\ \text{even}:\ \gcd(x,g)=1\}\ &\ge\ \tfrac n2\,\rho(g)-2^{w-1},\\
+\#\{x\in\Eb:\ \gcd(x,g)=1\}\ &\ge\ \tfrac n3\,\rho(g)-\tfrac23\,2^{w},\\
+\#\{x\in\Tb:\ \gcd(x,g)=1\}\ &\ge\ \tfrac n6\,\rho(g)-\tfrac12\,2^{w},\\
+\#\{x\in\Ub:\ \gcd(x,g)=1\}\ &\ge\ \tfrac n3\,\rho(g)-\tfrac23\,2^{w}.
+\end{align*}
+Moreover, if $g$ is the product of the primes $\ge5$ dividing $ab$, then $\rho(g)\ge\rho(a)\rho(b)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Evens.}
+Write $x=2y$ with $y\le\lfloor n/2\rfloor$; then $\gcd(x,g)=\gcd(y,g)$, and M\"obius inversion gives
+\[
+\#=\sum_{d\mid g}\mu(d)\Big\lfloor\frac{n}{2d}\Big\rfloor=\frac n2\rho(g)-\sum_{d\mid g}\mu(d)\Big\{\frac n{2d}\Big\}.
+\]
+Only the $2^{w-1}$ terms with $\mu(d)=+1$ can lower the count, each by less than $1$.
+
+\emph{The class $\Eb$.}
+For $d$ coprime to $6$, multiplication by $d$ permutes the residues $\{2,4\}$ modulo $6$, so
+\[
+\#\{x\in\Eb:\ d\mid x\}=|\Eb\cap[1,\lfloor n/d\rfloor]| .
+\]
+For real $X\ge0$ one checks on the six residues that $|\Eb\cap[1,X]|=X/3+\delta$ with $\delta\in(-2/3,2/3]$.
+So each M\"obius term $\mu(d)\#\{x\in\Eb:d\mid x\}$ equals $\mu(d)\,n/(3d)$ up to an error greater than $-2/3$, and summing over the $2^w$ divisors gives the bound.
+(This per-term argument is due to agent Q1; the naive Legendre bound gives only $2^w-2/3$, which is not enough for the constants of $C(n)$.)
+
+\emph{The classes $\Tb$ and $\Ub$.}
+In the same way, $\#\{x\in\Tb:d\mid x\}=|\Tb\cap[1,\lfloor n/d\rfloor]|$ because $d\cdot y\equiv3\pmod6$ iff $y\equiv3\pmod6$ for $d$ coprime to $6$, and $|\Tb\cap[1,X]|=X/6+\delta$ with $\delta\in(-1/2,1/2]$.
+The units are closed under multiplication by $d$, and $|\Ub\cap[1,X]|=X/3+\delta$ with $\delta\in[-1/3,2/3]$ up to the fractional part, which again gives an error above $-2/3$ per term.
+
+\emph{Products.}
+A prime $p\ge5$ dividing both $a$ and $b$ contributes $1-1/p\ge(1-1/p)^2$ to $\rho(g)$ and $(1-1/p)^2$ to $\rho(a)\rho(b)$.
+\end{proof}
+
+\begin{definition}[$W(n)$, $W_2(n)$ and $e(n)$]
+\label{def:W2}
+Let $W(n)$ be the largest $w$ such that the product of the first $w$ primes $\ge5$ is at most $n$.
+Let $W_2(n)$ be the maximum of $|P_1|+|P_2|$ over disjoint sets $P_1,P_2$ of primes $\ge5$ with $\prod P_1\le n$ and $\prod P_2\le n$.
+Put $e(n)=2^{W_2(n)}$.
+\end{definition}
+
+\begin{lemma}[Number of prime factors; \HAND{} + \EXACT, audited by O1, Q2]
+\label{lem:W2}
+For $a,b\le n$, the number of primes $\ge5$ dividing $ab$ is at most $W_2(n)\le\min(2W(n),W(n^2))$.
+The first $n$ with $W_2(n)\ge7,8,9,\dots,13$ are
+\[
+6{,}545,\quad 33{,}649,\quad 187{,}891,\quad 1{,}113{,}959,\quad 7{,}159{,}295,\quad 46{,}750{,}697,\quad 320{,}489{,}005,
+\]
+and the first $n$ with $W(n)\ge5,6,7,8$ are $85{,}085$; $1{,}616{,}615$; $37{,}182{,}145$; $1{,}078{,}282{,}205$.
+\end{lemma}
+
+\begin{proof}
+The primes $\ge5$ dividing $a$ form a set $P_1$ with product $\le n$; those dividing $b$ but not $a$ form a disjoint set $P_2$ with product $\le n$.
+For the maximum, replacing a set of primes by the same number of smaller primes keeps the products $\le n$, so it suffices to search over initial segments distributed between the two sets.
+The breakpoints were computed by exact search and bisection (\code{agents/p1/w2tail.py}, \code{agents/s2/wtable.py}) and confirmed independently by O1 and Q2.
+\end{proof}
+
+Consequently every demand count of Lemma~\ref{lem:pool} applied to a pair of sockets has error at most $e(n)$ in total (a link draws from two pools, with errors at most $2^{w-1}$ and $\frac12 2^w$).
+By Lemma~\ref{lem:mono}(c), subtracting $e(n)$ once from the certified slack accounts for all of them.
+Inside Lean, \code{Sieve.lean} and \code{SieveW.lean} prove these bounds in the form used by $C(n)$ (\code{LEv_lower}, \code{LT_lower}, \code{LE_lower}) and the $W$, $W_2$ bounds at the relevant $n$.
+
+\subsection{Distribution models and Lemma C}
+\label{sec:lemmaC}
+
+The large-$n$ certificates need lower bounds for the $\rho$-values of the vertices at given ranks.
+They are expressed through a \emph{model distribution}.
+
+\begin{definition}[Positions and quantiles]
+For a class $X\in\{\Ub,\Tb\}$ with values $v(x)$ (in the large-$n$ part, $v=\rho$ or a certified value $v=\cert\le\rho$), a \emph{model distribution function} $F_X$ is a nondecreasing function with
+\[
+\#\{x\in X:\ v(x)\le y\}\ \le\ q\,F_X(y)\qquad\text{for all } y .
+\]
+Its \emph{quantile} is $Q_X(s)=\min\{y:\ F_X(y)\ge s\}$.
+A \emph{model position} $s$ (in $q$-units) for a vertex means that the vertex has rank $R\ge sq$ in the ascending $v$-order of $X$.
+\end{definition}
+
+\begin{lemma}[Lemma C (R1); \HAND, \LEAN]
+\label{lem:C}
+If $\#\{x\in X:v(x)\le y\}\le qF_X(y)$ for all $y$, then the $i$-th smallest value satisfies $v_{(i)}\ge Q_X(i/q)$.
+Consequently a vertex at model position $s$ has value at least $Q_X(s)$.
+\end{lemma}
+
+\begin{proof}
+$\#\{x:v(x)\le v_{(i)}\}\ge i$, so $F_X(v_{(i)})\ge i/q$, hence $v_{(i)}\ge Q_X(i/q)$.
+\end{proof}
+
+This lemma is how all counting errors of the model enter: an error in the count of elements below a value is absorbed into $F_X$ (for example as an extra point mass, an ``atom''), and Lemma~\ref{lem:C} turns it into a pessimistic quantile.
+In Lean (\code{AsymReduce.lean}) Lemma~C is stated and proved, but audit V3 noted that this formal statement is close to a tautology and that the CRT and quantile lemmas there are groundwork not yet consumed by a complete theorem.
+
+\subsection{The large-\texorpdfstring{$n$}{n} strategy and the Domination Theorem}
+\label{sec:dom}
+
+\paragraph{Strategy.}
+Given $A$ and $m$, the large-$n$ strategy chooses
+\begin{itemize}
+\item a split $t+j=m+1$ (from a finite grid of candidates);
+\item $u^*$, the unit of $U$ with the largest value $v$;
+\item a defect partner: $\tau_{\mathrm{def}}\in T_A$ coprime to $u^*$ (TU) or $u'\in U\setminus\{u^*\}$ coprime to $u^*$ (UU), with value at least a certified threshold $x$ or $y$ (Proposition~\ref{prop:defect});
+\item bridges: $u^*$ and the $j-1$ (TU) or $j-2$ (UU) largest-$v$ other units, arranged heavy/light;
+\item a block: the defect partner (TU) and the $t-1$ largest-$v$ other elements of $T_A$, or (UU) the $t$ largest-$v$ elements of $T_A$, arranged heavy/light;
+\item connectors, pads and links by Lemma~G.
+\end{itemize}
+The strategy may depend on all of $A$; it is chosen after the adversary has fixed $A$.
+
+\paragraph{Lower bounds.}
+By Lemma~\ref{lem:pool}, in $q$-units, a link between two units with values $c,c'$ has at least
+\[
+\big(3cc'-d_E-d_S\big)^+ +\big(cc'-\rho_T-t\big)^+ \;-\;e/q
+\]
+candidates (even pool $3q\rho\rho'$ minus deletions, plus $T$-pool $q\rho\rho'$ minus deleted and block elements), and a connector or pad with socket values $c,c'$ has at least
+\[
+2cc'-d_E\;-\;e/q
+\]
+candidates, where $d_E=|D_E|/q$, $d_S=|D_S|/q$.
+Such a lower bound is called \emph{$\rho$-only}: it depends on the sockets only through their values, is nondecreasing in them, and otherwise depends only on $(r,t,D_E,D_S)$.
+
+\begin{theorem}[Domination (R1); \HAND, audited by T6 and V5]
+\label{thm:dom}
+Fix $(k,r,D_E,D_S,m)$ and a split $(j,t)$.
+Let $a_{(1)}\le a_{(2)}\le\cdots$ be the values of all units and $b_{(1)}\le b_{(2)}\le\cdots$ those of all of $\Tb$.
+The \emph{model} uses bridges with values $a_{(k-j+1)},\dots,a_{(k)}$ (the $j$ largest among the $k$ smallest units), a block with values $b_{(N_T-r-t+1)},\dots,b_{(N_T-r)}$ (the $t$ largest after deleting the $r$ largest), the same heavy/light arrangement, and $D_E^{M}=\min(D,N_E)$.
+If every vertex used by the strategy satisfies $v(x)\le\rho(x)$, then position by position the actual list of $\rho$-only lower bounds dominates the model list.
+\end{theorem}
+
+\begin{proof}
+\emph{Units.}
+Let $u_{(1)}\le\cdots\le u_{(k)}$ be the values of $U$.
+The $i$-th smallest element of a $k$-subset is at least the $i$-th smallest of all units, so $u_{(i)}\ge a_{(i)}$ (Lemma~\ref{lem:rankdom}).
+The strategy takes the top $j$ of $U$, whose values $u_{(k-j+i)}$ dominate the model's $a_{(k-j+i)}$ elementwise.
+
+\emph{$\Tb$-deletions.}
+The $s$-th largest element of $T_A$ is at least the $(s+r)$-th largest of $\Tb$, since among the top $s+r$ elements of $\Tb$ at least $s$ survive.
+So the top $t$ of $T_A$ dominate $b_{(N_T-r-t+1)},\dots,b_{(N_T-r)}$ elementwise; equality holds when the adversary deletes the $r$ largest.
+
+\emph{Arrangement.}
+By Lemma~\ref{lem:interleave}(a), elementwise domination of the sorted chains gives domination of every consecutive pair of the interleaves.
+
+\emph{Penalties.}
+The connector bound decreases in $D_E$ and the link bound depends on $D_E+D_S=D$ only; so the worst split is $D_E=\min(D,N_E)$.
+The $T$-link penalty $r+t$ does not depend on which elements are deleted.
+
+\emph{Validity.}
+Since $v\le\rho$ for the sockets and $\rho(g)\ge\rho(a)\rho(b)$, every $\rho$-only bound is a true lower bound for the candidate count, up to the error $e$ (Lemma~\ref{lem:pool}).
+Since all bounds are nondecreasing in the socket values, each actual entry dominates the model entry at the same position.
+\end{proof}
+
+\begin{remark}
+Two points of the theorem are easy to get wrong.
+(1) The worst deletion is that of the \emph{highest}-$v$ elements of $\Tb$, while the monotone operation on interleaves removes the \emph{lowest} (Lemma~\ref{lem:interleave}(b),(c)).
+(2) The hypothesis $v\le\rho$ is automatic for $n<P_7$ (Lemma~\ref{lem:P7}), and below $81{,}578$ we take $v=\rho$ exactly.
+For $n\ge P_7$ it may fail for vertices with $\rho<1/2$; these are treated by the $Z_2$ lemma (Section~\ref{sec:z2}).
+The forced defect endpoints are handled by Lemma~\ref{lem:X}: the free part of each chain is dominated by the model window shifted down by $\SH=4/q$, and the forced vertices enter the model list explicitly with their own lower bounds.
+\end{remark}
+
+\subsection{Existence of the defect partner}
+
+\begin{proposition}[Defect partners (R2 B2), with explicit constants (V5); \HAND]
+\label{prop:defect}
+Let $\rho^*=\rho(u^*)$, and suppose the counts of vertices with value below $y$ are bounded by $qF_X(y)$ as in Section~\ref{sec:lemmaC}.
+\begin{enumerate}[label=(\alph*)]
+\item (TU) The number of $\tau\in T_A$ coprime to $u^*$ with $\rho(\tau)\ge x$ is at least
+\[
+q\big(\rho^*-F_T(x)-\rho_T\big)-\tfrac23\,2^{\omega(u^*)}-\tfrac53 .
+\]
+\item (UU) The number of $u'\in U\setminus\{u^*\}$ coprime to $u^*$ with $\rho(u')\ge y$ is at least
+\[
+q\big(\kappa-F_U(y)-2(1-\rho^*)\big)-\tfrac23\,2^{\omega(u^*)}-\tfrac53 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:pool}, at least $q\rho^*-\frac12 2^{\omega(u^*)}-\frac13$ elements of $\Tb$ are coprime to $u^*$ (the $-\frac13$ accounts for $|\Tb|\ge q-\frac13$).
+At most $qF_T(x)$ elements of $\Tb$ have value below $x$, and at most $r=\rho_Tq$ are deleted.
+(b) At least $2q\rho^*-\frac23 2^{\omega(u^*)}$ units are coprime to $u^*$.
+There are at most $2q+\frac23$ units, of which $k$ are in $U$; so at least $2q\rho^*-\frac232^{\omega}-(2q+\frac23-k)$ elements of $U$ are coprime to $u^*$.
+Remove the at most $qF_U(y)$ elements of value below $y$, and $u^*$ itself.
+In both cases the total loss beyond the main term is at most $\frac23 2^{\omega(u^*)}+\frac53$ (V5's accounting: pool error, rounding of class sizes, and $u^*$).
+\end{proof}
+
+The certificates accept a threshold $x$ (or $y$) only if the main term exceeds $\THR=(2^{\max(5,W(n))}+2)/q$.
+For $n\le81{,}578$, $\omega(u^*)\le W(n)\le4$, so the loss is at most $\frac23\cdot16+\frac53=12\frac13\le34=2^5+2$: the threshold covers it (V5, item (d) in Section~\ref{sec:m1v5}).
+For larger $n$, $2^{W(n)}+2\ge\frac23 2^{W(n)}+\frac53$ for $W(n)\ge5$, so the threshold covers it as well.
+
+\subsection{The box model and the explicit Hall list}
+\label{sec:boxmodel}
+
+\paragraph{The grid.}
+The region $\kappa\in[1/20,2]$, $\rho_T\in[0,\min(\kappa,1)]$, $\mu\in(0,1]$ is covered by closed boxes
+\[
+[a,a+h]\times[b,\ \min(b+h,\,a+h,\,1)]\times[c,c+h],\qquad h=\tfrac1{20},
+\]
+with $a\in\{h,2h,\dots,2-h\}$, $b<\min(a+h,1)$ and $c<1$: in total $12{,}180$ boxes, of which $19$ are the \emph{strip boxes} (Section~\ref{sec:regimes}) and $12{,}161$ are ordinary.
+
+\paragraph{Box parameters.}
+For a box write $\kappa_{\mathrm{lo}}=a$, $\kappa_{\mathrm{hi}}=a+h$, $\rho_{\mathrm{lo}}=b$, $\rho_{\mathrm{hi}}=\min(b+h,a+h,1)$, $\mu_{\mathrm{hi}}=c+h$, and
+\[
+d=\kappa_{\mathrm{hi}}-\rho_{\mathrm{lo}},\qquad d_E=\min(d,2),\qquad d_S=\min(d-d_E,1),
+\]
+\[
+j_{\mathrm{lo}}=\max\big(0,\ \mu_{\mathrm{hi}}-(1-\rho_{\mathrm{hi}})\big),\qquad j_{\mathrm{hi}}=\min(\kappa_{\mathrm{lo}},\mu_{\mathrm{hi}}).
+\]
+The model is pessimistic in every coordinate: unit values are read at $\kappa_{\mathrm{lo}}$, $\Tb$ values at $\rho_{\mathrm{hi}}$, deletion penalties at $d$ (which bounds $D/q$), and $\mu$ at $\mu_{\mathrm{hi}}$.
+
+\paragraph{Options.}
+An option is a kind (TU or UU), a value $j=j_{\mathrm{lo}}+(j_{\mathrm{hi}}-j_{\mathrm{lo}})\,i/12$ on a $13$-point grid ($i=0,\dots,12$), $t=\mu_{\mathrm{hi}}-j$, and an orientation of the block.
+The value $\rho^*$ of $u^*$ is the quantile $Q_U(\kappa_{\mathrm{lo}})$, and the partner thresholds $x$, $y$ are the largest grid values that satisfy Proposition~\ref{prop:defect} with surplus above $\THR$.
+
+\paragraph{The explicit Hall list (R2, R6; built by \texttt{build\_explicit}).}
+Fix $M$ (the number of cells).
+\begin{itemize}
+\item \emph{Bridge window.} If $j\ge3/q$, put $n_b=j$ and cut the unit window $[\kappa_{\mathrm{lo}}-\SH-n_b,\ \kappa_{\mathrm{lo}}-\SH]$ into $M$ cells, each represented by the quantile value at its \emph{lower} end.
+The bridge path is $[\rho^*]+\IL(\text{cells except the top})+[\text{top cell}]$, and its consecutive pairs are links with the link lower bound above; the two end pairs have weight one demand each ($1/q$), the interior pairs weight $n_b/M$ per cell.
+\item \emph{Block window.} If $t>0$, cut the $\Tb$-window $[1-\rho_{\mathrm{hi}}-t-\SH,\ 1-\rho_{\mathrm{hi}}-\SH]$ into $M$ cells; the block sequence is $[x\text{ or }y]+\IL(\text{cells})+[\text{end of the bridge path}]$ (in either orientation), with the connector bound $2cc'-d_E$; again end pairs weigh one demand each and interior pairs $t/M$.
+\item \emph{UU with $t=0$.} The bridge path is $[y]+\IL(\text{cells})+[\rho^*]$.
+\end{itemize}
+Thus the list contains every demand of the cycle: interior links and connectors in cells, and the pad, the defect-side demand and the end of the bridge path as explicit single items.
+Without $T$-links, $406$ boxes (all with $\kappa\ge1$) would fail, so $T$-links are essential.
+
+\paragraph{The certified slack.}
+For a list of items $(\LB_i,w_i)$ (lower bound in $q$-units, weight), let $\Mass(v)$ be the total weight of items with $\LB\le v$, and let $\RUNS(v)$ be the number of maximal runs of consecutive cells with $\LB\le v$, summed over the interleave chains.
+With $u=6/n=1/q$, the \emph{certified slack} of an option is
+\[
+G_{pv}(u)=\min_{v\in\{\LB_i\}}\Big[v-\Mass(v)-\big(\RUNS(v)+C_0\big)u\Big]-\mathcal D-\big(e+\RES\big)u-\tau ,
+\]
+where $\mathcal D$ is the Cell-Lemma deficit ($\mathcal D=(2n_b+t)/M$, or $n_b/M$ for UU with $t=0$), $C_0=6$, $e=e(n)$, $\RES=16$, and $\tau$ is a reserve for tail demands ($\tau=3.5\cdot10^{-5}$ in P1's model, $\tau=0$ in M1's).
+The \emph{gap} is $G_{pv}\,q$ demands.
+A weaker variant $G_{mv}$ (agent S2) replaces $\RUNS(v)$ by $\max_v\RUNS(v)$; both are valid.
+
+\subsection{The Cell Lemma}
+\label{sec:cell}
+
+The Cell Lemma converts the cell-discretised model into a bound on the real Hall list.
+We give it in the form of agent U3's independent re-derivation, which makes every hypothesis explicit; the original is S2's, extended to general $M$ by P1.
+
+\paragraph{Setting.}
+A population window $[\mathrm{lo},\mathrm{lo}+l]$ (in $q$-units) is cut into $M$ cells of width $w=l/M$, and the model value of cell $a$ is $c_a=g(aw)$, where $g$ is the model quantile function on the window.
+The real window holds $N$ sorted values $z_1\le\cdots\le z_N$.
+$\Lambda$ denotes the option's lower-bound function, nondecreasing in the product of the two socket values.
+The real path has the model's shape: (B) a bridge path $[u^*]+\IL(z_1,\dots,z_{N-1})+[z_N]$; (F) a full $\Tb$-block in either orientation, or a UU bridge with $t=0$; (L) a bulk interleave only.
+
+\begin{lemma}[Cell Lemma (S2; general $M$ by P1; re-derived by U3); \HAND{} (condensed proof), audited by O1, U3, V5]
+\label{lem:cell}
+Assume
+\begin{itemize}
+\item[(H0)] $wq\ge1$, i.e.\ $lq\ge M$;
+\item[(H1)] $z_i\ge g\big(l-(N-i)/q\big)$ for every $i$ (\emph{top-anchored domination});
+\item[(H2)] $2\le N\le\lfloor lq\rfloor+1$.
+\end{itemize}
+Then for every threshold $v$,
+\[
+\#\{\text{real pairs with }\LB\le v\}\ <\ q\,\Mass(v)+q\,\mathcal D+\RUNS(v)+E,
+\]
+where $\mathcal D=2w$ for (B) and $\mathcal D=w$ for (F), (L), summed over the windows of the option, and $E=1$ for the explicit model and $E=2$ for the bulk model.
+The certificates use the larger constant $C_0=6$ in place of $E$.
+\end{lemma}
+
+\begin{proof}[Proof (U3's six steps; condensed in the source)]
+\emph{Step 0 (worst real list).}
+Counts can only fall when real values rise, so we may assume equality in (H1).
+By Lemma~\ref{lem:interleave}(b) and Lemma~\ref{lem:last}, removing lowest elements only helps, so we may take $N=\lfloor lq\rfloor+1$, with the bottom position $s_1\in[0,1/q)$.
+
+\emph{Step 1 (index pairs).}
+Real pair number $p$ of the interleave is $(x_{\lceil p/2\rceil},\,x_{L-\lfloor p/2\rfloor})$; odd and even $p$ form two chains.
+Their model counterparts are
+\[
+A_a=(c_a,\,c_{K-1-a}),\qquad B_a=(c_a,\,c_{K-2-a}),
+\]
+where $K$ is the number of cells of the chain.
+
+\emph{Step 2 (domination).}
+The low and high positions of each real pair sum to at least $l-2/q$.
+With (H0), the cell indices of the two sockets then sum to at least $K-1$ (first chain) or $K-2$ (second chain), so each real pair dominates the model pair of its chain with the same low cell.
+
+\emph{Step 3 (per-run count).}
+Within a maximal run of selected cells $\{c:\LB_c\le v\}$ there are at most $\lceil |\mathrm{run}|\,wq\rceil<|\mathrm{run}|\,wq+1$ real low elements.
+Summing over runs gives at most $q\Mass(v)+\RUNS(v)$.
+
+\emph{Step 4 (interleave middle).}
+The real pairs whose low cell has no model counterpart number at most $(L-1)-(K-1)wq+2s_1q$, which is less than $2wq$ for (B) and less than $wq+1$ for (F), (L).
+They are counted in full at every $v$; this produces $q\mathcal D$ and part of $E$.
+
+\emph{Step 5 (end pairs).}
+The end pairs of the real path are dominated by the model end pairs, which carry weight one demand each; this uses (H0).
+
+\emph{Step 6.}
+Adding Steps 3--5 and using that the real count is an integer gives the strict inequality with the stated $E$.
+\end{proof}
+
+\paragraph{Remarks on the hypotheses.}
+\begin{itemize}
+\item (H0) is the only place where $M$ enters.
+S2 stated it but never enforced it; P1 enforces it per option by requiring every non-empty window to have length at least $(M+2)/q$.
+Since the certificate is a separate statement per box and option, $M$ may be chosen per box (and P1 and M1 do so).
+\item (H2) is an obligation on the strategy and the box cover: the real window must not hold more elements than the model window.
+It could fail only for $0<j<3/q$, which the grid never produces (for M1's range this is item (b) of Section~\ref{sec:m1v5}).
+\item U3 found S2's proof correct, with one unstated harmless point: the rank-equal-cell hypothesis needs $N\le lq$, which the strategy can always arrange by dropping lowest elements.
+\item $\RUNS(v)$ is computed exactly per (box, option, $v$); the often quoted ``$\RUNS\le14$'' is a measurement and is not used.
+\end{itemize}
+
+\paragraph{Evidence.}
+O1 tested the allowance with its own integer simulator ($4{,}000$ random instances, $40$ hill-climbs; dropping the deficit term gives violations).
+U3 ran an integer simulator on P1's model at $n\in\{81{,}578,100{,}000,200{,}000\}$, $M\in\{200,400,800\}$ and $30$ boxes: $6{,}366$ checks, $0$ violations, while dropping $\mathcal D$ gives violations up to $+322$.
+V5 re-checked the lemma and Step 0 with $1.56$ million simulated checks, $0$ violations.
+\emph{An independent, fully detailed written proof of the Cell Lemma would strengthen the argument; the source gives the six steps at the level reproduced above.}
+
+\subsection{From a certificate to cycles}
+\label{sec:boxthm}
+
+\begin{theorem}[Box certificate implies cycles; \HAND, relying on the box cover of Section~\ref{sec:cover}]
+\label{thm:boxcert}
+Fix $n$, a non-strip box, and a valid model (distribution functions $F_U,F_T$ satisfying Lemma~\ref{lem:C} with values $v\le\rho$ for all used vertices).
+Suppose some option of the box is admissible and satisfies $G_{pv}\ge0$, and that the tight-option side condition holds.
+Then every instance $(n,A,m)$ with $m\ge2$ whose parameters lie in the box contains $C_{2m+1}$.
+\end{theorem}
+
+\begin{proof}
+Let $(n,A,m)$ be such an instance.
+By the box cover (Section~\ref{sec:cover}, M1--M5) the strategy of Section~\ref{sec:dom}, run with an integer split $(j_{\mathrm{act}},t_{\mathrm{act}})$ derived from the option, produces a cycle shape whose demand list is dominated, item by item, by the explicit model list, except for at most $\RES$ demands of size $O(1)$ (enumerated in Section~\ref{sec:cover}) and at most two tight-option extras.
+The free parts of the chains are top sub-windows of the model windows shifted by $\SH$ (Lemma~\ref{lem:X}), so by Theorem~\ref{thm:dom} and Lemma~\ref{lem:C} hypothesis (H1) of the Cell Lemma holds.
+By Lemma~\ref{lem:cell}, for every $v$ the number of real interior pairs with lower bound at most $v$ is less than $q\Mass(v)+q\mathcal D+\RUNS(v)+C_0$; the explicit items (ends, pad, defect side) are counted in $\Mass$ with weight one demand each.
+Subtracting the inclusion--exclusion error $e$ once (Lemma~\ref{lem:mono}(c)) and the reserve $\RES$, the condition $G_{pv}\ge0$ says exactly that the list of real lower bounds, minus $e$, is $(\RES+\tau q)$-good.
+The $O(1)$ demands and the tight-option extras are then inserted by the Shift Lemma~\ref{lem:shift}; the side condition guarantees that each has enough candidates.
+The resulting list is good, so Lemma~G gives a system of distinct representatives and Lemma~\ref{lem:assembly} gives $C_{2m+1}$.
+\end{proof}
+
+\subsection{The Uniform Lemma}
+\label{sec:uniform}
+
+A certificate is computed at one reference value of $n$.
+The Uniform Lemma (agent P1) shows that it remains valid for all larger $n$ on a plateau where $e(n)$ and $W(n)$ are constant.
+
+\begin{lemma}[Uniform Lemma (P1); \HAND, audited by Q2 and V5]
+\label{lem:uniform}
+Fix a box, an option and $M$.
+Let $u_{\mathrm{ref}}=6/n_{\mathrm{ref}}$, and let $I$ be an interval of $n\ge n_{\mathrm{ref}}$ on which
+\[
+e(n)\,u\le e_{\mathrm{ref}}\,u_{\mathrm{ref}}\qquad\text{and}\qquad \THR(n)\le\THR_{\mathrm{ref}} .
+\]
+Assume the model at every $n\in I$ is at least as favourable as at $n_{\mathrm{ref}}$ in the sense below (quantiles nondecreasing as $u$ decreases).
+If the option is admissible at $u_{\mathrm{ref}}$ and $G_{pv}(u_{\mathrm{ref}})\ge g$ (computed with $e_{\mathrm{ref}}$ and $\THR_{\mathrm{ref}}$), then for every $n\in I$ the box is certified with a gap of at least $g\,q_{\mathrm{ref}}$ demands.
+\end{lemma}
+
+\begin{proof}
+Write $u=6/n\le u_{\mathrm{ref}}$.
+
+\emph{Admissibility is monotone.}
+Each admissibility rule only weakens as $u$ decreases: $j\ge u$ (TU) and $j\ge2u$ (UU); $n_b=j$ iff $j\ge3u$; the window length $\ge(M+2)u$; the two tight-option rules (they drop an option when $t$ or $j$ is within $2u$ of exhaustion, a condition that becomes harder to meet); and the existence of $x$ and $y$, because the surplus does not decrease, $F_T$ and $F_U$ do not increase, and $\THR(u)\le\THR_{\mathrm{ref}}$.
+
+\emph{Model quantiles are monotone.}
+Every cell value has the form $V[\min\{k:S_k\ge s(u)\}]$, where $s(u)$ is the cell's target position, decreasing in $u$ (for example $s(u)=\kappa_{\mathrm{lo}}-n_b+wi-(4+533)u-6\varepsilon$ for bridge cells in P1's CRT model).
+So the cell values at $u$ are pointwise at least those at $u_{\mathrm{ref}}$, and the $u_{\mathrm{ref}}$ values are valid lower-end quantiles at the true $n$.
+
+\emph{Fixed class sets.}
+Apply Lemma~\ref{lem:cell} at the true $n$ with the $u_{\mathrm{ref}}$ quantiles.
+Every real pair in cell class $c$ has $\LB\ge\LB_c(u_{\mathrm{ref}})$, so the real pairs with $\LB\le v$ lie in the classes of the \emph{fixed} set $S_{\mathrm{ref}}(v)=\{c:\LB_c(u_{\mathrm{ref}})\le v\}$, and
+\[
+\#\{\LB\le v\}\le q\,\Mass^{\mathrm{int}}_{\mathrm{ref}}(v)+q\mathcal D+\RUNS_{\mathrm{ref}}(v)+\#\{\text{end pairs}\le v\}+C_0 .
+\]
+The class weights $n_b/M$, $t/M$ and the deficit $\mathcal D$ do not depend on $u$; each end pair weighs one demand, which is $u$ in $q$-units.
+
+\emph{Conclusion.}
+Dividing by $q$, the slack at $u$ is at least
+\[
+\min_v\Big[v-\Mass^{\mathrm{fix}}_{\mathrm{ref}}(v)-\big(\#\mathrm{end}_{\mathrm{ref}}(v)+\RUNS_{\mathrm{ref}}(v)+C_0+\RES\big)u-e(n)u\Big]-\mathcal D-\tau\ \ge\ G_{pv}(u_{\mathrm{ref}}),
+\]
+because every coefficient of $u$ is nonnegative, $u\le u_{\mathrm{ref}}$ and $e(n)u\le e_{\mathrm{ref}}u_{\mathrm{ref}}$.
+The gap in demands is then at least $G_{pv}(u_{\mathrm{ref}})\,q\ge g\,q_{\mathrm{ref}}$.
+\end{proof}
+
+The lemma does \emph{not} claim that $\max_v\RUNS(v)$ is monotone in $n$ (it is not); it uses the per-threshold count of a fixed class set.
+So one exact full-grid run at the start of each plateau covers the whole plateau.
+Agent Q2 audited the proof (no false step) and tested it: $13{,}743$ (box, option, $M$) checks with no lost option, and $200$ values of $n$ (every residue mod $6$, both sides of every breakpoint, up to $7.9\cdot10^{11}$) with no decrease of the gap.
+%===================================================================
+\section{The regime decomposition for large \texorpdfstring{$n$}{n}}
+\label{sec:regimes}
+%===================================================================
+
+For $n\ge4801$ and $m\ge2$ every instance $(n,A,m)$ with $|A|=f(n)+1$ is assigned to one of four regimes according to its parameters $(\kappa,\rho_T,\mu)$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+regime & condition & $4801\le n\le81{,}578$ & $n\ge81{,}578$\\
+\midrule
+small $\kappa$ & $k<q/20$ & M1, Prop.~\ref{prop:m1smallk} & S1, Thm.~\ref{thm:smallk}\\
+box & in a non-strip box of the grid & M1, Lemma~\ref{lem:uniformI} & P1, Thm.~\ref{thm:cert81578} + Lemma~\ref{lem:uniform}\\
+strip & in one of the $19$ strip boxes & M1, Prop.~\ref{prop:m1strip} & O3, Thm.~\ref{thm:strip}\\
+boundary & $\kappa>2$ or $\rho_T>1$ & M1, Lemma~\ref{lem:m1boundary}; or M3 & M3, Section~\ref{sec:boundary}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The case $m=1$ is always Theorem~\ref{thm:P}.
+For $n\ge P_7$ every regime additionally uses the $Z_2$ lemma (Section~\ref{sec:z2}).
+
+\subsection{Covering the parameter space}
+
+\begin{lemma}[Every non-boundary instance lies in a box or in the small-$\kappa$ regime; \HAND, \LEAN]
+\label{lem:existsbox}
+Let $(n,A,m)$ be an instance with $|A|=f(n)+1$ and $1\le m\le\lfloor n/6\rfloor$, and suppose $3k\le n$ and $6r\le n$ (that is, $\kappa\le2$ and $\rho_T\le1$).
+If $k\ge q/20$, then $(\kappa,\rho_T,\mu)$ lies in a closed box of the grid of Section~\ref{sec:boxmodel}.
+\end{lemma}
+
+\begin{proof}
+We have $1/20\le\kappa\le2$, $0\le\rho_T<\kappa$ (since $r\le k-1$) and $0<\mu\le1$.
+Take $a=h\lfloor\kappa/h\rfloor$ (or $a=2-h$ if $\kappa=2$), $b=h\lfloor\rho_T/h\rfloor$ (or $1-h$ if $\rho_T=1$) and $c=h\lceil\mu/h\rceil-h$.
+Then $a\le\kappa\le a+h$, $b\le\rho_T\le\min(b+h,a+h,1)$ because $\rho_T<\kappa\le a+h$ and $\rho_T\le1$, and $c<\mu\le c+h$; and $a\ge h$, $b<\min(a+h,1)$, $c<1$, so the box is in the grid.
+In Lean this is \code{exists_box} (\code{AsymReduce.lean}), stated with the integer conditions $n\le120k$, $3k\le n$, $6r\le n$.
+\end{proof}
+
+\begin{lemma}[The strip boxes (O3, Lemma A.1); \HAND]
+\label{lem:stripboxes}
+A box is a \emph{strip box} when $j_{\mathrm{hi}}<j_{\mathrm{lo}}$, i.e.\ when no split $j+t=\mu_{\mathrm{hi}}$ with $j\le\kappa_{\mathrm{lo}}$ and $t\le1-\rho_{\mathrm{hi}}$ exists.
+The strip boxes are exactly the $19$ boxes with $b=a$, $c=19/20$ and $a\in\{1/20,\dots,19/20\}$.
+Every instance in a strip box has
+\[
+D=k-1-r\ \le\ hq-1\ <\ q/20,\qquad k\le q,\qquad 0.95\,q\le m\le\lfloor q\rfloor .
+\]
+\end{lemma}
+
+\begin{proof}
+The condition is $\kappa_{\mathrm{lo}}<\mu_{\mathrm{hi}}-1+\rho_{\mathrm{hi}}$.
+If $a\ge1$ it fails, because $\rho_{\mathrm{hi}}\le1$ and $\mu_{\mathrm{hi}}\le1$.
+If $a<1$ and $b\le a-h$, then $\rho_{\mathrm{hi}}\le a$, which would force $\mu_{\mathrm{hi}}>1$.
+If $b=a$, then $\rho_{\mathrm{hi}}=a+h$ and the condition becomes $\mu_{\mathrm{hi}}>1-h$, i.e.\ $c=19/20$.
+The box with $a=0$ belongs to the small-$\kappa$ regime.
+A real instance in the box has $\kappa\le a+h$ and $\rho_T\ge a$, so $D=k-1-r\le(\kappa-\rho_T)q-1\le hq-1$.
+\end{proof}
+
+\subsection{The box cover: monotonicities M1--M5}
+\label{sec:cover}
+
+Theorem~\ref{thm:boxcert} needs that every real instance in a box is dominated by the box's model.
+This is agent S2's ``box cover'' (\code{agents/s2/GAPS.md}, Sections 2--4).
+It consists of five monotonicities, each an elementary rank or count inequality, plus an accounting of $O(1)$ terms.
+V5 audited it and found it sound.
+We reproduce the argument at the level of detail of the source.
+
+\begin{sketch}{\code{agents/s2/GAPS.md}, \S3}
+\begin{itemize}
+\item \textbf{M1 ($\kappa$).}
+$k\ge\kappa_{\mathrm{lo}}q$, so $u^*$ has value at least $Q_U(\kappa_{\mathrm{lo}})$ (the $k$-th smallest unit), and the top $j$ of $U$ occupy ranks $k-j+1,\dots,k\ge\kappa_{\mathrm{lo}}q-j+1,\dots,\kappa_{\mathrm{lo}}q$.
+Also $D=k-1-r\le(\kappa_{\mathrm{hi}}-\rho_{\mathrm{lo}})q=dq$, and penalties depend on $D$ only through this bound.
+The model takes the value side at $\kappa_{\mathrm{lo}}$ and the penalty side at $\kappa_{\mathrm{hi}}$, independently, which is pessimistic.
+\item \textbf{M2 ($\rho_T$).}
+$r\le\rho_{\mathrm{hi}}q$; the $s$-th largest element of $T_A$ is at least the $(s+r)$-th largest of $\Tb$, hence at least the $(s+\rho_{\mathrm{hi}}q)$-th largest.
+The link penalty $-r$ is also worst at $\rho_{\mathrm{hi}}$.
+\item \textbf{M3 ($D$ split).}
+The connector bound falls with $D_E$ and the link bound depends on $D_E+D_S$ only, so the worst case is $D_E=\min(D,|\Eb|)$; in the model $d_E=\min(d,2)$, $d_S=\min(d-d_E,1)$.
+(The cap $2$ ignores that $|\Eb|$ can be $2q+\frac23$; this matters only when $d>2$, in the last $\kappa$-box with $\rho_{\mathrm{lo}}=0$, where every connector bound is $\le0$ and only UU0 options, which have no connectors, can pass. So the imprecision is harmless; V5 and M1 item (c).)
+\item \textbf{M4 ($\mu$, $m$ below the corner).}
+The real $m\le\mu_{\mathrm{hi}}q$.
+Choose an integer split $(j_{\mathrm{act}},t_{\mathrm{act}})$ with $t_{\mathrm{act}}\ge1$ (TU: $t_{\mathrm{act}}=\lfloor tq\rfloor+1$; UU with $t>0$: $t_{\mathrm{act}}=\lfloor tq\rfloor$) and $j_{\mathrm{act}}$ at most the available supply, summing to $m+1$; this is possible for all $m\ge2$ ($m=1$ is Theorem~\ref{thm:P}).
+The real bridge list is then a top sub-window of the model bridge window containing the same top element, and the real block is the top $t_{\mathrm{act}}$ of the $\Tb$-window.
+By Lemma~\ref{lem:interleave}(b) the real interior pair lists are injection-dominated sublists; the end pairs only improve, because the real ends are the heaviest elements; and the link penalty $-t$ only decreases.
+The pure-bridge shape ($t=0$) is needed only when the model itself has $t=0$.
+\item \textbf{M5 (existence thresholds).}
+The thresholds $x,y$ are monotone in $\rho(u^*)\ge Q_U(\kappa_{\mathrm{lo}})$ and in $\rho_{\mathrm{hi}}$; $\THR=(2^{W}+2)/q$ covers the pool error $2^{\omega(u^*)}$ and $u^*$ itself (Proposition~\ref{prop:defect}).
+\end{itemize}
+The $13$-point $j$ grid needs no maximality claim: every grid $j$ is a valid strategy, so restricting to the grid is sound.
+\end{sketch}
+
+\paragraph{The $O(1)$ terms and $\RES$.}
+The model already carries, as explicit items, the defect edge and pads, the forced vertices (with the rank shift $\SH=4/q$), the existence threshold, and the atoms of the distribution model.
+S2 enumerated the remaining $O(1)$ costs:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.2cm}c>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+term & cost & argument\\
+\midrule
+link penalty $-t$ with real $t_{\mathrm{act}}\le tq+1$ & $1$ & uniform shift of every link demand by at most $1$\\
+tight options (one extra bridge, or one extra $\Tb$ vertex) & $2$ & Shift Lemma with $s\le2$, side condition below\\
+defect edge, pads, forced $u'$, $\tau_{\mathrm{def}}$ & $0$ & explicit in the model\\
+floors of $q$, $n\bmod6$, $|\Tb|\in\{q-\frac13,\dots,q+\frac12\}$ & $0$ & inside $e(n)$ or the real-valued model\\
+cells & $0$ & Cell Lemma\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The enumerated total is $3$; the certificates use $\RES=16$ as a hedge.
+This enumeration is a careful reading of the model rather than a formal derivation; V5 re-did it and confirmed the honest count $3\le16$.
+
+\paragraph{The tight-option rule.}
+When an option uses almost all available $\Tb$ vertices ($t\ge1-\rho_{\mathrm{hi}}-2u$) or almost all units ($j\ge\kappa_{\mathrm{lo}}-2u$), the real instance may need one extra bridge or one extra block vertex.
+Such an option is kept only if the extra pair's guaranteed lower bound is at least $1/5$ in $q$-units: $\frac34-d_E-d_S$ for an extra link between two units of value $\ge\frac12$, and $\frac12-d_E$ for an extra connector.
+The extra demands are then inserted with the Shift Lemma, which requires the \emph{side condition}
+\[
+\frac q5-2\ \ge\ e+\RES+C_0+\max_v\RUNS(v)+q\,\mathcal D .
+\]
+P1 verified the side condition for $q\ge13{,}596$; M1 checks it per option on each of its intervals.
+
+\begin{remark}[The case UU0 with $m=k$ (V5, M1 item (a))]
+In the tight case UU0 with $m=k$ one cannot use $j=m+1$ bridges.
+The real split is then UU with $t=1$: one link of the bridge path is replaced by two $\Eb$-connectors through one block vertex.
+Each has lower bound at least $q(\frac12-d_E)-e\ge\frac q5-e$, and they are inserted by the Shift Lemma under the side condition above.
+The other tight extras (TU with $\Tb$ exhausted, UU with $t>0$ and the units exhausted) already lie inside the windows, i.e.\ inside hypothesis (H2) of the Cell Lemma.
+\end{remark}
+
+\subsection{The small-\texorpdfstring{$\kappa$}{kappa} strategy}
+
+When $k<q/20$ there are few units, $r$ and $D$ are both below $q/20$, and almost all of $\Tb$ survives.
+Agent S1 replaced the box strategy by a simpler one.
+
+\begin{definition}[Small-$\kappa$ strategy (S1)]
+\label{def:smallk}
+Let $a=|T_A|$ and put
+\[
+j=\max(1,\ m+1-a),\qquad t=m+1-j .
+\]
+Then $j\le r+1\le k$ (because $m\le|\Tb|$ gives $m+1-a\le r+1$) and $1\le t\le a$.
+The bridges are any $j$ units including $u^*$; $\tau_{\mathrm{def}}\in T_A$ is any element coprime to $u^*$; the block is $\tau_{\mathrm{def}}$ followed by the $t-1$ largest-$\rho$ elements of $T_A\setminus\{\tau_{\mathrm{def}}\}$ in heavy/light interleave; no $T$-links are used.
+\end{definition}
+
+The demands are: $t-1$ interior block pairs (connectors), the $\tau_{\mathrm{def}}$-pair, the pad, and $j-1\le r$ links.
+Every demand that touches a bridge has at least $q/2-D_E-e$ candidates when all values are $\ge\frac12$, and there are few of them; so the whole difficulty is the $\Tb$-only interleave list of the block, which is certified by a one-parameter computation.
+
+\subsection{What the regimes leave out}
+
+The grid covers $\kappa\le2$ and $\rho_T\le1$.
+But $k$ can be as large as $|\Ub|\le2q+\frac23$ and $r$ as large as $|\Tb|\le q+\frac12$, so a few instances have $\kappa>2$ or $\rho_T>1$.
+These \emph{boundary instances} are treated in Lemma~\ref{lem:m1boundary} (for $n\le81{,}578$) and in Section~\ref{sec:boundary} (agent M3, all $n$).
+An earlier perturbation sketch (audit U1 F3, written by O6) is superseded and not used.
+%===================================================================
+\section{The range \texorpdfstring{$4801\le n\le81{,}578$}{4801<=n<=81578} (agent M1)}
+\label{sec:m1}
+%===================================================================
+
+This section is agent M1's argument (\code{agents/m1/m1_lower_n0.tex}, final version after audits V4 and V5).
+It keeps the strategy, the explicit-defect model, the box cover, the Cell Lemma, the Shift Lemma, the pool counts, $e(n)=2^{W_2(n)}$, $\RES=16$ and $C_0=6$ unchanged, and replaces only the \emph{distribution model}: instead of a CRT model with discounts and atoms, valid for all large $n$, it uses the exact $\rho$-values of the integers, valid uniformly on an interval of $n$.
+
+\subsection{Why the asymptotic model stops at \texorpdfstring{$81{,}578$}{81578}}
+
+P1's model (Section~\ref{sec:p1}) gives each vertex the certified value
+\[
+\cert(x)=\max\Big(\frac12,\ \frac{9}{10}\prod_{p\mid x,\ 5\le p\le31}\Big(1-\frac1p\Big)\Big),
+\]
+where the factor $9/10$ pays for all primes above $31$ uniformly in $n$, and its distribution functions carry CRT atoms of mass $533/q$ (units) and $799/q$ ($\Tb$).
+At the binding box $(3/5,\,0,\,19/20)$ the Hall condition binds at the top of the list (threshold $v\approx1.016$): the largest connector bound in the model is $2\cdot(0.9)^2-d_E=0.97<1$, while a real $\Tb$-element without prime factors $\le31$ has $\rho\ge36/37$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+model at $n=81{,}578$, box $(3/5,0,19/20)$, $M=400$ & gap (demands) & $G_{pv}$ ($q$-units)\\
+\midrule
+P1 (discount $9/10$, CRT atoms, $\varepsilon$, $\tau$) & $5.056$ & $0.00037$\\
+discount removed (diagnostic only) & $5{,}594.0$ & $0.41144$\\
+CRT and Rankin atoms removed (diagnostic only) & $1{,}136.7$ & $0.08360$\\
+both removed (diagnostic only) & $6{,}586.0$ & $0.48440$\\
+interval-exact model of this section (valid) & $5{,}349.6$ & $0.39346$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So the threshold $81{,}578$ is caused by the uniform discount (about $0.41q$ of slack) and secondarily by the CRT atoms (about $0.08q$), not by the inclusion--exclusion error $e=256$, which costs only $256$ demands.
+For a bounded range of $n$ neither is needed.
+(Table produced by \code{agents/m1/m1_ablation.py}; the first row reproduces P1's value $12134933/2400000$ exactly.)
+
+\subsection{The interval-exact model}
+
+For a class $X\in\{\Ub,\Tb\}$ and $n\ge1$ let
+\[
+v^{(n)}_1\le v^{(n)}_2\le\cdots\le v^{(n)}_{N_X(n)}
+\]
+be the sorted values $\rho(x)$, $x\in X\cap[1,n]$.
+
+\begin{lemma}[Two-sided order statistics; \HAND]
+\label{lem:twosided}
+Let $N_1\le n\le N_2$.
+\begin{enumerate}[label=(\alph*)]
+\item (Bottom.) For every $R\le N_X(n)$:
+\[
+v^{(n)}_R\ \ge\ v^{(N_2)}_R .
+\]
+\item (Top.) For every $i\le N_X(N_1)$:
+\[
+v^{(n)}_{N_X(n)+1-i}\ \ge\ v^{(N_1)}_{N_X(N_1)+1-i}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $X\cap[1,n]\subseteq X\cap[1,N_2]$, and the $R$-th smallest element of a subset is at least the $R$-th smallest element of the superset.
+(b) $X\cap[1,N_1]\subseteq X\cap[1,n]$, and the $i$-th largest element of a superset is at least the $i$-th largest element of the subset.
+\end{proof}
+
+\begin{definition}[Interval model]
+\label{def:intmodel}
+Fix $N_1\le N_2$, put $q_1=N_1/6$, $q_2=N_2/6$, and $(c_\Ub,\theta_\Ub)=(2,2/3)$, $(c_\Tb,\theta_\Tb)=(1,1/2)$.
+For a position $s$ define the \emph{bottom bound}
+\[
+B_X(s)=v^{(N_2)}_{\max(1,\lceil s q_1\rceil)}
+\]
+(with $B_X(s)=v^{(N_2)}_1$ if $s\le0$), the top index
+\[
+i_{\max}(s)=\Big\lfloor (c_X-s)\,\bar q+1+\theta_X\Big\rfloor,
+\qquad
+\bar q=\begin{cases}q_2,& s\le c_X,\\ q_1,& s>c_X,\end{cases}
+\]
+and the \emph{top bound} $T_X(s)=v^{(N_1)}_{N_X(N_1)+1-i_{\max}(s)}$ if $1\le i_{\max}(s)\le N_X(N_1)$, and $T_X(s)=v^{(N_2)}_1$ otherwise.
+The model quantile is
+\[
+Q_X(s)=\max\big(B_X(s),\,T_X(s)\big),
+\]
+and the model mass below $y$ is
+\[
+F^<_X(y)=\frac{1}{q_1}\min\Big(\#\{R: v^{(N_2)}_R<y\},\ \#\{R: v^{(N_1)}_R<y\}+N_X(N_2)-N_X(N_1)\Big).
+\]
+\end{definition}
+
+\begin{lemma}[Validity of the interval model; \HAND]
+\label{lem:intvalid}
+Let $N_1\le n\le N_2$ and $q=n/6$.
+\begin{enumerate}[label=(\alph*)]
+\item If a vertex of $X\cap[1,n]$ has rank $R\ge s\,q$, its value is at least $Q_X(s)$.
+\item For every $y$:
+\[
+\#\{x\in X\cap[1,n]:\rho(x)<y\}\ \le\ q\,F^<_X(y).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Bottom bound.}
+If $s\ge0$ then $R\ge sq\ge sq_1$, so $R\ge\max(1,\lceil sq_1\rceil)$, and Lemma~\ref{lem:twosided}(a) with monotonicity of the sorted list gives $v^{(n)}_R\ge B_X(s)$.
+
+\emph{Top bound.}
+Put $i=N_X(n)+1-R$, the position of the vertex counted from the top.
+By Lemma~\ref{lem:sizes}, $N_X(n)\le c_Xq+\theta_X$, so
+\[
+i\le N_X(n)+1-sq\le (c_X-s)\,q+1+\theta_X .
+\]
+If $s\le c_X$ then $(c_X-s)q\le(c_X-s)q_2$; if $s>c_X$ then $(c_X-s)q\le(c_X-s)q_1$.
+Since $i$ is an integer, $i\le i_{\max}(s)$.
+If $i_{\max}(s)\le0$ there is no such vertex and the claim is void.
+If $1\le i_{\max}(s)\le N_X(N_1)$, then $i\le N_X(N_1)$ and Lemma~\ref{lem:twosided}(b) gives
+\[
+v^{(n)}_R\ \ge\ v^{(N_1)}_{N_X(N_1)+1-i}\ \ge\ v^{(N_1)}_{N_X(N_1)+1-i_{\max}} .
+\]
+In the remaining case $T_X(s)=v^{(N_2)}_1$, the global minimum, which is trivially a lower bound.
+
+(b) The count is at most the count for $N_2$; it is also at most the count for $N_1$ plus the number of new elements $N_X(n)-N_X(N_1)\le N_X(N_2)-N_X(N_1)$; finally $q\ge q_1$.
+\end{proof}
+
+\begin{remark}[What this replaces]
+For $n<P_7$ every $x\le n$ has $\rho(x)\ge0.513>\frac12$ (Lemma~\ref{lem:P7}).
+We take $\cert:=\rho$ \emph{exactly}.
+Then $\cert\le\rho$ trivially, the exceptional sets $Z_1,Z_2$ play no role, no Rankin atom and no CRT error term appear, and the tail reserve is $\tau=0$.
+Lemma~\ref{lem:intvalid}(a) is precisely the hypothesis of Lemma~\ref{lem:C} and of (H1) of the Cell Lemma with $g=Q_X$, and Lemma~\ref{lem:intvalid}(b) is what Proposition~\ref{prop:defect} needs.
+Both bounds are needed: the bottom bound alone inflates every population by the factor $N_2/N_1$ and loses the top of $\Tb$, exactly where the binding constraint lives; the top bound alone loses at the bottom.
+\end{remark}
+
+\begin{lemma}[One evaluation covers the interval; \HAND]
+\label{lem:uniformI}
+Fix a box, an option and the cell numbers.
+Evaluate the certified slack $G_{pv}$ of Section~\ref{sec:boxmodel} with
+\begin{itemize}
+\item the interval model of Definition~\ref{def:intmodel};
+\item $u_1=6/N_1$ in every place where $u$ occurs: the rank shift $\SH=4u_1$, the admissibility rules, the Cell-Lemma window condition $\ell\ge(M+2)u_1$, the end-pair weights, and the term $(\RUNS+C_0+e+\RES)u_1$;
+\item $e=2^{W_2(N_2)}$ and $\THR=(2^{\max(5,W(N_2))}+2)\,u_1$;
+\item $\tau=0$.
+\end{itemize}
+If the result is $\ge0$, then the box is certified for every $n\in[N_1,N_2]$.
+\end{lemma}
+
+\begin{proof}
+This is the Uniform Lemma~\ref{lem:uniform} with reference point $u_{\mathrm{ref}}=u_1\ge u$ and a model that is valid at every $n$ of the interval by Lemma~\ref{lem:intvalid}.
+Every admissibility rule only weakens as $u$ decreases; the model cell values are lower bounds at the true $n$ (Lemma~\ref{lem:intvalid}(a), with positions lowered by $\SH=4u_1\ge4u$); the cell classes are fixed sets, so the Cell Lemma at the true $q$ gives the same $\Mass(v)$ in $q$-units; every coefficient of $u$ in $G_{pv}$ is nonnegative; and $W_2$, $W$ are nondecreasing in $n$, so $e(n)\le e$ and $\THR(n)\le\THR$.
+\end{proof}
+
+Audit V4 tested the interval model independently: $14.2$ million and $32.4$ million order-statistic checks with no violation, and the interval Uniform Lemma against a per-$n$ model at $11$ values of $n$ with no lost option.
+M1's own test (\code{agents/m1/test_dist.py}) checked Lemma~\ref{lem:intvalid} at every $n$ of three sub-intervals: $2{,}437{,}542$ checks, no violation.
+A bug in an early version of the code (using the minimum of the $N_1$-list when the top index does not exist, which is not a valid bound) was found by inspection and fixed before the production runs.
+
+\subsection{Box regime}
+
+M1 uses P1's grid ($h=1/20$), P1's option set (13-point $j$ grid, TU and UU, both orientations, S2's tight-option rule) and the explicit-defect Hall list, transcribed line by line from P1's \code{build_explicit} into \code{m1core.py}.
+The cell number $M$ is chosen per option from $\{400,200,100,50,25,12\}$, subject to the Cell-Lemma condition $\ell\ge(M+2)u_1$ for every window.
+For every option used, the tight-option side condition
+\[
+\frac{q_1}{5}-2\ \ge\ e+\RES+C_0+\max_v\RUNS(v)+q_1\,\mathcal D
+\]
+is checked (P1 verified it only for $q\ge13{,}596$; at $n\approx3000$ it fails, see Section~\ref{sec:obstruction}).
+
+\begin{lemma}[Boundary points below $81{,}578$; \HAND]
+\label{lem:m1boundary}
+Real instances with $\kappa\in(2,2+u]$ or $\rho_T\in(1,1+u/2]$ are covered by the following modification of the grid:
+the last $\kappa$-box is taken as $[39/20,\,2+u_1]$, so its penalty is $d=2+u_1-\rho_{\mathrm{lo}}$; and points with $\rho_T>1$ are assigned to the boxes with $\rho_{\mathrm{lo}}=19/20$.
+\end{lemma}
+
+\begin{proof}
+$k\le|\Ub|\le2q+\frac23$ gives $\kappa\le2+u$, and $r\le|\Tb|\le q+\frac12$ gives $\rho_T\le1+u/2$.
+The box parameter $\kappa_{\mathrm{hi}}$ enters the model only through the penalty $d=\kappa_{\mathrm{hi}}-\rho_{\mathrm{lo}}$, which bounds $D/q$; so enlarging the last box to $2+u_1$ is exactly what is needed.
+
+For $\rho_T>1$ we have $r>q$, so $k\ge r+1>q$ and $|T_A|=|\Tb|-r<\frac12$; hence $|T_A|=0$ and every strategy has $t=0$.
+In a box with $\rho_{\mathrm{lo}}=19/20$ and $\kappa_{\mathrm{lo}}\ge1$, the model caps $\rho_{\mathrm{hi}}$ at $1$; then $j_{\mathrm{lo}}=\mu_{\mathrm{hi}}=j_{\mathrm{hi}}$, so every model option already has $t=0$.
+The parameter $\rho_{\mathrm{hi}}$ enters only through the $\Tb$-window (empty), the $T$-link term $(cc'-\rho_{\mathrm{hi}}-t)^+$ (which is $0$ both in the model and in reality, since $r>q$), and the TU partner (not used when $t=0$).
+The UU partner count does not involve $\rho_T$.
+Hence the model of that box is valid for the boundary instances too.
+\end{proof}
+
+For $n\ge81{,}578$ the boundary instances are handled by M3's Cases K and R (Section~\ref{sec:boundary}).
+M3's Case K also works for every $n$, so either argument may be used below $81{,}578$.
+
+\subsection{The diagonal strip}
+
+The strip boxes are the $19$ boxes $(a,a,19/20)$ (Lemma~\ref{lem:stripboxes}).
+O3's earlier strip proof used a discretisation lemma whose error term is the number of jumps of the quantile function; for an exact distribution that number is of order $q$, so that proof cannot be reused here.
+M1 gives a Cell-Lemma version of the same strategy.
+
+\paragraph{Strategy (O3, unchanged).}
+Take $j=\min(k,m+1)$ and $t=m+1-j$; use TU if $t\ge1$ and the TU partner exists, and UU otherwise; if $t=0$ and no UU partner exists, fall back to $(j,t)=(m,1)$, a TU instance with $t=1$.
+In each sub-box the strategy uses the \emph{certified} option: for $t\ge1$ the maximiser of $G_{pv}$ over TU, UU and both orientations, and for $t=0$ the better of UU0 and the TU fallback.
+
+\begin{proposition}[Strip certificate; \HAND]
+\label{prop:m1strip}
+Split each strip box into sub-boxes $\kappa\in[\kappa_l,\kappa_h]$, $\rho_T\in[\rho_l,\rho_h]$ of side $g=1/200$ with $\rho_h\le\kappa_h$.
+Put $d=\min(\kappa_h-\rho_l,h)$ (a bound for $D/q$ by Lemma~\ref{lem:stripboxes}), the bridge window $[\kappa_l-\SH-\kappa_h,\ \kappa_l-\SH]$ (units), the block window $[\rho_l-\rho_h-\SH,\ 1-\rho_h-\SH]$ ($\Tb$), the link bound $3cc'-d$ and the connector/pad bound $2cc'-d$, and build P1's explicit Hall list on these windows.
+Suppose that the best of TU and UU (both orientations) has $G_{pv}\ge0$, and, if $\kappa_h\ge\mu_{\mathrm{lo}}$ (so that $t=0$ is possible), that the better of UU0 and TU also has $G_{pv}\ge0$.
+Then every strip instance in the sub-box, at every $n\in[N_1,N_2]$, contains $C_{2m+1}$.
+\end{proposition}
+
+\begin{proof}
+\emph{The windows contain every real bridge set and block as a top sub-window.}
+The non-forced bridges number at most $k-1\le\kappa_hq$, and the top one has rank at least $k-2\ge(\kappa_l-\SH)q$.
+The non-forced block vertices number at most $|T_A|\le q+\frac12-\rho_lq$, i.e.\ at most $\lfloor(1-\rho_l)q\rfloor+1$, and the top one has rank at least $|\Tb|-r-1\ge(1-\rho_h-\SH)q$.
+Positions below $0$ get the global minimum value, which is a valid lower bound.
+So hypothesis (H1) of the Cell Lemma holds for the real list, and (H2) holds with $N\le\lfloor\ell q\rfloor+1$.
+By Step~0 of the Cell Lemma (Lemmas~\ref{lem:interleave}(b) and~\ref{lem:last}), a top sub-window of the real list is dominated by the full window, so the Cell Lemma bounds the real Hall list of every instance of the sub-box, whatever $j$ and $t$ are.
+
+The real $j=\min(k,m+1)$ and $t=m+1-j$ lie \emph{inside} the windows, so no tight-option extras arise.
+Dropping the $T$-link term only lowers the lower bounds.
+The defect partners are tested exactly as in P1, with $\kappa_l$, $\rho_h$ and $\THR$.
+The case $t=0$ needs UU0, or the fallback, which is a TU instance with $t=1$ and $j=m\le k-1$; both of its windows are again top sub-windows of the TU windows.
+
+\emph{Very short blocks ($t\in\{1,2\}$, including the fallback).}
+The Cell Lemma needs $N\ge2$ elements in a window, so a block with $t\le2$ is not covered by it.
+Then apply the Cell Lemma to the bridge part alone: by the certificate, the bridge part is $\Delta$-good with
+\[
+\Delta\ \ge\ G_{pv}\,q\ \ge\ 262\ \text{demands}
+\]
+(the smallest strip gap in Table~\ref{tab:m1}).
+The block contributes at most $s\le2$ further demands: the pad and, for $t=2$, one connector.
+Each has at least
+\[
+I\ \ge\ 2v_{\min}^2\,q-d\,q-e
+\]
+candidates, where $v_{\min}\ge0.575$ is the minimum of $\rho$ up to $N_2$; this is far larger than $2$ (for example $I\ge2(0.575)^2\cdot800-40-64>420$ at $n=4801$).
+So the Shift Lemma~\ref{lem:shift}, with $\tau=0$, $s\le2$, $\Delta\ge s$ and $I\ge s$, makes the full list good.
+
+Finally Lemma~G and cycle assembly conclude exactly as in the box regime, with $\RES=16$ and $C_0=6$ kept as hedges.
+\end{proof}
+
+\subsection{Small \texorpdfstring{$\kappa<1/20$}{kappa<1/20}}
+
+S1's original proof used the same jump-count lemma, with at most $513$ jumps, so M1 keeps S1's strategy (Definition~\ref{def:smallk}) and replaces only the counting.
+
+\begin{proposition}[Small-$\kappa$ certificate; \HAND]
+\label{prop:m1smallk}
+Let $v_{\min}$ be the minimum of $\rho$ over $\Ub\cup\Tb$ up to $N_2$.
+For sub-boxes $\rho_T\in[\rho_l,\rho_h]\subset[0,1/20)$ of side $1/200$, put $d=1/20-\rho_l$ and the window
+\[
+[\rho_l-\rho_h-\SH,\ 1-\rho_h-\SH].
+\]
+Let $G$ be the bulk-shape $G_{pv}$ of the $\Tb$-only interleave on this window, with lower bound $2cc'-d$.
+Suppose that
+\begin{align*}
+\text{(i)}&\quad G\ \ge\ \rho_h+2u_1 ,\\
+\text{(ii)}&\quad 2v_{\min}^2-d-e\,u_1\ \ge\ \rho_h+2u_1 ,\\
+\text{(iii)}&\quad q_1v_{\min}-2^{W(N_2)-1}-\tfrac13-\rho_h q_2\ \ge\ 1 .
+\end{align*}
+Then every instance with $1\le k<q/20$ and $\rho_T\in[\rho_l,\rho_h]$, at every $n\in[N_1,N_2]$ and for every $m$, contains $C_{2m+1}$.
+\end{proposition}
+
+\begin{proof}
+\emph{The defect partner, from (iii).}
+The number of $\tau\in\Tb$ coprime to $u^*$ is at least $q\rho(u^*)-\frac12 2^{\omega(u^*)}-\frac13$ (Lemma~\ref{lem:pool}), and at most $r\le\rho_hq\le\rho_hq_2$ of them are deleted; (iii) leaves at least one.
+
+\emph{Inserted demands.}
+Besides the $t-2$ interior block pairs, the cycle has $s\le r+2\le\rho_hq+2$ demands: the $\tau_{\mathrm{def}}$-pair, the pad and $j-1\le r$ links.
+Each has at least
+\[
+I=2qv_{\min}^2-D_E-e
+\]
+candidates; for links this uses $3v_{\min}^2-d\ge2v_{\min}^2-d$.
+
+\emph{Base list.}
+The interior pairs form the heavy/light interleave of the top $N=t-1\le a-1<(1-\rho_l)q$ elements of $T_A\setminus\{\tau_{\mathrm{def}}\}$.
+The top one has rank at least $|\Tb|-r-1\ge(1-\rho_h-\SH)q$, so the window contains the list (top-anchored), and the bulk-shape Cell Lemma applies.
+Hence $\{\lambda-e\}$ is $\Delta$-good with $\Delta\ge Gq\ge s$ by (i), and $I\ge s$ by (ii).
+
+\emph{Conclusion.}
+The Shift Lemma (with $\tau=0$) makes the whole list good, and Lemma~G with cycle assembly finishes the proof.
+\end{proof}
+
+\subsection{Results}
+
+The scripts are \code{agents/m1/m1run.py} (boxes), \code{m1strip.py} and \code{m1smallk.py}; the driver \code{run_all.sh} runs all three on seven intervals.
+Everything is exact (\texttt{Fraction}/\texttt{int}); floats are used only for printing.
+The intervals respect the $W_2$ breakpoints $6{,}545$ ($W_2=7$) and $33{,}649$ ($W_2=8$); overlaps are harmless.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$[N_1,N_2]$ & $e$ & boxes: all pass, gap & strip: min gap & small $\kappa$: min slack (i)\\
+\midrule
+$[4{,}801,\,6{,}544]$ & $64$ & yes, all $\ge20$ & $262.1$ & $354.6$\\
+$[6{,}545,\,10{,}000]$ & $128$ & yes, all $\ge20$ & $273.8$ & $416.3$\\
+$[10{,}000,\,16{,}000]$ & $128$ & yes, all $\ge20$ & $464.4$ & $714.3$\\
+$[16{,}000,\,25{,}000]$ & $128$ & yes, all $\ge20$ & $851.2$ & $1249.2$\\
+$[25{,}000,\,33{,}648]$ & $128$ & yes, all $\ge20$ & $1652.7$ & $2285.1$\\
+$[33{,}649,\,50{,}000]$ & $256$ & yes, all $\ge20$ & $1942.6$ & $2710.9$\\
+$[50{,}000,\,81{,}578]$ & $256$ & yes, all $\ge20$ & $2859.5$ & $4040.8$\\
+\bottomrule
+\end{tabular}
+\caption{M1's certificates on seven intervals (gaps in demands at $q_1$). A box is evaluated over all its options only when its best gap so far is below a cushion of $20$ demands; otherwise the search stops early. So ``all $\ge20$'' means that every one of the $12{,}161$ non-strip boxes, in every interval, has $G_{pv}q_1\ge20$ demands after paying $e+\RES+C_0+\RUNS$; the reported minima (between $20.03$ and $21.07$) are artefacts of the early stop.}
+\label{tab:m1}
+\end{table}
+
+\begin{theorem}[The range $4801\le n\le81{,}578$; \HAND{} + \EXACT, conditional on the lemmas of Sections~\ref{sec:core}--\ref{sec:regimes}]
+\label{thm:m1}
+For every $4801\le n\le81{,}578$, every $A\subseteq[n]$ with $|A|>f(n)$ and every $2\le m\le\lfloor n/6\rfloor$, $G(A)$ contains $C_{2m+1}$.
+\end{theorem}
+
+\begin{proof}
+Reduce to $|A|=f(n)+1$.
+The instance lies in exactly one regime.
+If $k<q/20$, apply Proposition~\ref{prop:m1smallk}.
+Otherwise, if $\kappa\le2$ and $\rho_T\le1$, Lemma~\ref{lem:existsbox} puts it in a box: a strip box is handled by Proposition~\ref{prop:m1strip}, any other box by Lemma~\ref{lem:uniformI} and Theorem~\ref{thm:boxcert}.
+Boundary instances are handled by Lemma~\ref{lem:m1boundary} (or by Section~\ref{sec:boundary}).
+Each regime is certified on the interval containing $n$ by Table~\ref{tab:m1}.
+\end{proof}
+
+\subsection{Bookkeeping checks for small \texorpdfstring{$n$}{n} (after audit V5)}
+\label{sec:m1v5}
+
+The inherited lemmas were written for $n\ge81{,}578$.
+Audit V5 asked for four $O(1)$ points to be re-checked for $n\ge4801$; each holds.
+
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Tight extras and $\RES$.}
+As explained after the tight-option rule (Section~\ref{sec:cover}), the honest $O(1)$ count is $1+2=3\le\RES=16$, and the side condition is checked per option.
+\item \textbf{The rule ``$n_b=j$ iff $j\ge3u$'' never switches.}
+The $13$-point $j$ grid of side-$1/20$ boxes consists of multiples of $1/240$.
+Since $N_1\ge4801>4320$,
+\[
+3u_1=\frac{18}{N_1}<\frac1{240},
+\]
+so no grid point lies in $(0,3u_1)$, and every positive grid $j$ has $n_b=j$ at every $n$ of every interval.
+\item \textbf{The cap $d_E=\min(d,2)$.}
+It assumes $|\Eb|\le2q$, whereas $|\Eb|\le2q+\frac23$.
+This matters only when $d>2$, which happens only in the last $\kappa$-box with $\rho_{\mathrm{lo}}=0$; there every connector bound $2cc'-d_E$ is $\le0$, so only UU0 options (which have no connectors) can pass, and the cap has no effect.
+\item \textbf{Proposition~\ref{prop:defect} with explicit constants.}
+The total loss in the TU and UU partner counts is at most $\frac23 2^{\omega(u^*)}+\frac53$; for $n\le81{,}578$, $\omega(u^*)\le W(n)\le4$, so the loss is at most $12\frac13\le34$, while the certificate requires a surplus above $\THR=34u_1$, i.e.\ more than $34$ vertices at every $n$ of the interval.
+\end{enumerate}
+
+No other inherited lemma uses $n\ge81{,}578$, except the two size conditions (the tight-option side condition and the Cell-Lemma window condition), which are enforced per option.
+End to end, V5 built real instances for $n\in[4801,6544]$ and found a minimum slack of $319$ demands.
+
+\subsection{Where this argument stops}
+\label{sec:obstruction}
+
+M1 ran the $14$ critical boxes at $n=4000$, $3500$ and $3000$ (\code{agents/m1/out_obstruction.txt}).
+At $4000$ all pass (minimum gap $199$ demands); at $3500$ the box $(1/20,0,19/20)$ fails; at $3000$ six boxes fail.
+The first failure is not the Hall margin but the tight-option side condition: at $q=500$ its left side is $98$, while $e+\RES+C_0=86$ before $\RUNS$ and the deficit.
+At $3000$ some boxes also fail the Hall margin itself (only $M=12$ is admissible there).
+So the box framework with $\RES=16$ and $C_0=6$ cannot certify $n$ below about $3500$--$4000$; this does not matter, because Lean covers $n\le4800$.
+%===================================================================
+\section{The range \texorpdfstring{$n\ge81{,}578$}{n>=81578} (agents P1, S1, O3, L14)}
+\label{sec:p1}
+%===================================================================
+
+For unbounded $n$ the exact distribution of $\rho$ cannot be tabulated.
+P1's certificate uses a distribution model built from residue classes modulo $\prod_{5\le p\le31}p$, with a uniform discount for larger primes and atoms for the counting error.
+This section describes that model, the certificate, and the special regimes, with the errata of the later audits applied.
+
+\subsection{The CRT model}
+
+\paragraph{Certified values.}
+Let $\mathcal P=\{5,7,11,13,17,19,23,29,31\}$ ($P_0=31$) and, for $x$ coprime to $6$, let $S(x)=\{p\in\mathcal P:p\mid x\}$ and $\rho_{31}(x)=\prod_{p\in S(x)}(1-1/p)$.
+The large-prime part of $\rho$ is $h(x)=\prod_{p\mid x,\,p>31}(1-1/p)$, so $\rho=\rho_{31}\cdot h$.
+Put
+\[
+Z_1=\{x:\ h(x)<9/10\},\qquad Z_2=\{x:\ \rho(x)<1/2\},
+\]
+and define the certified value
+\[
+\cert(x)=\max\Big(\tfrac12,\ \tfrac{9}{10}\,\rho_{31}(x)\Big)\quad(x\notin Z_1\cup Z_2),\qquad \cert(x)=\tfrac12\quad(x\in Z_1\cup Z_2).
+\]
+For $x\notin Z_2$ we have $\cert(x)\le\rho(x)$: off $Z_1$ because $h\ge9/10$, and on $Z_1\setminus Z_2$ because $\rho\ge\frac12$.
+For $x\in Z_2$ this fails, which is the reason for Section~\ref{sec:z2}.
+By Lemma~\ref{lem:P7}, $Z_2=\emptyset$ for $n<P_7$, and agent U4 showed $Z_1=\emptyset$ for $n<37\cdot41\cdot43\cdot47\cdot53\approx1.6\cdot10^8$.
+
+\paragraph{Rankin-type bounds.}
+For $\alpha>0$ and primes $p\ge5$ put
+\[
+g_\alpha(p)=(1-1/p)^{-\alpha}-1,\qquad
+\Pi(\alpha)=\prod_{p\ge5}\Big(1+\frac{g_\alpha(p)}p\Big),\qquad B(\delta,\alpha)=\delta^{\alpha}\,\Pi(\alpha).
+\]
+
+\begin{theorem}[Rankin bound; \HAND, \LEAN{} with weaker constants]
+\label{thm:rankin}
+For all $x\ge1$, $\delta\in(0,1)$ and $\alpha>0$,
+\[
+\#\{u\le x:\ \gcd(u,6)=1,\ \rho(u)\le\delta\}\ \le\ x\,B(\delta,\alpha),
+\]
+and the same bound holds for $\#\{\tau\in\Tb,\ \tau\le x:\ \rho(\tau)\le\delta\}$.
+\end{theorem}
+
+\begin{proof}
+The indicator of $\rho(u)\le\delta$ is at most $(\delta/\rho(u))^\alpha$.
+Write $\rho(u)^{-\alpha}=\sum_{d}g_\alpha(d)$, the sum over squarefree $d\mid u$ coprime to $6$, with $g_\alpha$ extended multiplicatively.
+Summing over $u\le x$ and using $\#\{u\le x:d\mid u\}\le x/d$ gives the bound $x\,\delta^\alpha\sum_d g_\alpha(d)/d\le x\,\delta^\alpha\,\Pi(\alpha)$.
+(Only the bound $x/d$ is valid for an arbitrary subset of $[1,x]$; agent U4 stressed this point.)
+\end{proof}
+
+The same argument restricted to primes $p>31$ bounds the number of $x\le n$ with $h(x)<1-\eta$ by $n(1-\eta)^\alpha\Pi_{>31}(\alpha)$.
+
+\begin{proposition}[Certified constants (T2b; re-derived by U4); \EXACT{} (interval arithmetic)]
+\label{prop:rankinconst}
+With $P_0=31$ and $\eta=0.10$:
+\[
+\varepsilon_{\mathrm{tail}}(31,0.10)\le 4.6323\cdot10^{-6}\quad(\alpha=190.15),
+\qquad
+f(1/2):=B(1/2,68.59)\le 1.4513\cdot10^{-6},
+\]
+\[
+B(1/2,70)\le 1.4555\cdot10^{-6}\ \ (\beta:=1.46\cdot10^{-6}),
+\qquad
+\sup_{0<\delta\le1/2}B(\delta,70)/\delta\le 2.9109\cdot10^{-6}.
+\]
+\end{proposition}
+
+The products were enclosed with \texttt{mpmath.iv} (primes up to $2\cdot10^6$ exactly, the tail bounded analytically); U4 recomputed them in integer fixed-point arithmetic with directed rounding ($4.6320881\cdot10^{-6}$, $1.4512587\cdot10^{-6}$, $2.9108685\cdot10^{-6}$).
+The slack in $\varepsilon_{\mathrm{tail}}$ is only $0.004\%$.
+Put $\varepsilon_2=1.4513\cdot10^{-6}$ and $\varepsilon_{\mathrm{tot}}=6.1\cdot10^{-6}\ge\varepsilon_{\mathrm{tail}}+\varepsilon_2=6.0834\cdot10^{-6}$.
+Lean (agent L14) proves the Rankin bound with weaker constants: $f(1/2)\le1.4828\cdot10^{-6}$ ($\alpha=69$), tail $4.9324\cdot10^{-6}$ ($\alpha=190$), total $6.4152\cdot10^{-6}$; with integer $\alpha$ the best value for $f(1/2)$ is $1.45158\cdot10^{-6}$, so the figure $1.4513\cdot10^{-6}$ needs non-integer $\alpha$.
+
+\paragraph{CRT counting.}
+\begin{lemma}[CRT counting (R6; re-derived by U4); \HAND{} + \EXACT]
+\label{lem:crt}
+For every threshold $y$,
+\[
+\#\{x\in\Ub:\cert(x)\le y\}\le q\,F_U(y),\qquad \#\{x\in\Tb:\cert(x)\le y\}\le q\,F_T(y),
+\]
+where $F_U$, $F_T$ are the residue-class model distributions of $\frac9{10}\rho_{31}$ (masses $2$ and $1$ in $q$-units, computed exactly from the densities of the $2^9$ signatures $S$) with an extra atom at the value $\frac12$ of mass
+\[
+a_U=6\varepsilon_{\mathrm{tot}}+\frac{533}{q},\qquad a_T=6\varepsilon_{\mathrm{tot}}+\frac{799}{q}.
+\]
+\end{lemma}
+
+\begin{proof}[Proof (summary of R6 and U4)]
+For a threshold $y$ the set $\{S:\frac9{10}\rho_{31}(S)\le y\}$ is an up-closed family of signatures (a ``threshold family'').
+M\"obius inversion over the subsets of $\mathcal P$ writes the count of $x$ with signature in the family as $\sum_Tc_TN_T$, where $N_T$ counts units (or elements of $\Tb$) divisible by $P_T=\prod T$; since every $P_T\equiv\pm1\pmod6$, $N_T$ is the unit count up to $\lfloor n/P_T\rfloor$ (respectively the $\Tb$-count), which equals $n/(3P_T)$ (respectively $n/(6P_T)$) up to rounding in $(-\frac23,\frac23]$ (respectively $(-\frac12,\frac12]$).
+The total error is at most $\frac23\sum_T|c_T|$ for units and $\frac12\sum_T|c_T|$ for $\Tb$.
+The exact maximum of $\sum_T|c_T|$ over all $513$ threshold families is $C=799$ (computed by R6 in exact arithmetic and recomputed by U4 with a different algorithm), giving $c_U=\lceil\frac23\cdot799\rceil=533$ and the conservative $c_T=799$ (the true $\Tb$ constant is $799/2$).
+The exceptional sets $Z_1\cup Z_2$ have at most $6\varepsilon_{\mathrm{tot}}q$ elements in each class by Proposition~\ref{prop:rankinconst}, and they are given the value $\frac12$, i.e.\ put into the atom.
+\end{proof}
+
+Empirically (U4), over every $n\le2\cdot10^6$ and all $513$ families, the largest deviation $|\text{count}-\text{model}|$ is $42$ for units (bound $532.7$) and $33$ for $\Tb$.
+The CRT error enters only through the atoms, which are independent of $D$; an inherited correction term ``$(10/3)C$'' had no derivation and is not used (R1, R6).
+In Lean (\code{AsymCRT.lean}) the bound $799$ is kernel-checked over the $512$ thresholds, and the $\Tb$ constant is proved to be $400$.
+
+\subsection{An erratum: the size of the Rankin atom matters}
+\label{sec:rankinerratum}
+
+An earlier version of the manuscript (and \code{docs/STATE.md}, Update~8) claimed that ``the atom size does not change the margin''.
+\textbf{This is false.}
+Agent L14 found (\code{agents/l14/out_eps_sensitivity_81578.txt}) that at $n=81{,}578$ the worst gap is a step function of $\varepsilon$:
+\begin{align*}
+\text{gap}&=+5.056\ \text{demands}&&\text{for}\ \varepsilon\le6.1078\cdot10^{-6},\\
+\text{gap}&=-7.690\ \text{demands}&&\text{for}\ \varepsilon\ge6.1086\cdot10^{-6}.
+\end{align*}
+The true value $\varepsilon_{\mathrm{tail}}+\varepsilon_2=6.0834\cdot10^{-6}$ lies below the step, but only by $0.4\%$, and the constants proved in Lean ($6.4152\cdot10^{-6}$) lie above it.
+
+\paragraph{The repair, used in this text.}
+For $n<P_7$ the exceptional sets are empty: $Z_2=\emptyset$ by Lemma~\ref{lem:P7}, and $Z_1=\emptyset$ for $n<1.6\cdot10^8$.
+So on the four finite plateaus (all of which lie below $7{,}159{,}295<P_7$) no Rankin atom is needed at all; P1's runs with $\varepsilon=6.1\cdot10^{-6}$ are therefore valid with room to spare, and the run with $\varepsilon=0$ gives the same gap $5.056$ at $81{,}578$.
+On the tail plateau $n\ge7{,}159{,}295$, which contains $P_7$, L14 re-ran P1's full grid with the generous constants $\varepsilon=10^{-4}$ and tail reserve $\tau=10^{-3}$: all $12{,}161$ boxes pass, minimum gap $38{,}858.6$ demands (\code{agents/l14/out_tail_eps1e-4.txt}).
+These are the reference runs used below; $n_0=81{,}578$ is unchanged.
+
+\subsection{The certificate at \texorpdfstring{$n_0=81{,}578$}{n0=81578}}
+
+The model is that of Section~\ref{sec:boxmodel} with the CRT distribution, $\SH=4/q$, $\THR=(2^5+2)/q$, the tight-option rule, $h=1/20$ and $\tau=3.5\cdot10^{-5}$ ($\ge24\varepsilon_2$, a reserve for the tail demands of Section~\ref{sec:z2}).
+It is implemented with \texttt{Fraction} and \texttt{int} only in \code{agents/p1/p1core.py}.
+
+\begin{theorem}[P1; \EXACT, re-run byte-identically by Q2]
+\label{thm:cert81578}
+At $n=81{,}578$ ($q=13{,}596.33$, $e=256$, $\THR$ coefficient $34$) every one of the $12{,}161$ non-strip boxes passes in the explicit-defect model; $12{,}096$ boxes use $M=400$ and the $65$ boxes with $\mu_{\mathrm{hi}}=1/20$ use $M=200$ (because $N\ge M$ removes all $M=400$ options there; their gaps are at least $10{,}125$ demands).
+The worst box is $(3/5,\,0,\,19/20)$ (UU option, $\RUNS=8$), with gap
+\[
+G_{pv}\,q=\frac{12134933}{2400000}=5.0562\ \text{demands}.
+\]
+At $n=81{,}577$ the same box fails by $-258510067/33600000=-7.6938$ demands.
+\end{theorem}
+
+\paragraph{Remarks.}
+\begin{itemize}
+\item Floats are used only to order the options; every reported number is exact, and every option of every box with best hinted gap below $60$ demands is evaluated exactly.
+\item The code also evaluates a coarser ``bulk'' model.
+That check is logically redundant (audit U2): the explicit model lists every demand, and the grid-separation lemma and tight rule used in Section~\ref{sec:z2} exist only for explicit options.
+So $n_0$ rests on the explicit model alone.
+\item With U3's sharper Cell-Lemma constant ($E=1$ instead of $C_0=6$) the gap at $81{,}578$ is $10.056$, and $81{,}577$ still fails ($-2.694$).
+\item Sensitivity: $M=200$ gives $82{,}558$; $M=800$ gives $81{,}097$ (gap $\ge0$) or $81{,}479$ (gap $\ge5$).
+$\RUNS+1$ costs exactly one demand, so the $5$-demand cushion absorbs five missed $O(1)$ units.
+\item History: the threshold moved from $355{,}617$ (dossier, with underived terms) to $140{,}317$ (R6), $84{,}590$ and $82{,}558$ (S2, O1) and $81{,}578$ (P1); each step removed an unjustified or loose term (Appendix~\ref{app:errata}).
+\end{itemize}
+
+\subsection{Every \texorpdfstring{$n\ge81{,}578$}{n>=81578}: five plateaus}
+
+By the Uniform Lemma~\ref{lem:uniform}, one exact full-grid run at the start of each plateau of $(e(n),W(n))$ covers the whole plateau.
+In the CRT model the quantiles are monotone as required: every cell target has the form $s(u)=(\text{const})-(4+c)u-6\varepsilon$ with $c\in\{533,799\}$, decreasing in $u$.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+interval of $n$ & $e$ & $\THR$ coef. & min gap (P1) & constants\\
+\midrule
+$[81{,}578,\ 187{,}890]$ & $256$ & $34$ & $5.056$ & $\varepsilon=6.1\cdot10^{-6}$ (or $0$)\\
+$[187{,}891,\ 1{,}113{,}958]$ & $512$ & $34$ & $564.52$ & same\\
+$[1{,}113{,}959,\ 1{,}616{,}614]$ & $1024$ & $34$ & $5{,}496.4$ & same\\
+$[1{,}616{,}615,\ 7{,}159{,}294]$ & $1024$ & $66$ & $8{,}451.3$ & same\\
+$[7{,}159{,}295,\ \infty)$ & $e^*=2048$ & $66$ & $38{,}858.6$ & $\varepsilon=10^{-4}$, $\tau=10^{-3}$ (L14)\\
+\bottomrule
+\end{tabular}
+\caption{Plateau reference runs at $M=400$ (exact, full grid). P1's gaps on plateaus 2--4 are lower bounds (its option search was limited by float hints); Q2's natural recomputation gives $1{,}534.7$, $11{,}458.6$, $17{,}102.5$. The tail row is L14's re-run with generous constants, replacing P1's run with $\varepsilon=6.1\cdot10^{-6}$ (gap $40{,}010.1$), which is not valid above $P_7$ with the constants proved in Lean.}
+\label{tab:plateau}
+\end{table}
+
+\paragraph{The infinite tail.}
+For $n\ge N_T=7{,}159{,}295$ the Uniform Lemma is applied with
+\[
+e_{\mathrm{ref}}=\sup_{n\ge N_T}\frac{e(n)\,N_T}{n}=2048,\qquad \THR_{\mathrm{ref}}=66 .
+\]
+At the breakpoints of $W_2=11,12,13$ the values of $e(n)N_T/n$ are $2048$, $627.3$ and $183.0$, and for $W_2\ge14$ the bound $2^{k}/\sqrt{P_k}$ is nonincreasing (because $n_k^2\ge P_k$, the product of the first $k$ primes $\ge5$, and $\sqrt p\ge2$), giving at most $50.3$.
+So $e(n)u\le e_{\mathrm{ref}}u_{\mathrm{ref}}$ and $\THR(n)\le\THR_{\mathrm{ref}}u_{\mathrm{ref}}$ for every $n\ge N_T$, which is all the proof uses.
+Q2 confirmed every breakpoint, including that $1{,}616{,}615=5\cdot7\cdot11\cdot13\cdot17\cdot19$ is the $W$-breakpoint where the $\THR$ coefficient changes from $34$ to $66$.
+
+\begin{theorem}[Box regime for all $n\ge81{,}578$; \HAND{} + \EXACT]
+\label{thm:boxlarge}
+For every $n\ge81{,}578$, every instance with $|A|=f(n)+1$ whose parameters lie in a non-strip box, and every $2\le m\le\lfloor n/6\rfloor$, $G(A)$ contains $C_{2m+1}$ (for $n\ge P_7$ together with Theorem~\ref{thm:z2}).
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:cert81578} and Table~\ref{tab:plateau} give, for each plateau, an option with $G_{pv}\ge0$ at the reference point; Lemma~\ref{lem:uniform} extends it to the plateau; Theorem~\ref{thm:boxcert} turns it into a cycle.
+The tight-option side condition holds on every plateau: its right side is below $(256+22+400)+0.0076q<0.06q$ for $q\ge13{,}596$, while $0.2q-2\ge2{,}717$.
+\end{proof}
+
+\subsection{Small \texorpdfstring{$\kappa$}{kappa} for \texorpdfstring{$n\ge81{,}578$}{n>=81578} (S1)}
+
+For the CRT model, whose quantile function has few jumps, S1 uses a discretisation lemma (R5 Lemma 1.8, in O3's offset form).
+
+\begin{lemma}[Discretisation with offset (R5, O3); \HAND]
+\label{lem:disc}
+Let $Q$ be nondecreasing and left-continuous with at most $J$ discontinuities, $W>0$, $N=\lfloor Wq\rfloor$, $\lambda=W-N/q\in[0,1/q)$, and $x_i=Q(\lambda+i/q)$ for $1\le i\le N$.
+Then for every $w$ the number of consecutive pair products of $\IL(x)$ that are $\le w$ is at most
+\[
+2q\,\big|\{s\in(0,W/2]:\ Q(s)Q(W-s)\le w\}\big| + J + 2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\phi(s)=Q(s)Q(W-s)$.
+The pairs of $\IL(x)$ are $B_i=x_ix_{N-i}\ge\phi(i/q)$ and $A_i=x_{N+1-i}x_i\ge\phi(i/q)$ (by monotonicity of $Q$), with $i/q\le W/2$.
+So the count is at most $2\#\{i:\ i/q\in(0,W/2],\ \phi(i/q)\le w\}$.
+Since $Q$ is a step function, split $(0,W/2]$ into the open intervals between breakpoints of $\phi$ together with the breakpoints themselves as single points.
+
+At a breakpoint where only one factor jumps, $\phi$ takes the value of one adjacent open interval (left-continuity of $Q(s)$, right-continuity of $Q(W-s)$), so that point merges with its neighbour.
+
+A point where both factors jump uses two distinct jumps of $Q$ but produces only one breakpoint; the breakpoint saved pays for the extra single-point piece.
+
+Hence there are at most $J+1$ pieces, the sublevel set is a union of at most $\lceil (J+1)/2\rceil\le (J+2)/2$ runs, and a run of length $\ell$ contains at most $q\ell+1$ lattice points.
+\end{proof}
+
+\begin{remark}[The two-jump case (audits U1, V6)]
+\label{rem:discF1}
+Audit U1 observed that the original proof's sentence ``only one factor jumps, so there are no isolated points'' fails when two jump points sum to $W$, since then both factors take their low value at one point.
+
+Audit V6 showed that the lemma nevertheless holds \emph{as stated}, with the same constant $J+2$: the piece count in the proof above already accounts for such points.
+
+V6 also recomputed S1's model exactly at $n=81{,}578$ and at nine larger $n$ (up to $10^9$): no such coincidences occur on the grid, at most $J+1$ pieces appear, and the actual discretisation excess is at most $3.84$ demands.
+
+So the slack of $4{,}419$ demands in Theorem~\ref{thm:smallk} stands (\code{agents/v6/}).
+\end{remark}
+
+\begin{theorem}[Theorem S (S1); \HAND{} + \EXACT, audited by O1]
+\label{thm:smallk}
+Let $n\ge24{,}089$, $|A|=f(n)+1$ and $1\le k<q/20$.
+Then $G(A)$ contains $C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$ (for $n\ge P_7$ together with Section~\ref{sec:z2}).
+\end{theorem}
+
+\begin{proof}
+Use the strategy of Definition~\ref{def:smallk}.
+Here $r,D\le k-1<q/20$.
+
+\emph{Defect partner.}
+For $n<P_7$ every vertex has $\rho\ge0.513$; the number of $\tau\in\Tb$ coprime to $u^*$ is at least $q\rho(u^*)-\frac12 2^{\omega(u^*)}-\frac13\ge0.513\,q-2^{W(n)}$, and at most $r<0.05q$ are deleted, which leaves a positive number for $n\ge24{,}089$.
+
+\emph{Inserted demands.}
+Every demand touching a bridge (the pad and the $j-1\le r$ links), and the $\tau_{\mathrm{def}}$-pair, has at least $I=q/2-D_E-e$ candidates (both sockets have $\rho\ge\frac12$; links have $3q/4-D-e\ge I$).
+
+\emph{Base list.}
+Let $B$ be the $t-1$ elements of $T_A\setminus\{\tau_{\mathrm{def}}\}$ of largest value.
+The $i$-th smallest value in $B$ is the $(t-i)$-th largest of $T_A\setminus\{\tau_{\mathrm{def}}\}$; removing the $r$ deleted elements and $\tau_{\mathrm{def}}$ lowers ranks by at most $r+1$, so by Lemma~\ref{lem:crt} and Lemma~\ref{lem:C} it is at least $Q_T(\mathrm{top}-(t-1-i)/q)$ with $\mathrm{top}=(a-1)/q>1-\frac1{20}-\frac1{3q}$.
+Round $\mathrm{top}$ and the length $l=(t-1)/q$ down to the grid $g=1/200$; the base is the top $\lfloor l'q\rfloor$ elements, and the at most $gq+1$ remaining elements become inserted demands.
+By Lemmas~\ref{lem:interleave} and~\ref{lem:disc}, the number of base pairs with model lower bound $\le v$ is at most $q\Mass'((v+D_E+e)/q)+J+2$, where $\Mass'$ is the continuum mass of the model window $(\mathrm{top}',l')$ and $J\le513$.
+
+\emph{Margin.}
+Let $M_T=\min_{\mathrm{top}',l'}\inf_w(w-\Mass'(w))$, computed exactly (\code{agents/s1/smallk_cert.py}) over $\mathrm{top}'\in\{1,0.995,\dots,1-\frac1{20}-2g\}$ and $l'\in\{g,2g,\dots,\mathrm{top}'\}$.
+The base list is $\Delta_0$-good with $\Delta_0=M_Tq-(J+2)-e-D_E$, and the number of inserted demands is $s\le gq+3+r$.
+By the Shift Lemma (with $\tau=0$) the full list is good provided $\Delta_0\ge s$ and $I\ge s$; using $D_E+r<q/20$, it suffices that
+\[
+\Big(M_T-\tfrac1{200}-\tfrac1{20}\Big)q\ \ge\ 518+e(n),
+\]
+and $I\ge s$ holds trivially.
+At $n=81{,}578$, $M_T=27877/63800=0.43694$ against a requirement of $0.11193$, a slack of $4{,}419$ demands; P1's exact bisection gives the least $n$ as $24{,}089$.
+$M_T$ is nondecreasing in $q$ (a smaller atom raises all quantiles), and $(518+e(n))/q$ is decreasing on each plateau of $e(n)$; it jumps up only at the breakpoints of $e$ (e.g.\ at $P_5=85{,}085$), so the inequality must be checked at $n_0$ and at every such breakpoint above it.
+
+Audit V6 did this: the requirement peaks at $0.1087\,q$ (at $P_5$), leaving a slack of at least $3{,}874$ demands for every $n\ge81{,}578$ (\code{agents/v6/v6\_tail.py}).
+Lemma~G and cycle assembly finish the proof.
+\end{proof}
+
+S1 built $648$ adversarial cycles ($k\le0.049q$, $n\le4\cdot10^5$), all correct.
+O1 confirmed the junction with the box regime: S1 covers $k<q/20$ and the first box starts at $\kappa_{\mathrm{lo}}=1/20$.
+S1's original text used $e=4^{W(n)}$; the inequality above holds with either choice.
+
+\subsection{The strip for \texorpdfstring{$n\ge81{,}578$}{n>=81578} (O3)}
+
+\begin{theorem}[Strip theorem (R5, re-derived by O3); \HAND{} + \EXACT, audited by U1]
+\label{thm:strip}
+For every $n\ge46{,}440$ and every instance in a strip box, the construction with $j=\min(k',m+1)$, $t=m+1-j$ (TU, UU, or the fallback $(j,t)=(m,1)$) satisfies Lemma~G, so $C_{2m+1}$ exists.
+\end{theorem}
+
+\begin{sketch}{\code{agents/o3/PROOFS.md}, Part A}
+The audit is \code{agents/u1/REPORT.md}.
+
+\emph{Model.}
+For $\kappa_U=ig$ ($g=1/200$) and $\kappa_T\in\{\kappa_U,\kappa_U+g,\kappa_U+2g\}\cap[0,1]$ the continuum model list consists of the unit pairs $3Q_U(s)Q_U(\kappa_U-s)$ and the $\Tb$ pairs $2Q_T(s)Q_T(1-\kappa_T-s)$; its margin $M(\kappa_U,\kappa_T)=\inf_v(v-\Mass(v))$ is computed exactly, and $M_s(q)$ is the minimum over the grid.
+It is nondecreasing in $q$; $M_s=2039/9625=0.2118$ at $46{,}440$ and $863/3025=0.2853$ at $81{,}578$.
+
+\emph{Real lists dominate the offset model} (O3 Lemma A.3): the top $\lfloor\kappa_Uq\rfloor$ units satisfy $y_i\ge Q_U(\lambda_U+i/q)$, and similarly for $\Tb$ provided $\kappa_Tq\ge r''+\frac13$; this is why the offset $2g$ is needed.
+
+\emph{Defect existence} (O3 Lemma A.4): an exact check of $\min_{\kappa'}\max(\text{TU slack},\text{UU slack})=29531/206395=0.14308>0$ at $n_0$, both slacks growing with $q$; for $t=0$ either UU holds or the fallback $(m,1)$ is feasible.
+
+\emph{Construction} (O3 A.5): bridges and block as in the strategy, at most $e_U+e_T<2gq+3$ extra elements outside the bases, at most $s_O\le4$ special demands (a reserve of $10$ is kept), each with lower bound at least $q/2-D-e$.
+
+\emph{Inequality} (O3 A.6): the Shift Lemma requires
+\[
+M_s(q)\,q-\Delta_{\mathrm{disc}}-e(n)-D\ \ge\ s+\tau q,\qquad q/2-D-e(n)\ \ge\ s+\tau q,
+\]
+with $s=2gq+13$, $D\le q/20$, $\Delta_{\mathrm{disc}}=J_U+J_T+4=906$.
+At $n_0=81{,}578$ the first condition has slack $1{,}887.6$ demands ($0.1388\,q$).
+One check at $n_0$ covers all larger $n$, because $M_s$ is nondecreasing and $e(n)/q$ is largest at $n_0$ (U1 verified this with exact runs at $19$ values of $n$ up to $10^9$).
+\end{sketch}
+
+\paragraph{Corrections applied (U1).}
+(F1) O3's Lemma~A.2 asserts that at each breakpoint only one factor of the product jumps; this fails when two jump points sum to the window size, and allowing both to jump adds at most $452$ demands, so $\Delta_{\mathrm{disc}}\le906+452=1{,}358$; the strip still holds at $n_0$ with at least $1{,}435$ demands to spare.
+(F2) $\kappa_T$ must be capped at $1$ (the case $k=q$); no reported margin changes.
+(F3) Points just outside the boxes are boundary instances, now handled by Section~\ref{sec:boundary}.
+(F4) The least $n$, $46{,}440$, has only $0.004$ demands of slack and depends on rounding conventions; it is irrelevant here, since the strip is used only for $n\ge81{,}578$.
+
+\subsection{Vertices with \texorpdfstring{$\rho<1/2$}{rho<1/2}: the \texorpdfstring{$Z_2$}{Z2} lemma for \texorpdfstring{$n\ge P_7$}{n>=P7} (O3)}
+\label{sec:z2}
+
+For $n<P_7=37{,}182{,}145$ we have $Z_2=\emptyset$ and this subsection is vacuous.
+
+\begin{theorem}[Theorem Z2 (O3); \HAND{} + \EXACT{} (interval arithmetic), audited by U2]
+\label{thm:z2}
+Let $n\ge P_7$ and assume the box, strip and small-$\kappa$ certificates at $n$.
+Then for every $A$ with $|A|=f(n)+1$ and every $m\le\lfloor n/6\rfloor$, an adaptive discard of at most $D$ vertices with small $\rho$, followed by the box/strip/small-$\kappa$ strategy and the re-insertion of the demands with a kept $Z_2$ socket as a tail list $\Theta$, gives a family satisfying Lemma~G.
+\end{theorem}
+
+\begin{sketch}{\code{agents/o3/PROOFS.md}, Part B}
+The audit is \code{agents/u2/REPORT.md}.
+\begin{itemize}
+\item \emph{Adaptive discard} (R5 Lemma 2.1): discard $x\le D$ vertices, all in $Z_2$, below an adaptive threshold $\delta_D$; if $\delta_D<\frac12$, then $D\le12q\beta(2s)^{70}$ holds for every kept vertex with $\rho=s<\frac12$.
+By Lemma~\ref{lem:slack}, the strategy still has enough vertices.
+\item \emph{Tail list} (R5 Prop.~2.4): $|\Theta|\le24\varepsilon_2q\le\tau q$; each tail demand has at least $\ell(s)=2qs^2-12q\beta(2s)^{70}-e(n)$ candidates; $\Theta$ is good under
+\[
+(T^*)\qquad e(n)\le(2-144\beta)\,q\,\delta_0(n)^2,\qquad e(n)\le q/10,
+\]
+with $\delta_0(n)=\frac12(2n\beta)^{-1/70}$ (below $\delta_0$ there is at most $\frac12$ vertex, by Theorem~\ref{thm:rankin}).
+U2 replaced O3's grid check by a rigorous $2000$-subinterval cover and proved $(T^*)$ for all $n\ge P_7$ by induction over the plateaus of $W$ (minimum ratio $165$ with the crude bound $e\le4^W$; ratio $1323$ with the true $e$ at $P_7$).
+\item \emph{Defect endpoints}: for $\kappa\ge0.05$, $u^*\notin Z_2$ since $F_U(\frac12)\le0.039<0.05$; $\tau_{\mathrm{def}}$ or $u'$ may lie in $Z_2$, and then its demand joins $\Theta$.
+For $\kappa<0.05$, S1's Lemma S7 (re-proved by O3) gives $\tau_{\mathrm{def}}$ even if all kept units lie in $Z_2$.
+\item \emph{Correction to R5 Prop.~2.6} (O3): when discards push $j$ or $t$ past availability, extra vertices are needed; with the tight rule and a grid-separation lemma (O3 Lemma B.5, valid for explicit options only) this costs $+1$, giving the requirement $\Delta_b\ge2c(\frac12)+1$, which holds for $q\ge5.92\cdot10^6$.
+\item \emph{Step 9 restated} (U2 F1): against P1's plateau thresholds the surplus for the defect partner is $\mathrm{SURP}=66\cdot6/7{,}159{,}295=5.53\cdot10^{-5}$ $q$-units, and the margin at $P_7$ is $q\cdot\mathrm{SURP}-(2^7+2)-c(\frac12)\ge104.8$ (not $15{,}075$ as O3 wrote against S2's threshold); it grows with $n$.
+\end{itemize}
+\end{sketch}
+
+U2 also counted the vertices with $\rho<\frac12$ exactly: none below $P_7$, $28$ units and $14$ elements of $\Tb$ at $10^9$, $5{,}073$ and $2{,}555$ at $10^{11}$, so the Rankin bound is $40$--$110$ times generous.
+The tail plateau run of L14 (Table~\ref{tab:plateau}) uses $\tau=10^{-3}$, far above the required $24\varepsilon_2=3.48\cdot10^{-5}$.
+
+\subsection{The Lean specification of the asymptotic part}
+\label{sec:leanasym}
+
+Agent L14 formalised the \emph{structure} of the large-$n$ argument (\code{Asym*.lean}, about $2{,}700$ lines).
+The target is \code{AsymTop}: the statement for every $n\ge81{,}578$.
+The headline theorem, after M3's boundary result (\code{AsymBoundary.lean}, agent L15), is
+\begin{align*}
+\texttt{asymTop\_of\_remaining'}:\ &\texttt{RegimeSmallKappa}\to\texttt{RegimeStrip}\\
+&\to\texttt{BoxCertificates}\to\texttt{BoxSound}\to\texttt{AsymTop}.
+\end{align*}
+\begin{itemize}
+\item \emph{Proved in Lean}: CRT atom counting ($\le799$ over $512$ thresholds), the Rankin bound with the weaker constants above, $\rho$-quantiles, Lemma~C (close to a tautology in this form, as V3 noted), $Z_1\cup Z_2=\emptyset$ below $P_7$, the plateau cover including the infinite tail, the reduction \code{exists_box}, and the boundary regime (Section~\ref{sec:boundary}).
+\item \emph{Specified only} (Prop definitions, the four hypotheses): the small-$\kappa$ regime, the strip, the box certificates (the Lean transcription \code{AsymBox.lean} reproduces P1's gaps by \texttt{\#eval}, but a kernel checker is not built), and \code{BoxSound}, which contains the Cell Lemma and the Uniform Lemma.
+\item \emph{Specification fix (V3).} \code{BoxSound} originally quantified over arbitrary constant records, whose free fields ($\RES$, $C_0$) could trivialise the slack; it now ranges only over the five reference points in \code{plateaus} (P1's constants on the four finite plateaus, L14's $\varepsilon=10^{-4}$, $\tau=10^{-3}$ on the tail).
+\end{itemize}
+L14 estimated the remaining formalisation at $10$--$15$ thousand lines.
+%===================================================================
+\section{The boundary regime (agent M3)}
+\label{sec:boundary}
+%===================================================================
+
+The box grid covers $\kappa\le2$ and $\rho_T\le1$.
+This section treats the remaining instances, following agent M3 (\code{agents/m3/m3_boundary.tex}); the argument is formalised in Lean (\code{AsymBoundary.lean}, agent L15).
+It replaces an earlier, unaudited perturbation sketch.
+
+In this section only, it is convenient to put all even numbers into one class $\Eb'=\{x\le n:2\mid x\}=\Eb\cup\Sb$ and to write $D'=|\Eb'\setminus A|$; then $f(n)=|\Eb'|+|\Tb|$ and Lemma~\ref{lem:budget} reads $k=1+D'+r$.
+An \emph{instance} is $(n,A,m)$ with $A\subseteq[1,n]$, $|A|=f(n)+1$ and $2\le m\le\lfloor n/6\rfloor$ (Lean: \texttt{Inst n A m}).
+
+\begin{definition}[Boundary instances]
+An instance is a \emph{boundary instance} if
+\[
+n<3k\qquad\text{or}\qquad n<6r ,
+\]
+i.e.\ $\kappa>2$ or $\rho_T>1$.
+Otherwise it is \emph{non-boundary}.
+Write $\mathrm{NB}(n)$ for the statement ``every non-boundary instance $(n,A,m)$ has $C_{2m+1}\subseteq G(A)$''.
+\end{definition}
+
+\begin{theorem}[Boundary theorem (M3); \HAND, \LEAN]
+\label{thm:boundary}
+Let $(n,A,m)$ be a boundary instance.
+\begin{enumerate}[label=(\alph*)]
+\item (Case K) If $3k>n$, then $G(A)$ contains $C_{2m+1}$. No hypothesis is used.
+\item (Case R) If $3k\le n<6r$, put $n'=6\lfloor n/6\rfloor+2$. Then $n-3\le n'<n$, and $\mathrm{NB}(n')$ implies that $G(A)$ contains $C_{2m+1}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Counting lemmas}
+
+Throughout, write $n=6a+b$ with $0\le b\le5$.
+
+\begin{lemma}[Boundary residues; \HAND, \LEAN]
+\label{lem:residues}
+For every $n\ge1$:
+\begin{enumerate}[label=(\roman*)]
+\item $3(|\Ub|-1)\le n$ and $6(|\Tb|-1)\le n$;
+\item $3|\Ub|>n$ iff $b\in\{1,2,5\}$, and $6|\Tb|>n$ iff $b\in\{3,4,5\}$;
+\item if $A\subseteq[1,n]$ and $3k>n$, then $\Ub\subseteq A$ and $b\in\{1,2,5\}$;
+\item if $A\subseteq[1,n]$ and $6r>n$, then $\Tb\cap A=\emptyset$ and $b\in\{3,4,5\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:sizes}, for $b=0,1,\dots,5$:
+\[
+3|\Ub|-n=3(2a+[b\ge1]+[b\ge5])-6a-b\in\{0,\,2,\,1,\,0,\,-1,\,1\},
+\]
+\[
+6|\Tb|-n=6[b\ge3]-b\in\{0,\,-1,\,-2,\,3,\,2,\,1\}.
+\]
+Subtracting $3$, respectively $6$, gives (i), and (ii) can be read off.
+(iii): $k\le|\Ub|$, and $k\le|\Ub|-1$ would give $3k\le n$ by (i); hence $k=|\Ub|$, i.e.\ $\Ub\subseteq A$, and then $3|\Ub|>n$ gives $b\in\{1,2,5\}$ by (ii).
+(iv) is the same argument with $r\le|\Tb|$.
+\end{proof}
+
+\subsection{Case K: all units present}
+
+\begin{lemma}[Consecutive units are coprime; \HAND, \LEAN]
+\label{lem:consec}
+For $i\ge0$ put $c_i=3i+1+(i\bmod 2)$.
+Then $c_0=1$, $c_1=5$, $c_2=7$, $c_3=11,\dots$ is the increasing enumeration of the units, and
+\[
+\gcd(c_i,c_{i+1})=1\qquad\text{for all }i\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+$c_{2j}=6j+1$ and $c_{2j+1}=6j+5$, so $(c_i)$ lists the units in increasing order.
+The difference $c_{i+1}-c_i$ is $4$ ($i$ even) or $2$ ($i$ odd).
+A common divisor of $c_i$ and $c_{i+1}$ divides this difference, so it is $1$, $2$ or $4$; since $c_i$ is odd, it is $1$.
+\end{proof}
+
+\begin{theorem}[Case K; \HAND, \LEAN]
+\label{thm:caseK}
+Let $n,m\ge1$ and let $A\subseteq[1,n]$ satisfy $6m+1\le n$ and
+\[
+\{c_0,c_1,\dots,c_{2m}\}=\{1,5,7,11,\dots,6m+1\}\subseteq A .
+\]
+Then $(c_0,c_1,\dots,c_{2m})$ is a cycle $C_{2m+1}$ in $G(A)$.
+In particular every instance with $3k>n$ contains $C_{2m+1}$.
+\end{theorem}
+
+\begin{proof}
+The $c_i$ are strictly increasing, hence distinct, and $c_{2m}=6m+1\le n$, so they are $2m+1$ distinct elements of $A$.
+The edges $c_ic_{i+1}$ ($0\le i<2m$) are coprime by Lemma~\ref{lem:consec}, and the closing edge $c_{2m}c_0$ is coprime because $c_0=1$.
+
+For the second statement: by Lemma~\ref{lem:residues}(iii), $3k>n$ gives $\Ub\subseteq A$ and $b\in\{1,2,5\}$, in particular $b\ge1$.
+From $m\le\lfloor n/6\rfloor=a$ we get $6m+1\le6a+1\le6a+b=n$, and every $c_i$ with $i\le2m$ is a unit $\le n$, hence in $A$.
+\end{proof}
+
+Case K uses neither $|A|=f(n)+1$, nor $m\ge2$, nor any lower bound on $n$.
+(The condition $b\ge1$ matters: for $n=6a$ and $m=a$ there are only $2a<2m+1$ units; but $\kappa>2$ never happens when $6\mid n$.)
+
+\subsection{Case R: all of \texorpdfstring{$\Tb$}{T} deleted}
+
+\begin{lemma}[Restriction; \HAND, \LEAN]
+\label{lem:restrict}
+Let $(n,A,m)$ be an instance with $6r>n$, $n=6a+b$, and put $n'=6a+2$.
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item $b\in\{3,4,5\}$, $\Tb\cap A=\emptyset$, and $n-3\le n'<n$;
+\item $\lfloor n'/6\rfloor=a=\lfloor n/6\rfloor$, so $2\le m\le\lfloor n'/6\rfloor$;
+\item $|A\cap[1,n']|\ge f(n')+1$; more precisely $|A\cap[1,n']|-(f(n')+1)\ge[b\in\{3,4\}]$;
+\item every $A''\subseteq A\cap[1,n']$ with $|A''|=f(n')+1$ gives an instance $(n',A'',m)$ with $r_{n'}(A'')=|\Tb(n')|=a$, so $6\,r_{n'}(A'')\le n'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is Lemma~\ref{lem:residues}(iv), and $n-n'=b-2\in\{1,2,3\}$.
+(ii) is immediate from $n'=6a+2$.
+
+(iii) The elements of $(n',n]$ are $6a+3,\dots,6a+b$.
+The element $6a+3$ lies in $\Tb$, hence not in $A$, so $|A\cap(n',n]|\le b-3$.
+On the other hand $f(n)-f(n')$ is the number of non-units in $(n',n]$, which is $1$ for $b=3$ (the element $6a+3$), and $2$ for $b=4$ and for $b=5$ (the elements $6a+3$, $6a+4$; $6a+5$ is a unit).
+Therefore
+\[
+|A\cap[1,n']|\ \ge\ f(n)+1-(b-3)\ =\ f(n')+1+\bigl(f(n)-f(n')-(b-3)\bigr),
+\]
+and the bracket equals $1,1,0$ for $b=3,4,5$.
+
+(iv) $A''\subseteq[1,n']$, $|A''|=f(n')+1$, and $m$ is admissible by (ii), so $(n',A'',m)$ is an instance.
+Since $A''\subseteq A$ and $A\cap\Tb(n)=\emptyset$, also $A''\cap\Tb(n')=\emptyset$, so $r_{n'}(A'')=|\Tb(n')|=a$ by Lemma~\ref{lem:sizes}, and $6a\le n'$.
+\end{proof}
+
+\begin{theorem}[Case R; \HAND, \LEAN]
+\label{thm:caseR}
+Let $(n,A,m)$ be an instance with $6r>n$, and let $n'=6\lfloor n/6\rfloor+2$.
+If $\mathrm{NB}(n')$ holds, then $G(A)$ contains $C_{2m+1}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:restrict}(iii) choose $A''\subseteq A\cap[1,n']$ with $|A''|=f(n')+1$.
+By Lemma~\ref{lem:restrict}(iv), $(n',A'',m)$ is an instance with $6r_{n'}(A'')\le n'$.
+If $3k(A'')\le n'$, the instance is non-boundary, and $\mathrm{NB}(n')$ gives $C_{2m+1}\subseteq G(A'')$.
+If $3k(A'')>n'$, Theorem~\ref{thm:caseK} at $n'$ gives $C_{2m+1}\subseteq G(A'')$; this case does occur, since $n'\equiv2\pmod6$ is a residue where $\kappa>2$ is possible.
+In both cases the cycle lies in $G(A)$, because $A''\subseteq A$.
+\end{proof}
+
+In the first case the reduced instance has $\rho_T=6a/(6a+2)$ just below $1$, so it lies in a box with $\rho_{\mathrm{lo}}=19/20$ (or a strip box), and $\kappa\ge\rho_T$.
+So Case R is genuinely handled by the box and strip certificates at $n'$; it is a reduction, not a standalone argument.
+
+\subsection{The regime statement}
+
+\begin{corollary}[\HAND, \LEAN]
+\label{cor:boundary}
+Let $N_0\ge1$.
+Suppose $\mathrm{NB}(N)$ holds for every $N\ge N_0$.
+Then every boundary instance $(n,A,m)$ with $n\ge N_0$ and $n'=6\lfloor n/6\rfloor+2\ge N_0$ contains $C_{2m+1}$.
+In particular, for $N_0=81{,}578=6\cdot13{,}596+2$ the condition $n'\ge N_0$ holds automatically, and in Lean
+\[
+\texttt{RegimeSmallKappa}\wedge\texttt{RegimeStrip}\wedge\texttt{RegimeBox}\ \Longrightarrow\ \texttt{RegimeBoundary}.
+\]
+\end{corollary}
+
+\begin{proof}
+If $3k>n$, apply Theorem~\ref{thm:caseK}.
+Otherwise $6r>n$, and Theorem~\ref{thm:caseR} with $\mathrm{NB}(n')$ applies.
+For $N_0=81{,}578$: $b\ge3$ and $n\ge N_0$ force $a\ge13{,}596$ (otherwise $n\le6\cdot13{,}595+5=81{,}575$), hence $n'=6a+2\ge N_0$.
+In Lean, $\mathrm{NB}(N)$ for $N\ge81{,}578$ follows from the three other regimes exactly as in \code{asymReduction_holds}: if $120k<N$ use the small-$\kappa$ regime, otherwise \code{exists_box} gives a grid box and the strip or box regime applies.
+\end{proof}
+
+\paragraph{Use below $81{,}578$.}
+For $4801\le n\le81{,}578$, Case K applies directly.
+In Case R, $b\in\{3,4,5\}$ and $n\ge4801=6\cdot800+1$ force $a\ge800$, so $n'=6a+2\ge4802$; then $\mathrm{NB}(n')$ is supplied by Theorem~\ref{thm:m1} (its non-boundary part).
+Alternatively, M1's Lemma~\ref{lem:m1boundary} handles these instances directly inside the box model.
+
+\paragraph{Numerical sanity checks.}
+\code{agents/m3/m3_checks.py} (about $90$\,s) checks the class-size formulas and residue facts for every $n\le200{,}000$; all $666{,}666$ consecutive unit pairs below $2\cdot10^6$; the Case K cycle for every $n\le3000$ with $6\nmid n$ and every $m\le n/6$ ($623{,}750$ cycles); Lemma~\ref{lem:restrict} for all $99{,}993$ relevant $n\le200{,}000$; $3{,}000$ random Case R instances; and $540$ end-to-end instances for $12\le n\le41$.
+All pass.
+
+\paragraph{Lean.}
+\code{AsymBoundary.lean} ($194$ lines) proves \code{caseK} (standalone), \code{caseR}, \code{regimeBoundary_of} and \code{asymTop_of_remaining'}.
+These use only the standard axioms, and there is no \texttt{sorry}.
+So the asymptotic specification now has four open hypotheses instead of five.
+%===================================================================
+\section{Computations: what each script computes and how to rerun it}
+\label{sec:comp}
+%===================================================================
+
+\subsection{Arithmetic conventions}
+
+\begin{itemize}
+\item \textbf{Exact arithmetic.}
+Every number that a proof step depends on is computed with Python's \texttt{fractions.Fraction} and \texttt{int}, or with integers in C.
+Floating point is used only (a) to \emph{order} the options of a box before exact evaluation, which cannot affect soundness because each option is a valid strategy, and (b) for printing.
+\item \textbf{Interval arithmetic.}
+The Rankin constants (Proposition~\ref{prop:rankinconst}) and the $Z_2$ inequalities are enclosed with \texttt{mpmath.iv} (and, by U4, with integer fixed-point arithmetic with directed rounding).
+\item \textbf{Exceptions.}
+Mode P of the unformalised C program for $C(n)$ (Remark~\ref{rem:critc}) uses double-precision products with a $10^{-7}$ guard; it is a cross-check only.
+In Lean nothing is computed outside the kernel.
+\end{itemize}
+
+All paths below are relative to \texttt{/home/user/erdos883}.
+Python~3 with \texttt{mpmath} and a C compiler are assumed; run times are for one core of the original machine.
+Please run heavy jobs with \texttt{nice}, since they are CPU-bound.
+
+\subsection{Lean (Section~\ref{sec:lean})}
+
+\begin{verbatim}
+cd lean && scripts/check_all.sh --no-build   # dry run + axiom check
+cd lean && scripts/check_all.sh              # full build of headline modules
+\end{verbatim}
+
+\subsection{The range \texorpdfstring{$[4801,81578]$}{[4801,81578]} (Section~\ref{sec:m1})}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+script & what it computes\\
+\midrule
+\code{agents/m1/m1core.py} & the interval model (\texttt{TwoSidedDist}), the explicit Hall list (\texttt{build\_explicit}, transcribed from P1), strip and small-$\kappa$ windows\\
+\code{agents/m1/m1run.py N1 N2} & all $12{,}161$ non-strip boxes on $[N_1,N_2]$ (Lemma~\ref{lem:uniformI}), with per-option $M$ and the side condition\\
+\code{agents/m1/m1strip.py N1 N2} & the strip sub-boxes (Proposition~\ref{prop:m1strip})\\
+\code{agents/m1/m1smallk.py N1 N2} & the small-$\kappa$ sub-boxes, conditions (i)--(iii) (Proposition~\ref{prop:m1smallk})\\
+\code{agents/m1/run_all.sh} & all three on the seven intervals; outputs \code{out_grid_*}, \code{out_strip_*}, \code{out_smallk_*}\\
+\code{agents/m1/m1_ablation.py} & the ablation table; reproduces P1's $12134933/2400000$\\
+\code{agents/m1/test_dist.py} & brute-force test of Lemma~\ref{lem:intvalid}\\
+\code{agents/v4/unif.py}, \code{bf_dist.py} & V4's independent tests of the interval model and of the interval Uniform Lemma\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{verbatim}
+cd agents/m1 && sh run_all.sh          # seven intervals (several CPU-hours)
+nice python3 -I m1run.py 4801 6544 --np 3 --cushion 20 --out out.json
+\end{verbatim}
+
+\subsection{The range \texorpdfstring{$n\ge81{,}578$}{n>=81578} (Section~\ref{sec:p1})}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+script & what it computes\\
+\midrule
+\code{src/crt_all.py}, \code{agents/r6/crt_exact.py} & the CRT constant $C=799$ over all threshold families\\
+\code{agents/u4/crt_u4.py}, \code{crt_empirical.py} & $C=799$ by a different algorithm; empirical deviations for $n\le2\cdot10^6$\\
+\code{agents/t2b/run.py}, \code{agents/u4/rankin_fx.py} & the Rankin constants in interval / fixed-point arithmetic\\
+\code{agents/p1/w2tail.py} & $W$, $W_2$ breakpoints and the tail supremum $e^*=2048$\\
+\code{agents/p1/p1core.py}, \code{p1run.py} & the exact CRT box model and a full-grid run at one reference point\\
+\code{agents/p1/p1bisect.py} & bisection for the least $n$ (scans below)\\
+\code{agents/p1/queue_refs.sh} & the plateau reference runs\\
+\code{agents/l14/p1run_eps.py} & P1's run with configurable atom $\varepsilon$ and tail reserve (environment variables \texttt{L14\_EPS}, \texttt{L14\_TAIL})\\
+\code{agents/s1/smallk_cert.py}, \code{agents/p1/s1_least.py} & the small-$\kappa$ margin $M_T$ and its least $n$\\
+\code{agents/o3/strip_o3.py}, \code{least_n.py} & strip boxes, strip margin $M_s$, defect check, the strip inequality\\
+\code{agents/u1/u1_strip.py}, \code{u1_cover.py} & U1's independent strip code and box-cover check\\
+\code{agents/o3/z2_check.py}, \code{agents/u2/z2_iv.py}, \code{z2_asym.py}, \code{z2count.py} & the $Z_2$ inequalities, U2's rigorous cover and plateau induction, exact counts of $\rho<1/2$\\
+\code{agents/q2/monostep.py}, \code{run_plateau.py} & Q2's tests of the Uniform Lemma\\
+\code{agents/u3/u3sim.py}, \code{u3lemma.py} & U3's simulators for the Cell Lemma\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{verbatim}
+cd agents/p1
+python3 p1run.py 81578 400 --np 2 --out out/full_81578_M400.json  # gap 5.0562
+python3 p1run.py 81577 400 --boxes crit300.json                     # -7.6938
+sh queue_refs.sh                  # plateaus 187891, 1113959, 1616615, tail
+cd ../l14
+L14_EPS=1/10000 L14_TAIL=1/1000 python3 p1run_eps.py 7159295 400 \
+     --e 2048 --thr 66 --np 2     # tail plateau: min gap 38858.6
+cd ../o3 && python3 strip_o3.py ineq 81578   # strip at n0
+cd ../p1 && python3 s1_least.py 24062 24218  # small kappa: least n 24,089
+cd ../u2 && python3 z2_iv.py 2000000 && python3 z2_asym.py
+\end{verbatim}
+
+\subsection{Boundary, triangles, and cross-checks}
+
+\begin{verbatim}
+cd agents/m3 && nice python3 -I m3_checks.py      # boundary lemmas (~90 s)
+cd agents/o5 && python3 window30.py               # Window Lemma mod 30
+cd agents/p3 && gcc -O2 -o tri_hs tri_hs.c && ./tri_hs 3 60
+cd agents/p4 && gcc -O2 -march=native -o crit_fixed crit_fixed.c -lm
+TMW=64 ./crit_fixed E 6 3000                      # C(n) mode E (cross-check)
+TMW=64 ./crit_fixed P 3001 140316                 # mode P (several CPU-hours)
+cd agents/q1 && gcc -O2 -o q1chk q1chk.c -lm && ./q1chk E 6 300
+\end{verbatim}
+
+%===================================================================
+\section{Proof of the Main Theorem}
+\label{sec:assembly}
+%===================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n\ge1$, $A\subseteq[n]$ with $|A|>f(n)$, and $1\le m\le\lfloor n/6\rfloor$.
+Then $n\ge6$.
+\begin{enumerate}
+\item If $m=1$: Theorem~\ref{thm:P} (\LEAN).
+\item If $n\le4800$: Theorem~\ref{thm:lean} (\LEAN).
+\item If $4801\le n\le81{,}578$ and $m\ge2$: Theorem~\ref{thm:m1}.
+\item If $n\ge81{,}578$ and $m\ge2$: reduce to $|A|=f(n)+1$.
+\begin{itemize}
+\item If $3k>n$ or $6r>n$ (boundary): Theorem~\ref{thm:boundary}, with $\mathrm{NB}(n')$ for $n'\ge81{,}578$ from the next two items (Corollary~\ref{cor:boundary}).
+\item If $k<q/20$: Theorem~\ref{thm:smallk}.
+\item Otherwise Lemma~\ref{lem:existsbox} gives a box; a strip box is handled by Theorem~\ref{thm:strip}, any other box by Theorem~\ref{thm:boxlarge}.
+\item If $n\ge P_7$, each of these is combined with Theorem~\ref{thm:z2}.
+\end{itemize}
+\end{enumerate}
+Every pair $(n,m)$ falls under at least one case.
+\end{proof}
+
+\paragraph{What each case depends on.}
+\begin{itemize}
+\item Cases 1 and 2 depend only on the Lean kernel and the faithfulness of \code{Defs.lean}.
+\item Case 3 depends on: Lemma~G, the Shift Lemma, the interleave and last-element lemmas, Lemma~X, rank domination (all formalised in Lean as standalone lemmas); the pool lemma; Lemma~C; the Domination Theorem; Proposition~\ref{prop:defect}; the explicit-defect model; the box cover M1--M5 and the tight-option rule; $\RES=16$; the Cell Lemma; the Uniform Lemma in the interval form; M1's interval model; and the exact computations of Table~\ref{tab:m1}.
+\item Case 4 depends on the same lemmas (with the CRT model instead of the interval model), plus the CRT counting lemma, the Rankin constants, the plateau runs of Table~\ref{tab:plateau}, S1's small-$\kappa$ theorem, O3's strip theorem (sketched here), M3's boundary theorem, and for $n\ge P_7$ O3's $Z_2$ theorem (sketched here).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small,align=center},
+  box/.style={draw,rounded corners=2pt,thick,minimum height=1.1cm,inner sep=4pt,text width=3.0cm},
+  lean/.style={fill=cLean!12,draw=cLean},
+  hand/.style={fill=cHand!10,draw=cHand},
+  sk/.style={fill=cSk!12,draw=cSk},
+  ar/.style={-{Stealth[length=2.4mm]},thick,gray!65!black}]
+\node[box,hand] (tool) at (0,0) {list toolbox, pool lemma, Lemma C};
+\node[box,hand] (dom)  at (4.4,0) {Domination, defect partners, box cover};
+\node[box,hand] (cell) at (8.8,0) {Cell Lemma, Uniform Lemma};
+\node[box,lean] (lean) at (0,-2.6) {Lean: $n\le4800$, and $m=1$};
+\node[box,hand] (m1)   at (4.4,-2.6) {M1: $[4801,81578]$ interval certificate};
+\node[box,hand] (p1)   at (8.8,-2.6) {P1: $n\ge81578$ box certificate};
+\node[box,sk]   (sp)   at (8.8,-5.0) {strip (O3), $Z_2$ (O3); S1 small $\kappa$};
+\node[box,lean] (bd)   at (4.4,-5.0) {M3 boundary (also in Lean)};
+\node[box,very thick,fill=yellow!15,text width=4.2cm] (main) at (4.4,-7.4) {\textbf{Main Theorem}};
+\draw[ar] (tool) -- (dom); \draw[ar] (dom) -- (cell);
+\draw[ar] (dom) -- (m1); \draw[ar] (cell) -- (m1); \draw[ar] (cell) -- (p1);
+\draw[ar] (lean) |- (main.west);
+\draw[ar] (m1) -- (bd); \draw[ar] (p1) -- (bd);
+\draw[ar] (bd) -- (main);
+\draw[ar] (sp.west) -- (bd.east);
+\draw[ar] (p1) -- (sp);
+\end{tikzpicture}
+\caption{Dependency structure. Blue: formally verified; green: written proof with exact computation; orange: contains components given here only as sketches (strip and $Z_2$, with full proofs in \texttt{agents/o3/PROOFS.md}).}
+\label{fig:deps}
+\end{figure}
+
+\paragraph{Reading Figure~\ref{fig:deps}.}
+The top row is the shared machinery of Section~\ref{sec:core}: the elementary list and counting lemmas feed the Domination Theorem and the box cover, which feed the Cell and Uniform Lemmas.
+The middle row shows the three ranges of $n$; only the Lean range is independent of the machinery.
+The two hand-proved certificates and the special regimes (strip, $Z_2$, small $\kappa$) together supply the non-boundary instances, M3's boundary argument completes each range, and all arrows meet at the Main Theorem.
+
+%===================================================================
+\section{Gaps, sketches and caveats}
+\label{sec:gaps}
+%===================================================================
+
+\paragraph{Places where this text gives only a sketch or a condensed proof.}
+\begin{enumerate}
+\item \textbf{Box cover M1--M5} (Section~\ref{sec:cover}): reproduced at the level of \code{agents/s2/GAPS.md}; audited as sound by V5, but written as a list of monotonicities rather than a line-by-line proof.
+\item \textbf{$\RES$ enumeration} (Section~\ref{sec:cover}): a reading of the model (S2), re-done by V5; $\RES=16$ is a hedge over the count $3$.
+\item \textbf{Cell Lemma} (Lemma~\ref{lem:cell}): the six steps are condensed in the source (U3); extensive simulation (O1, U3, V5) supports it.
+\item \textbf{CRT counting} (Lemma~\ref{lem:crt}): the proof is summarised; the constant $799$ is an exact computation reproduced by two algorithms and checked in Lean.
+\item \textbf{Strip theorem for $n\ge81{,}578$} (Theorem~\ref{thm:strip}): sketch; full proof in \code{agents/o3/PROOFS.md}, Part A, audited by U1.
+\item \textbf{$Z_2$ theorem for $n\ge P_7$} (Theorem~\ref{thm:z2}): sketch; full proof in \code{agents/o3/PROOFS.md}, Part B, audited by U2.
+\item \textbf{Lemma D} (Lemma~\ref{lem:D}): the counting of the extra pairs is condensed; the statement with the corrected pad is proved in Lean (\code{Domination.lean}, \code{CnCheck4.lean}).
+\item \textbf{Discretisation correction for S1} (Remark~\ref{rem:discF1}): our own unaudited estimate ($\le2J$ extra demands against a slack of $4{,}419$).
+\end{enumerate}
+
+\paragraph{Caveats.}
+\begin{itemize}
+\item \textbf{AI-only audits in one framework.}
+All authors and all auditors are AI agents, and every audit of the large-$n$ part worked inside the same Hall/Lemma-G-plus-strategy framework.
+An error in that framework would not be caught by the cross-checks, which share it.
+The Lean proof for $n\le4800$ also uses this framework, but there every step is kernel-checked.
+\item \textbf{Thin margins.}
+The gap at $n_0=81{,}578$ is $5.056$ demands (with $C_0=6$; $10.056$ with U3's constant), and $81{,}577$ fails.
+This is irrelevant to the overall proof, which uses M1 below $81{,}578$ (gaps $\ge20$ demands), but it shows that the CRT certificate has little room at its start.
+\item \textbf{No human review.} No part of the manuscript has been refereed by a human mathematician.
+\item \textbf{Literature second-hand.} See Section~\ref{sec:intro}; other unrefereed claims exist and have not been examined.
+\end{itemize}
+%===================================================================
+\appendix
+\section{Audit trail}
+\label{app:audit}
+%===================================================================
+
+Every component was checked by at least one agent other than its author.
+The table lists the audits that bear on the present argument; the full chronology is in \code{docs/STATE.md}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+audit & object & outcome\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+V1 & Lean, $n\le600$ & No soundness issue. Statement faithful (sanity tests: injectivity matters; non-strict threshold false at $n=6$); trust grep over $854$ files; axioms standard; independent kernel replay of $36$ top-level and $6$ certificate modules; chain $54..600$ contiguous. Low issues: a name clash (since fixed), scope wording, an old mode-E log.\\
+V2 & Lean, $n\le1700$ and P800 & No soundness issue. Type equality; no extra axioms in the transitive closure; replay of $11+11$ modules incl.\ the largest; chains contiguous. Hygiene items H1, H2 fixed (stale olean; check script coverage).\\
+V3 & Lean, $n\le4800$; asymptotic specification & ``Lean-proved for $n\le4800$ (all $m$) and $m=1$ (all $n$)'' confirmed; statement by \texttt{Iff.rfl}; replay of \code{Q4211}, \code{BX04501}, \code{CnCheck4}; chain $1801..4800$ covered once. MEDIUM: \code{BoxSound} quantified over arbitrary constants (fixed: restricted to \code{plateaus}). LOW: Lemma~C in Lean is nearly a tautology; importing \code{Main} for axioms peaks at about $4$\,GB.\\
+V4 & M1 ($[4801,81578]$) & Verdict: sound given the inherited lemmas. Interval model: $14.2$M and $32.4$M checks, $0$ violations; interval Uniform Lemma vs per-$n$ model at $11$ values of $n$, $0$ lost options; all seven grids re-tallied ($12{,}161$ boxes, $0$ failures, minimum gap $20.03$); reruns identical. Write-up items: explicit Shift-Lemma sentence for strip blocks with $t\in\{1,2\}$; strategy wording (``certified option''); cite M3 for $n\ge81{,}578$. All applied (Section~\ref{sec:m1}).\\
+V5 & inherited lemmas used by M1 & Chain for $n\ge4801$ complete, nothing broken. Tight-option rule and $\RES=16$ sound (honest count $3$; the UU0$\to$UU($t=1$) case needs a paragraph, now in Section~\ref{sec:cover}); box cover M1--M5 sound ($d_E=\min(d,2)$ imprecision harmless); Proposition~\ref{prop:defect} and Lemma~X sound with constants $\frac23 2^\omega+\frac53$; Cell Lemma and Step~0 sound ($1.56$M simulated checks); Domination sound; Uniform Lemma reuse sound (needs $N_1\ge4320$); pool lemma sound; Shift Lemma / Lemma G interface matches Lean. End-to-end real instances at $n\in[4801,6544]$: minimum slack $319$ demands. Items (a)--(d) of Section~\ref{sec:m1v5}.\\
+Q1 & $C(n)$ (P2) & All $22$ checks confirmed; independent checker; exhaustive real-$A$ tests for $n\le23$; the per-term argument for the $\Eb$-pool error.\\
+Q2 & P1's $n_0$, Uniform Lemma; O4 pipeline & $n_0$ run byte-identical; Uniform Lemma no false step ($13{,}743$ checks, $200$ values of $n$); found that O4's defect step does not transfer (O4 now cross-check only).\\
+O1 & S1, S2, S3 & Confirmed $82{,}558$ at $M=200$, $W_2$ breakpoints, Cell-Lemma allowance numerically, S1/S2 composition; found that the old pipeline is not a proof.\\
+T6, T5 & R1--R6, T1--T4 & Shift Lemma corrected form confirmed ($200$k cases; old form fails); Domination ($4{,}000$ cases); CRT atoms; Rankin constants (independent precision).\\
+U1 & O3 strip & Confirmed with own exact code; flaws F1--F4 (Section~\ref{sec:p1}).\\
+U2 & O3 $Z_2$ & Confirmed with own interval arithmetic; rigorous cover; plateau induction; F1 (Step 9 margin $104.8$), F2 (bulk model redundant).\\
+U3 & Cell Lemma & Re-derived independently; constant $E=1$/$2$ instead of $C_0=6$; $6{,}366$ simulator checks.\\
+U4 & Rankin, tail, CRT, Lemma C & All re-proved and recomputed by a different method; $\varepsilon_{\mathrm{tail}}$ slack only $0.004\%$.\\
+S4 & exhaustive search $n\le53$ & Own program, all verdicts reproduced.\\
+\end{longtable}
+\end{center}
+
+%===================================================================
+\section{Errata and the fix that appears in this text}
+\label{app:errata}
+%===================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+erratum (source, found by) & fix used here & where\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Length identity $|C|=2t+j-\varepsilon_{TU}+\varepsilon_{UU}$ (dossier; T4) & $|C|=2t+2j-\varepsilon_{TU}-\varepsilon_{UU}$ & Lemma~\ref{lem:length}\\
+Shift Lemma with inserted values $\ge s$ (dossier; T6) & values $\ge s+\tau$ (resp.\ $s+c$) & Lemma~\ref{lem:shift}\\
+``light/heavy'' ambiguity; ``delete lightest $\Tb$'' (T1/T5 vs R1) & light $=$ large $\rho$; worst deletion $=$ highest $\rho$; interleave removal $=$ lowest & Section~\ref{sec:notation}, Thm.~\ref{thm:dom}\\
+Defect partner outside the Hall list (H2/H3; R2) & Lemma~X rank shift, explicit-defect Hall list & Lemma~\ref{lem:X}, Section~\ref{sec:boxmodel}\\
+Underived $(10/3)C$ and $+9$ in $n_0$; $n_0=355{,}617$ (dossier; R1, R6) & CRT error as atoms (Lemma~C) & Lemma~\ref{lem:crt}\\
+$e=4^W$ (R6; S2) & $e=2^{W_2}$ & Lemma~\ref{lem:W2}\\
+Flat cell allowance $2/M$ (R1; S2) & Cell Lemma allowance & Lemma~\ref{lem:cell}\\
+Cell Lemma hypothesis $N\ge M$ not enforced (S2; P1) & enforced per option; $65$ boxes at $M=200$ & Thm.~\ref{thm:cert81578}\\
+Old T3/R4/S3 pipeline (exact counts, not rank-monotone; O4) & withdrawn & Section~\ref{sec:Cn}\\
+O4 M-pipeline defect step does not transfer (Q2) & cross-check only, not used & Appendix~\ref{app:audit}\\
+$\Eb$-pool error $(2/3)2^{W_2}$ justified by Legendre (P2; Q1) & per-term argument & Lemma~\ref{lem:pool}\\
+Lemma D: family C, UU, $j_0=2$, $w\ge1$: pad socket at rank $k_0$ (P2; L5) & rank $b+1$; P4 re-run; Lean \code{CnCheck4} & Lemma~\ref{lem:D}, Rem.~\ref{rem:padfix}\\
+``Rankin atom size does not change the margin'' (manuscript v3, STATE Upd.~8; L14) & finite plateaus with no atom needed ($Z=\emptyset$ below $P_7$); tail plateau re-run with $\varepsilon=10^{-4}$, $\tau=10^{-3}$ & Section~\ref{sec:rankinerratum}, Table~\ref{tab:plateau}\\
+\code{BoxSound} over arbitrary constants (L14; V3) & restricted to \code{plateaus} & Section~\ref{sec:leanasym}\\
+$m=1$ attributed to ``Theorem 1'' ($k=1$) (S2; O2) & Theorem P & Section~\ref{sec:triangle}\\
+S1's dossier sketch for small $\kappa$ mis-scaled (S1) & Theorem S; below $81{,}578$ M1's Prop.~\ref{prop:m1smallk} & Thm.~\ref{thm:smallk}\\
+R5 strip: non-integer window, missing offset $2g$, unproved defect interface, missing fallback (O3) & offset lemma, grid $\{0,g,2g\}$, Lemma A.4, fallback $(m,1)$ & Thm.~\ref{thm:strip}\\
+O3 Lemma A.2: two jumps at one breakpoint (U1 F1) & $\Delta_{\mathrm{disc}}\le906+452$ & Section~\ref{sec:p1}\\
+$\kappa_T\le1$ (U1 F2) & cap at $1$ & Section~\ref{sec:p1}\\
+Boundary points: perturbation sketch (O6; U1 F3, L14) & M3 Cases K and R; M1 boundary lemma & Section~\ref{sec:boundary}, Lemma~\ref{lem:m1boundary}\\
+R5 Prop.~2.6 missing extra vertices (O3) & $+1$: $\Delta_b\ge2c(\frac12)+1$ & Thm.~\ref{thm:z2}\\
+O3's $4001$-point grid called a cover (U2) & rigorous $2000$-subinterval cover & Thm.~\ref{thm:z2}\\
+Step 9 margin $15{,}075$ at $P_7$ (O3; U2 F1) & $104.8$ against P1's thresholds & Thm.~\ref{thm:z2}\\
+``Both models (explicit and bulk) required'' (P1, v2; U2 F2) & bulk check redundant; explicit model alone & Thm.~\ref{thm:cert81578}\\
+$\varepsilon_{\mathrm{tail}}$ slack $0.17\%$ (v2; U4) & $0.004\%$ & Prop.~\ref{prop:rankinconst}\\
+Tight side condition verified only for $q\ge13{,}596$ (P1; M1) & checked per option on each interval & Section~\ref{sec:m1}\\
+UU0 with $m=k$ unaccounted (V5) & UU with $t=1$, two connectors, Shift Lemma & Section~\ref{sec:cover}\\
+Strip blocks with $t\in\{1,2\}$ outside the Cell Lemma (V4) & bridge part alone, Shift Lemma with $s\le2$ & Prop.~\ref{prop:m1strip}\\
+Early \texttt{TwoSidedDist} bug (M1, self-found) & fixed before production runs & Section~\ref{sec:m1}\\
+R5 tail statements (``$f(d)\le d/10$ suffices'', ``$D<nf(d)$'', ``$2nf(d)$ demands''; Upd.~8) & superseded by O3/U2's $Z_2$ theorem & Thm.~\ref{thm:z2}\\
+\end{longtable}
+\end{center}
+
+%===================================================================
+\section{Inconsistencies between source files}
+\label{app:inconsistencies}
+%===================================================================
+
+None of these invalidates a number used in the proof; several concern how results are stated.
+
+\begin{enumerate}
+\item \code{docs/STATE.md}: the header says $n_0=81{,}578$, but the ``Claim under test'' line still mentions $355{,}617$ and $140{,}316$ as the finite range; the current structure is Lean $\le4800$ + M1 + P1 (Updates~53--55).
+\item \code{lean/README.md} still states that Lean proves $n\le600$; \code{Main.lean} and \code{MainAxioms.lean} have $n\le4800$.
+\item \code{docs/manuscript.tex} (version~3) states ``No Lean (or other) formal verification exists'' and that the atom size does not change the margin; both are superseded (Section~\ref{sec:lean}, Section~\ref{sec:rankinerratum}).
+\item The UU defect-partner count is written with loss $2^{\omega}+1$ in the manuscript v3 and $\frac23 2^\omega+\frac53$ in V5/M1; both are covered by $\THR$.
+\item M3 uses $\Eb$ for all even numbers and $D$ for all even deletions, while the rest uses $\Eb=\{2,4\bmod6\}$ and $D=|D_E|+|D_S|$; the counts agree.
+\item M1's table reports ``all $\ge20$'' per interval; the printed minima ($20.03$--$21.07$) are artefacts of the early stop at the cushion, not true minima.
+\item Plateau gaps: P1 reports $564.52$, $5{,}496.4$, $8{,}451.3$, $40{,}010.1$; Q2's natural recomputation gives larger values; the tail value used in Lean is L14's $38{,}858.6$ with larger constants.
+\item $(T^*)$ ratio at $P_7$: $8.62$ (O3, crude $4^W$), $1323$ (true $e$), $165$ (U2's plateau-induction minimum); different quantities, all $\ge1$.
+\item $f(1/2)\le1.4513\cdot10^{-6}$ needs non-integer $\alpha$ (L14: best integer value $1.45158\cdot10^{-6}$); Lean proves only $1.4828\cdot10^{-6}$.
+\item CRT constant for $\Tb$: $799$ is used, U4 shows $799/2$ suffices, Lean proves $400$.
+\item S1's least $n$: ``$\le24{,}218$'' (S1) vs $24{,}089$ (P1's exact bisection); neither is used below $81{,}578$ any more.
+\item Number of strip boxes: $20$ (R1, R5, T2a) vs $19$ (R6, S2, O3); resolved by Lemma~\ref{lem:stripboxes}.
+\item STATE Update~45 calls Lemma~C ``proved'' in Lean; V3 notes the formal statement is nearly a tautology.
+\item M3's remark that, after lowering $n_0$, Case R could fall back on $C(n)$ below $140{,}316$ is obsolete; Section~\ref{sec:boundary} uses Theorem~\ref{thm:m1} instead.
+\item M1's abstract says the argument ``closes the problem''; this holds only conditionally on the hand-proved inherited lemmas, as M1's own Section on dependencies states.
+\item \code{agents/p2/validate.py} still uses the uncorrected family-C pad (P4).
+\end{enumerate}
+
+%===================================================================
+\section{File map}
+\label{app:files}
+%===================================================================
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{8.4cm}@{}}
+\toprule
+path & content\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\code{docs/erdos883_full.tex} & this manuscript\\
+\code{docs/manuscript.tex} & base manuscript v3 (pre-Lean, pre-M1)\\
+\code{docs/STATE.md} & chronology, Updates 1--55\\
+\code{lean/Erdos883/Defs.lean} & definitions of $f$, \texttt{HasCycle}, \texttt{MainConjecture}\\
+\code{lean/Erdos883/Main.lean}, \code{MainAxioms.lean} & headline theorems and axiom check\\
+\code{lean/Erdos883/TheoremP.lean} & Window Lemma, Theorem P\\
+\code{lean/Erdos883/LengthIdentity.lean} & Lemma~\ref{lem:length}\\
+\code{lean/Erdos883/Lists.lean}, \code{LemmaG.lean} & good lists, Lemma G, Shift Lemma, interleave lemmas\\
+\code{lean/Erdos883/Assembly*.lean}, \code{Bridge.lean} & cycle assembly; reduction to the supply condition\\
+\code{lean/Erdos883/Domination.lean} & rank domination, Lemma X, Lemma D (L5)\\
+\code{lean/Erdos883/Sieve.lean}, \code{SieveW.lean} & pool lemmas, $W$, $W_2$ (L4)\\
+\code{lean/Erdos883/UpTo23.lean}, \code{UpToN53.lean}, \code{UpToN84.lean} & small-$n$ certificates\\
+\code{lean/Erdos883/Cn*.lean}, \code{CnCerts*/} & $C(n)$ checkers, certificates, lifts; \code{CnMainX.lean} chains to $4800$\\
+\code{lean/Erdos883/Asym*.lean} & asymptotic specification (L14), boundary (L15)\\
+\code{lean/scripts/check_all.sh} & build and axiom check\\
+\code{agents/m1/} & M1: interval certificate for $[4801,81578]$\\
+\code{agents/m3/} & M3: boundary regime\\
+\code{agents/m2/} & M2: structural remarks ($k=1$, parity)\\
+\code{agents/p1/} & P1: CRT certificate, plateau runs, Uniform Lemma (\code{N0_FINAL.md})\\
+\code{agents/l14/} & L14: Rankin erratum, tail re-run, Lean asymptotic report\\
+\code{agents/r1/DOMINATION.md} & Domination Theorem\\
+\code{agents/r2/PROOFS.md} & T-links, defect placement, Lemma X\\
+\code{agents/s2/GAPS.md} & Cell allowance, box cover M1--M5, $\RES$, $W_2$\\
+\code{agents/u3/REPORT.md} & Cell Lemma re-derivation\\
+\code{agents/s1/SMALLK.md} & small-$\kappa$ theorem\\
+\code{agents/o3/PROOFS.md} & strip theorem (Part A), $Z_2$ theorem (Part B)\\
+\code{agents/p2/}, \code{agents/p4/}, \code{agents/q1/} & $C(n)$: criterion, pad-fixed re-run, independent audit\\
+\code{agents/u1/}, \code{u2/}, \code{u4/} & audits of strip, $Z_2$, Rankin/CRT\\
+\code{agents/v1/} \dots\ \code{agents/v5/} & Lean and M1 audits (V3--V5 summarised in STATE Updates 49, 54, 55; V4 scripts in \code{agents/v4/})\\
+\end{longtable}
+\end{center}
+
+\end{document}

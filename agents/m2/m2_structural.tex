@@ -1,0 +1,650 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{setspace}
+\setstretch{1.25}
+\setlength{\parskip}{0.7em}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\Tb}{\mathbf{T}}
+\newcommand{\Ub}{\mathbf{U}}
+\newcommand{\Od}{\mathcal{O}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Erd\H{o}s \#883: an error-term-free structural approach\\[4pt]
+\large (agent M2: monotone chains, universal connectors, and obstructions)}
+\author{Agent M2}
+\date{23 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a structural, sieve-free framework for Erd\H{o}s Problem \#883, Question~1.
+Its two ingredients are a \emph{parity reformulation} (an odd cycle in the coprime graph is one odd--odd edge plus an alternating odd/even path) and two \emph{automatic disjointness principles}: connectors chosen inside the gaps of an increasing sequence of odd numbers are automatically distinct, and powers of $2$ are connectors for every pair of odd numbers.
+These replace the Hall/sieve machinery of the main manuscript by exact counting.
+
+With this framework we prove, for \emph{every} $n$ and with no error terms:
+(i) the case of exactly one unit ($k=1$) by a two-line explicit cycle;
+(ii) a general ``$\Pi$-tolerant chain theorem'' (Theorem~\ref{thm:E}) that reduces the conjecture to finding one increasing sequence of $\lfloor n/6\rfloor$ odd elements with few ``locally unconnected'' gaps;
+(iii) the conjecture whenever $A$ has at most $\lfloor\log_2 n\rfloor/4$ units and contains $1$ or $3$ (Theorem~\ref{thm:smallk});
+(iv) a stability statement: any set without some $C_{2m+1}$ must damage the ``$\Tb$-ladder'' $3,9,15,\dots$ in at least about $\tfrac34\log_2 n$ places (Corollary~\ref{cor:ladder}).
+We also prove the Gap Lemma (an even number coprime to both ends exists in every gap of length $d$ with $d-1$ a prime power) and the Ladder Lemma.
+
+We report three \emph{negative} findings that limit purely local approaches:
+the Gap Lemma fails for $d=16$ (first at $x=12{,}815$), which makes the natural ``monotone chain lemma'' \emph{false} at $n=17{,}220$;
+the window (local) version of the conjecture is false already for $m=2$ (window $[1144,1155]$);
+and the obvious linear-size universal pool $\{2p: n/3<p\le n/2\}$ needs equidistribution of primes modulo $5$.
+We did \emph{not} obtain a proof for all $n$; Section~\ref{sec:remains} states precisely what remains.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Summary of what is proved}
+\label{sec:summary}
+%======================================================================
+
+Throughout, $n\ge1$, $[n]=\{1,\dots,n\}$, $A\subseteq[n]$, and $G(A)$ is the coprime graph on $A$.
+Put
+\[
+f(n)=\Big\lfloor\frac n2\Big\rfloor+\Big\lfloor\frac n3\Big\rfloor-\Big\lfloor\frac n6\Big\rfloor,
+\]
+\[
+L(n)=\lfloor\log_2 n\rfloor .
+\]
+
+All statements below are proved in full in this note, for every $n$, with no asymptotic error terms and no computer verification in the proofs.
+Every lemma is also sanity-checked by a script (Section~\ref{sec:scripts}).
+
+\begin{enumerate}[label=\textbf{(R\arabic*)}]
+\item \textbf{One unit} (Theorem~\ref{thm:k1}).
+If $|A|>f(n)$ and $A$ contains exactly one integer coprime to $6$, then $G(A)\supseteq C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+
+\item \textbf{$\Pi$-tolerant chain theorem} (Theorem~\ref{thm:E}).
+Let $y\in A$ be coprime to $6$ and let $x_0<x_1<\dots<x_\ell$ be odd elements of $A\setminus\{y\}$ with $\gcd(x_0,y)=1$.
+Call the gap $(x_i,x_{i+1})$ \emph{unconnected} if no even $e\in A$ with $x_i<e<x_{i+1}$, $e$ not a power of $2$, is coprime to $x_ix_{i+1}$.
+If (number of unconnected gaps)$\,+1\le$ (number of powers of $2$ in $A$), then $G(A)\supseteq C_{2j+1}$ for all $1\le j\le \ell+1$.
+
+\item \textbf{Few units} (Theorem~\ref{thm:smallk}).
+If $|A|>f(n)$, $A$ contains $1$ or $3$, and $A$ contains at most $\lfloor L(n)/4\rfloor$ integers coprime to $6$, then $G(A)\supseteq C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+(A version without the hypothesis ``$1$ or $3$'' is Theorem~\ref{thm:smallk-general}.)
+
+\item \textbf{Ladder stability} (Corollary~\ref{cor:ladder}).
+If $A$ contains all odd multiples of $3$ up to $6\lfloor n/6\rfloor-3$ and some unit, and at most $L(n)-\lfloor L(n)/4\rfloor-2-\delta_2$ of the ``rungs'' $(6i-3,6i+3)$, $1\le i<\lfloor n/6\rfloor$, are unconnected (where $\delta_2$ is the number of powers of $2$ missing from $A$), then the conclusion of (R1) holds, \emph{whatever the number of units}.
+
+\item \textbf{Arithmetic lemmas} (Section~\ref{sec:arith}).
+Gap Lemma: for odd $x$ and even $d$ with $d-1$ equal to $1$ or a prime power, $x+1$ or $x+d-1$ is coprime to $x(x+d)$.
+Ladder Lemma: for $\tau\equiv3\pmod 6$, $\tau+1$ or $\tau+5$ is coprime to $\tau(\tau+6)$; the rung is \emph{fragile} (only one works) exactly when $\tau\equiv 9,15\pmod{30}$.
+
+\item \textbf{Obstructions} (Section~\ref{sec:obstructions}).
+(a) For $d=16$ the Gap Lemma fails; the bad gaps $(x,x+16)$ form two residue classes modulo $30030$, the first being $x=12815$.
+(b) Consequently the ``pure monotone chain lemma'' (Conjecture~\ref{conj:pure}) is \emph{false}: an explicit set at $n=17{,}220$ defeats it, although Theorem~\ref{thm:E} still produces all cycles there.
+(c) The local window conjecture is false: $B=\{1144,1145,1146,1148,1149,1150,1152,1154,1155\}$ has $9>\tfrac23\cdot12$ elements in a window of $12$ consecutive integers but no $C_5$.
+\end{enumerate}
+
+\paragraph{Relation to the existing project.}
+(R1) re-proves the manuscript's ``Theorem 1'' in two lines.
+(R3) is much weaker in range than S1's small-$\kappa$ theorem ($k<q/20$, $n\ge 24{,}089$), but holds for \emph{all} $n$ and uses no sieve.
+None of (R1)--(R4) closes the conditional part of the main proof.
+Their value is methodological: they isolate the only place where number theory is unavoidable (Section~\ref{sec:remains}).
+
+%======================================================================
+\section{Setting and the parity reformulation}
+\label{sec:setup}
+%======================================================================
+
+\subsection{Classes and parameters}
+
+Partition $[n]$ by residues modulo $6$ as in the manuscript:
+\[
+\Tb=\{x\le n:\ x\equiv3 \ (\mathrm{mod}\ 6)\},
+\]
+\[
+\Ub=\{x\le n:\ \gcd(x,6)=1\}\quad(\text{the units}),
+\]
+and the evens $\{x\le n: 2\mid x\}$.
+The set $A_0$ of multiples of $2$ or $3$ in $[n]$ has $|A_0|=f(n)$.
+
+Containing $C_{2m+1}$ is monotone in $A$, so it suffices to treat $|A|=f(n)+1$.
+For such $A$ write
+\[
+k=|A\cap\Ub|,\qquad r=|\Tb\setminus A|,\qquad a=\#\{\text{even } x\le n:\ x\notin A\}.
+\]
+Since $|A|=f(n)+1$ and $A_0=\Tb\,\cup\,\{\text{evens}\}$, we get
+\[
+k=r+a+1 .
+\]
+
+\subsection{The odd/even picture}
+
+\begin{lemma}[Parity facts]
+\label{lem:parity}
+\begin{enumerate}[label=(\alph*)]
+\item Two even numbers are never adjacent in $G(A)$.
+\item Two elements of $\Tb$ are never adjacent.
+\item Consequently every edge of $G(A)$ joining two odd numbers has at least one endpoint in $\Ub$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Both are divisible by $2$.
+(b) Both are divisible by $3$.
+(c) An odd number not in $\Ub$ lies in $\Tb$; apply (b).
+\end{proof}
+
+\begin{lemma}[Parity reformulation]
+\label{lem:reform}
+Let $m\ge1$.
+Suppose there are distinct odd $y,x_0,\dots,x_{m-1}\in A$ and distinct even $e_1,\dots,e_{m}\in A$ such that
+\[
+\gcd(y,x_0)=1,
+\]
+\[
+\gcd(e_i,x_{i-1})=\gcd(e_i,x_i)=1\qquad(1\le i\le m-1),
+\]
+\[
+\gcd(e_m,x_{m-1})=\gcd(e_m,y)=1 .
+\]
+Then
+\[
+y,\ x_0,\ e_1,\ x_1,\ e_2,\ \dots,\ e_{m-1},\ x_{m-1},\ e_m
+\]
+is a cycle $C_{2m+1}$ in $G(A)$.
+Conversely, every odd cycle of $G(A)$ contains an edge between two odd vertices.
+\end{lemma}
+
+\begin{proof}
+The listed vertices are $m+1$ odd and $m$ even numbers, all distinct, so the cycle has $2m+1$ vertices; consecutive vertices (cyclically) are coprime by hypothesis.
+For the converse: if no edge joins two odd vertices, every edge joins an odd and an even vertex (by Lemma~\ref{lem:parity}(a)), so the cycle is bipartite and even.
+\end{proof}
+
+\begin{remark}[Budget identity]
+\label{rem:budget}
+The odd part of $A$ is
+\[
+\Od(A)=(\Tb\cap A)\cup(\Ub\cap A),
+\]
+and
+\[
+|\Od(A)|=(|\Tb|-r)+k=|\Tb|+a+1 .
+\]
+A cycle $C_{2m+1}$ of the shape in Lemma~\ref{lem:reform} uses $m+1$ odd vertices.
+Since
+\[
+|\Tb|=\Big\lfloor\frac{n+3}{6}\Big\rfloor\in\Big\{\Big\lfloor\frac n6\Big\rfloor,\ \Big\lfloor\frac n6\Big\rfloor+1\Big\},
+\]
+the extreme case $m=\lfloor n/6\rfloor=|\Tb|$ (which happens for $n\equiv0,1,2\pmod 6$) and $a=0$ forces the cycle to use \emph{every} odd element of $A$.
+So no slack is available in that case, and every argument must be exact there.
+This is the structural reason why sieve-type lower bounds (with error terms) need large $n$.
+\end{remark}
+
+%======================================================================
+\section{Two automatic disjointness principles}
+\label{sec:disjoint}
+%======================================================================
+
+The main manuscript fills the connector positions of a cycle by a system of distinct representatives (Lemma G) whose candidate counts come from a sieve.
+The following two principles give distinctness for free.
+
+\begin{lemma}[Monotone chains]
+\label{lem:monotone}
+Let $x_0<x_1<\dots<x_\ell$ be odd numbers and, for each $0\le i<\ell$, let $e_i$ be an even number with
+\[
+x_i<e_i<x_{i+1}.
+\]
+Then $e_0,\dots,e_{\ell-1}$ are pairwise distinct and distinct from all $x_j$.
+\end{lemma}
+
+\begin{proof}
+The open intervals $(x_i,x_{i+1})$ are pairwise disjoint and contain no $x_j$.
+\end{proof}
+
+\begin{lemma}[Universal connectors]
+\label{lem:universal}
+Every power of $2$ is coprime to every odd number.
+More generally, if $p$ is a prime with $n/3<p\le n/2$, then $2p\le n$ is coprime to every odd $x\le n$ other than $x=p$.
+\end{lemma}
+
+\begin{proof}
+The first claim is clear.
+For the second, an odd $x\le n$ sharing a factor with $2p$ is an odd multiple of $p$; since $3p>n$ the only one is $p$.
+\end{proof}
+
+Only powers of $2$ are used in the theorems below.
+The second family is discussed in Remark~\ref{rem:2p}.
+
+%======================================================================
+\section{Arithmetic lemmas}
+\label{sec:arith}
+%======================================================================
+
+\begin{definition}
+For odd $x<x'$, an even $e$ with $x<e<x'$ and $\gcd(e,xx')=1$ is a \emph{good candidate} of the gap $(x,x')$.
+The gap is \emph{intrinsically good} if it has a good candidate (in $\mathbb Z$, ignoring $A$).
+\end{definition}
+
+\begin{lemma}[Gap Lemma]
+\label{lem:gap}
+Let $x$ be odd and let $d\ge2$ be even, and suppose $d-1$ is $1$ or a prime power.
+Then $x+1$ or $x+d-1$ is a good candidate of $(x,x+d)$.
+In particular every gap of length $d\le14$ is intrinsically good.
+\end{lemma}
+
+\begin{proof}
+If $d=2$, then $x+1$ is consecutive to both $x$ and $x+2$.
+Let $d\ge4$ and $d-1=p^e$.
+We have $\gcd(x+1,x)=1$ and
+\[
+\gcd(x+1,\,x+d)\ \big|\ (x+d)-(x+1)=d-1=p^e,
+\]
+so $x+1$ fails only if $p\mid x+1$.
+Symmetrically $\gcd(x+d-1,x+d)=1$ and
+\[
+\gcd(x+d-1,\,x)\ \big|\ d-1=p^e,
+\]
+so $x+d-1$ fails only if $p\mid x$.
+Since $p$ cannot divide both $x$ and $x+1$, one of them is good.
+For $d\in\{4,6,8,10,12,14\}$ we have $d-1\in\{3,5,7,9,11,13\}$, all prime powers.
+\end{proof}
+
+\begin{proposition}[The first failure, $d=16$]
+\label{prop:bad16}
+The gap $(12815,\,12831)$ is not intrinsically good:
+\[
+12815=5\cdot11\cdot233,\qquad 12831=3\cdot7\cdot13\cdot47,
+\]
+and each of the eight evens $12816,12818,\dots,12830$ is divisible by one of $3,5,7,11,13$ in a way that meets $12815$ or $12831$.
+Whether $(x,x+16)$ is intrinsically good depends only on $x$ modulo $2\cdot3\cdot5\cdot7\cdot11\cdot13=30030$ (only primes below $16$ can divide both an endpoint and an even inside).
+The bad $x$ form exactly two classes modulo $30030$ (representatives $12815$ and $17199$); up to $2\cdot10^6$ there are $134$ of them.
+For $18\le d\le 36$ the only bad gaps with $x\le 2\cdot10^6$ have $d=22$ (one, at $x=1{,}328{,}613$).
+\end{proposition}
+
+\begin{proof}
+The first two statements are direct computations (\code{check\_basic.py}).
+The periodicity holds because a prime dividing an endpoint and an even strictly inside the gap divides their difference, which is less than $16$.
+The counts are from \code{badgaps.c} (exhaustive in the stated range).
+\end{proof}
+
+\begin{lemma}[Ladder Lemma]
+\label{lem:ladder}
+Let $\tau\equiv3\pmod6$.
+The evens strictly between $\tau$ and $\tau+6$ are $\tau+1,\tau+3,\tau+5$, and:
+\begin{enumerate}[label=(\alph*)]
+\item $\tau+3$ is never a good candidate (it is divisible by $3$);
+\item $\tau+1$ is a good candidate if and only if $5\nmid\tau+1$, i.e.\ $\tau\not\equiv9\pmod{30}$;
+\item $\tau+5$ is a good candidate if and only if $5\nmid\tau$, i.e.\ $\tau\not\equiv15\pmod{30}$.
+\end{enumerate}
+In particular the \emph{rung} $(\tau,\tau+6)$ always has a good candidate, and it has exactly one (it is \emph{fragile}) if and only if $\tau\equiv9$ or $15\pmod{30}$.
+\end{lemma}
+
+\begin{proof}
+$\gcd(\tau+1,\tau)=1$ and $\gcd(\tau+1,\tau+6)\mid5$, which gives (b); (c) is symmetric, using $\gcd(\tau+5,\tau+6)=1$ and $\gcd(\tau+5,\tau)\mid5$.
+$5$ cannot divide both $\tau$ and $\tau+1$.
+\end{proof}
+
+\begin{lemma}[Rungs owned by powers of $2$]
+\label{lem:owned}
+Let $(\tau,\tau+6)$ be a rung, $\tau\equiv 3\pmod 6$, all of whose good candidates are powers of $2$.
+Then either $\tau=3$ (good candidates $4,8$), or $\tau+1=2^c$ with $4\mid c$.
+Hence at most $1+\lfloor L(n)/4\rfloor$ rungs inside $[1,n]$ have this property.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ladder} the good candidates lie in $\{\tau+1,\tau+5\}$.
+If both are powers of $2$, they differ by $4$, so they are $4$ and $8$ and $\tau=3$.
+If only $\tau+1=2^c$ is good, then $\tau+1\equiv4\pmod 6$ forces $2^c\equiv1\pmod 3$, so $c$ is even, and $\tau+5$ bad forces $5\mid\tau=2^c-1$, so $4\mid c$.
+If only $\tau+5=2^c$ is good, then $\tau+5\equiv2\pmod6$ forces $c$ odd, while $\tau+1$ bad forces $5\mid 2^c-4$, i.e.\ $c\equiv2\pmod4$; contradiction.
+\end{proof}
+
+%======================================================================
+\section{The one-unit case}
+\label{sec:k1}
+%======================================================================
+
+\begin{theorem}[$k=1$]
+\label{thm:k1}
+Let $n\ge 6$ and $A\subseteq[n]$ with $|A|>f(n)$, and suppose $A$ contains exactly one unit $u$.
+Then $G(A)$ contains $C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+\end{theorem}
+
+\begin{proof}
+Since $|A\setminus\{u\}|\ge f(n)=|A_0|$ and $A\setminus\{u\}\subseteq A_0$, we have $A=A_0\cup\{u\}$.
+Write $\tau_i=6i-3$ for $1\le i\le|\Tb|$, and let $c_i\in\{\tau_i+1,\tau_i+5\}$ be a good candidate of the rung $(\tau_i,\tau_{i+1})$ (Lemma~\ref{lem:ladder}).
+For $1\le m\le\lfloor n/6\rfloor\le|\Tb|$ consider
+\[
+u,\ \tau_1{=}3,\ c_1,\ \tau_2,\ c_2,\ \dots,\ c_{m-1},\ \tau_m,\ 2 .
+\]
+All vertices lie in $A$.
+The $c_i$ are distinct by Lemma~\ref{lem:monotone}, and $c_i\ge4$, so none equals $2$.
+The edges are: $u\tau_1$ ($u$ is coprime to $3$), the rung edges (by the choice of $c_i$), $\tau_m2$ and $2u$ (odd numbers).
+Lemma~\ref{lem:reform} with $y=u$ gives a cycle of length $2m+1$.
+\end{proof}
+
+%======================================================================
+\section{The \texorpdfstring{$\Pi$}{Pi}-tolerant chain theorem}
+\label{sec:E}
+%======================================================================
+
+Let $\Pi_A$ be the set of powers of $2$ in $A$.
+For odd $x<x'$ let
+\[
+C_A(x,x')=\{e\in A:\ e \text{ even},\ x<e<x',\ \gcd(e,xx')=1\}
+\]
+be the set of good candidates present in $A$.
+
+\begin{theorem}[$\Pi$-tolerant chain theorem]
+\label{thm:E}
+Let $y\in A$ be a unit, and let
+\[
+x_0<x_1<\dots<x_\ell
+\]
+be odd elements of $A\setminus\{y\}$ with $\gcd(x_0,y)=1$.
+Let $z_1,\dots,z_t$ be further distinct odd elements of $A\setminus\{y,x_0,\dots,x_\ell\}$ (possibly $t=0$).
+Put
+\[
+\beta=\#\{\,0\le i<\ell:\ C_A(x_i,x_{i+1})\subseteq\Pi_A\,\}.
+\]
+If
+\[
+\beta+t+1\ \le\ |\Pi_A| ,
+\]
+then $G(A)$ contains $C_{2j+1}$ for every $1\le j\le \ell+1+t$.
+\end{theorem}
+
+\begin{proof}
+Fix $j$, and let $w_1,\dots,w_j$ be the first $j$ terms of the sequence
+\[
+x_0,\ x_1,\ \dots,\ x_\ell,\ z_1,\ \dots,\ z_t .
+\]
+We must find distinct evens $e_1,\dots,e_j$ with $e_i$ coprime to $w_i$ and $w_{i+1}$ for $i<j$, and $e_j$ coprime to $w_j$ and $y$; then Lemma~\ref{lem:reform} applies with $x_{i-1}:=w_i$.
+
+For a step $i<j$ with $w_i=x_{i-1}$ and $w_{i+1}=x_i$ (a step inside the $x$-sequence) whose gap is not counted in $\beta$, choose $e_i\in C_A(x_{i-1},x_i)\setminus\Pi_A$.
+These are distinct by Lemma~\ref{lem:monotone}, and they are not powers of $2$.
+
+The remaining positions are: steps inside the $x$-sequence counted in $\beta$; steps involving some $z$ (at most $t$ of them, namely $x_\ell z_1, z_1z_2,\dots$); and the closing position $e_j$.
+There are at most $\beta+t+1\le|\Pi_A|$ of them.
+Fill them with distinct elements of $\Pi_A$; by Lemma~\ref{lem:universal} each is coprime to both of its odd neighbours.
+The powers of $2$ are distinct from the non-powers chosen before, so all $e_i$ are distinct.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:E} needs no lower bound on any candidate set: only $C_A(x_i,x_{i+1})\ne\emptyset$ (for non-$\beta$ gaps) and the count $|\Pi_A|$.
+This is why no error term appears.
+The price is that the tolerance $|\Pi_A|\le L(n)$ is only logarithmic.
+\end{remark}
+
+%======================================================================
+\section{Consequences}
+\label{sec:cons}
+%======================================================================
+
+\subsection{The canonical sequence and a counting lemma}
+
+Let $|A|=f(n)+1$, let $y$ be a unit of $A$ (we take $y=1$ whenever $1\in A$), and let
+\[
+\Od'=\Od(A)\setminus\{y\}=\{o_1<o_2<\dots<o_N\},\qquad N=|\Tb|+a
+\]
+(Remark~\ref{rem:budget}).
+Let $s$ be the least index with $\gcd(o_s,y)=1$, and put
+\[
+t(A,y)=s-1 .
+\]
+The \emph{canonical sequence} is $x_i=o_{s+i}$ ($0\le i\le N-s$), with $z_1,\dots,z_t=o_1,\dots,o_{s-1}$.
+Note $t(A,y)=0$ if $y=1$, or if $3\in A$ (then $o_1=3$, or $o_1=1=y$).
+
+\begin{lemma}[Counting lemma]
+\label{lem:count}
+For the canonical sequence,
+\[
+\beta\ \le\ (a-\delta_2)\;+\;r\;+\;2(k-1)\;+\;1\;+\;\Big\lfloor\frac{L(n)}4\Big\rfloor ,
+\]
+where $\delta_2$ is the number of powers of $2$ in $[n]$ missing from $A$.
+\end{lemma}
+
+\begin{proof}
+Let $(x,x')=(x_i,x_{i+1})$ be a gap counted in $\beta$, i.e.\ every good candidate present in $A$ is a power of $2$.
+The only odd elements of $A$ strictly between $x$ and $x'$ can be $y$ (the $z$'s are below $x_0$).
+We place the gap in one of four classes; it suffices to bound each class.
+
+\emph{Class 1: the gap has a good candidate in $\mathbb{Z}$ that is not a power of $2$.}
+All such candidates are then missing from $A$, so the interval $(x,x')$ contains a deleted even that is not a power of $2$.
+Distinct gaps have disjoint intervals, so Class 1 has at most $a-\delta_2$ gaps.
+
+\emph{Class 2: the interval contains a position $\equiv3\pmod 6$.}
+Such a position is not in $A$ (it would be an odd element of $A$ strictly between $x$ and $x'$ other than $y$), so it is a deleted element of $\Tb$.
+Disjointness gives at most $r$ gaps.
+This class contains every gap of length $\ge8$, since three consecutive odd numbers contain one $\equiv3\pmod6$; in particular it contains every intrinsically bad gap (Lemma~\ref{lem:gap}).
+
+\emph{Class 3: no position $\equiv3\pmod6$ inside, and an endpoint is a unit.}
+Each unit of $\Od'$ is an endpoint of at most two gaps, and $\Od'$ has at most $k-1$ units, so at most $2(k-1)$ gaps.
+
+\emph{Class 4: no position $\equiv 3\pmod 6$ inside, both endpoints in $\Tb$, and all good candidates are powers of $2$.}
+Then $x'=x+6$ is a rung, and Lemma~\ref{lem:owned} gives at most $1+\lfloor L(n)/4\rfloor$ such gaps.
+
+It remains to see that the classes exhaust $\beta$.
+A gap not in Class 1 or 2 has length at most $6$, so it is intrinsically good by Lemma~\ref{lem:gap} and all its good candidates are powers of $2$.
+If its length is $2$ or $4$, one endpoint is a unit (two odd numbers at distance $2$ or $4$ are not both $\equiv3\pmod6$), so it is in Class 3.
+If its length is $6$ with no position $\equiv3\pmod 6$ inside, both endpoints are $\equiv3\pmod6$, so it is in Class 3 or Class 4.
+\end{proof}
+
+\subsection{Few units}
+
+\begin{theorem}[Few units, general form]
+\label{thm:smallk-general}
+Let $|A|=f(n)+1$ with $k$ units, let $y$ be a unit of $A$ and $t=t(A,y)$.
+If
+\[
+3k-1+t+\Big\lfloor\frac{L(n)}{4}\Big\rfloor\ \le\ L(n),
+\]
+then $G(A)\supseteq C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:E} to the canonical sequence.
+It has $\ell+1+t=N=|\Tb|+a\ge\lfloor n/6\rfloor$ terms in total.
+By Lemma~\ref{lem:count} and $a+r=k-1$,
+\[
+\beta+t+1\ \le\ (a-\delta_2)+r+2(k-1)+2+\Big\lfloor\frac{L}{4}\Big\rfloor+t
+\ =\ 3k-1+t+\Big\lfloor\frac L4\Big\rfloor-\delta_2 ,
+\]
+and by hypothesis this is at most $L-\delta_2=|\Pi_A|$ (there are exactly $L$ powers of $2$ in $[2,n]$).
+\end{proof}
+
+\begin{theorem}[Few units]
+\label{thm:smallk}
+Let $n\ge1$ and $A\subseteq[n]$ with $|A|>f(n)$.
+Suppose $1\in A$ or $3\in A$, and $A$ contains at most $\lfloor L(n)/4\rfloor$ units.
+Then $G(A)\supseteq C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+\end{theorem}
+
+\begin{proof}
+Remove units other than $1$ from $A$ until $|A|=f(n)+1$ or only $1$ (or no unit) is left among the units; then, if necessary, remove elements of $A_0$ other than $3$.
+The resulting $A'\subseteq A$ has $|A'|=f(n)+1$, at most as many units as $A$, and still contains $1$ or $3$.
+Take $y=1$ if $1\in A'$, otherwise any unit; then $t(A',y)=0$.
+With $k\le\lfloor L/4\rfloor$,
+\[
+3k-1+\Big\lfloor\frac L4\Big\rfloor\ \le\ 4\Big\lfloor\frac L4\Big\rfloor-1\ \le\ L ,
+\]
+so Theorem~\ref{thm:smallk-general} applies to $A'$, and $G(A')\subseteq G(A)$.
+\end{proof}
+
+\subsection{Ladder stability}
+
+\begin{corollary}[Ladder stability]
+\label{cor:ladder}
+Let $M=\lfloor n/6\rfloor$ and $\tau_i=6i-3$.
+Suppose $A\subseteq[n]$ contains $\tau_1,\dots,\tau_M$ and at least one unit $y$, and let $\beta_T$ be the number of rungs $(\tau_i,\tau_{i+1})$, $1\le i<M$, with $C_A(\tau_i,\tau_{i+1})\subseteq\Pi_A$.
+If
+\[
+\beta_T+1\le|\Pi_A| ,
+\]
+then $G(A)\supseteq C_{2m+1}$ for all $1\le m\le M$, regardless of how many units $A$ has.
+The hypothesis holds whenever at most $L(n)-\lfloor L(n)/4\rfloor-2-\delta_2$ rungs have \emph{no} good candidate in $A$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:E} with the sequence $\tau_1<\dots<\tau_M$ and $t=0$; $\gcd(3,y)=1$.
+For the second sentence, the rungs counted in $\beta_T$ are those with no good candidate in $A$ plus those whose good candidates are all powers of $2$, and the latter are at most $1+\lfloor L/4\rfloor$ by Lemma~\ref{lem:owned}.
+\end{proof}
+
+\begin{remark}[Interpretation]
+Corollary~\ref{cor:ladder} is a stability statement.
+An extremal-type set without some $C_{2m+1}$, $m\le\lfloor n/6\rfloor$, must either delete an element of the $\Tb$-ladder below $6\lfloor n/6\rfloor$, or kill about $\tfrac34\log_2n$ rungs.
+Killing a fragile rung costs one deleted even, a robust rung two.
+Every such deletion must be paid for by a unit, and units create new odd vertices.
+A full proof must show that this exchange always favours the cycles; Theorem~\ref{thm:E} handles it only up to the logarithmic tolerance.
+\end{remark}
+
+%======================================================================
+\section{Obstructions to purely local arguments}
+\label{sec:obstructions}
+%======================================================================
+
+\subsection{The pure monotone chain lemma is false}
+
+The simplest structural route would close every cycle with a single power of $2$ and use only connectors inside the gaps.
+
+\begin{conjecture}[Pure monotone chain lemma --- \emph{false}]
+\label{conj:pure}
+For every $A$ with $|A|=f(n)+1$ there are a unit $y$, a power $w\in\Pi_A$ and an increasing sequence $x_0<\dots<x_{\lfloor n/6\rfloor-1}$ in $\Od(A)\setminus\{y\}$ with $\gcd(x_0,y)=1$, $w<x_0$, and $C_A(x_i,x_{i+1})\neq\emptyset$ for all $i$ (or the analogous statement starting from $x_0=1\in A$).
+\end{conjecture}
+
+\begin{proposition}
+\label{prop:counter}
+Conjecture~\ref{conj:pure} fails for $n=17220$ and
+\[
+A=\big(A_0\setminus\{12819,12825,17205,17211\}\big)\cup\{5,7,11,12815,17215\}.
+\]
+\end{proposition}
+
+\begin{proof}[Proof sketch, verified by \code{chain\_counterex.py}]
+Here $r=4$, $a=0$, $k=5$ and $|\Tb|=\lfloor n/6\rfloor=2870$, so $|\Od(A)\setminus\{y\}|=2870$ and a sequence of $2870$ terms must use every odd element of $A$ other than $y$.
+The gaps $(12815,12831)$ and $(17199,17215)$ are consecutive in $\Od(A)$ and intrinsically bad (Proposition~\ref{prop:bad16}), so at most one of them can be avoided by the choice of $y$.
+The program computes the longest admissible chain for every choice of $y$ and $x_0$ and finds it one term short.
+\end{proof}
+
+Theorem~\ref{thm:E} still produces $C_{2m+1}$ for this $A$ (both bad gaps are bridged by powers of $2$; the script checks $m\in\{1,2,2869,2870\}$ explicitly).
+But the bad $16$-gaps have positive density $2/30030$, and each costs the adversary only two deletions from $\Tb$, which are refunded by units.
+For $n$ around $10^6$ the adversary can create more than $L(n)$ such gaps with $a=0$, beyond the tolerance of Theorem~\ref{thm:E}.
+So for large $n$, a proof must use connectors that are neither local nor powers of $2$, and must control how many there are.
+That is exactly where sieve-type estimates come back.
+
+\subsection{The local window conjecture is false}
+
+Since $f(x+6M)=f(x)+4M$, a pigeonhole argument over windows of $6M$ consecutive integers (as in the proof of the triangle theorem) would reduce the conjecture to the following local statement and a base range $n\in[6m,12m)$.
+
+\begin{quote}
+LC($m$): if $W$ is a set of $6m$ consecutive integers and $B\subseteq W$ has $|B|\ge4m+1$, then $G(B)\supseteq C_{2m+1}$.
+\end{quote}
+
+LC($1$) is the Window Lemma of the manuscript.
+\textbf{LC($2$) is false.}
+Take $W=[1144,1155]$ and
+\[
+B=\{1144,1145,1146,1148,1149,1150,1152,1154,1155\}.
+\]
+Its coprime graph has exactly the $11$ edges
+\[
+1144\text{--}1145,\ 1144\text{--}1149,\ 1145\text{--}1146,\ 1145\text{--}1148,\ 1145\text{--}1149,\ 1145\text{--}1152,
+\]
+\[
+1145\text{--}1154,\ 1148\text{--}1149,\ 1149\text{--}1150,\ 1149\text{--}1154,\ 1154\text{--}1155 ,
+\]
+and contains no $5$-cycle (here $1155=3\cdot5\cdot7\cdot11$).
+An exhaustive search over all $x$ modulo $30030$ (\code{lc\_test.c}) finds $26$ such bad windows.
+So windows far from $1$ behave worse than $[1,n]$, and any proof must use the special elements near $1$ (such as $1$, $2$, $3$, $4$, powers of $2$ and of $3$) or global structure.
+
+\subsection{Linear-size universal pools need primes in progressions}
+\label{rem:2p}
+
+\begin{remark}
+\label{rem:2p-text}
+The pool $\{2p:\ n/3<p\le n/2\}$ of Lemma~\ref{lem:universal} has about $n/(6\log n)$ elements, which would raise the tolerance of Theorem~\ref{thm:E} from $L(n)$ to $\gg n/\log n$.
+The obstacle is Class~4 of Lemma~\ref{lem:count}: a rung whose only good candidate is $2p$ ``owns'' it.
+By Lemma~\ref{lem:ladder} this happens exactly when $p\equiv2$ or $3\pmod 5$.
+To keep a positive proportion of the pool free one needs a lower bound for primes $p\equiv\pm1\pmod5$ in $(n/3,n/2]$.
+Explicit bounds of this type exist (Ramar\'e--Rumely), but they are analytic estimates with explicit error terms, which is what this note set out to avoid.
+\end{remark}
+
+%======================================================================
+\section{Literature}
+\label{sec:lit}
+%======================================================================
+
+\begin{itemize}
+\item P.~Erd\H{o}s and A.~S\'ark\"ozy, \emph{On cycles in the coprime graph of integers}, Electron.\ J.\ Combin.\ \textbf{4}(2) (1997), \#R8.
+They prove that $|A|>f(n)$ forces all odd cycles up to length $cn$ for some small $c>0$, and (from the search snippet) note that the triangle threshold already gives odd cycles of ``almost'' every length.
+The paper itself could not be fetched (the host \code{combinatorics.org} is blocked in this sandbox), so we could not extract their constant or method.
+\item erdosproblems.com/883 is blocked here.
+A third-party mirror (\code{primereboot.pages.dev}, last verified 19 January 2026), seen only through search snippets, lists Question~1 as \textbf{open}, with Erd\H{o}s--S\'ark\"ozy's $cn$ result as the known partial progress.
+\item Searches for 2025--2026 papers on odd cycles in coprime graphs found no claimed resolution.
+The one related 2025 arXiv paper (2507.01928) settles a different Erd\H{o}s--S\'ark\"ozy question (the independence number of the squarefree graph).
+\item The unrefereed solution claims recorded by agent T4 (creelie/erdos-sar, wizardscurtain/\dots, prize PRs) were not re-checked here (GitHub/Zenodo not consulted).
+\end{itemize}
+
+To unblock the literature check, allow \code{www.erdosproblems.com} and \code{www.combinatorics.org} in the session's network settings.
+
+%======================================================================
+\section{What remains, stated precisely}
+\label{sec:remains}
+%======================================================================
+
+By Theorem~\ref{thm:E}, the full conjecture for a given $(n,A)$ follows from the following statement, in which the only free choice is the sequence.
+
+\begin{conjecture}[Chain lemma with universal repair]
+\label{conj:CL}
+For every $A\subseteq[n]$ with $|A|=f(n)+1$ there are a unit $y\in A$ and odd $x_0<\dots<x_\ell$ in $A\setminus\{y\}$ with $\gcd(x_0,y)=1$, $\ell+1\ge\lfloor n/6\rfloor$, and fewer than $|\Pi_A|$ gaps with $C_A(x_i,x_{i+1})\subseteq\Pi_A$.
+\end{conjecture}
+
+\begin{itemize}
+\item Conjecture~\ref{conj:CL} implies the conjecture for $A$ (Theorem~\ref{thm:E}).
+\item It holds when $k\le L(n)/4$ and $t=0$ (Theorem~\ref{thm:smallk-general}).
+\item The random tests and hill-climbing adversaries in \code{test\_forms2.py} and \code{hill.py} ($n\le150$) found no failure of the weaker statement ``forms P/W exist'', except artefacts at $n=30$ where $2,4,8$ are all deleted (covered by the Lean proof for $n\le4800$).
+\item \textbf{For large $n$, Conjecture~\ref{conj:CL} is probably false as stated.}
+With $a=0$ and $r\approx 2\cdot\#\{\text{bad 16-gaps}\}$, the adversary creates $\gg n/30030$ intrinsically bad gaps (Section~\ref{sec:obstructions}), and the skipping budget $a+|\Tb|-\lfloor n/6\rfloor\le1$ allows no skips.
+A proof must therefore repair bad gaps with non-power connectors (for example $2p$, or connectors freed from robust rungs), and that requires a counting estimate.
+\end{itemize}
+
+What a complete error-free proof would need, in our assessment:
+\begin{enumerate}[label=(\arabic*)]
+\item A \emph{skip lemma}: every gap killed by a deletion can be bypassed by omitting one adjacent odd vertex, charged to that deletion, except for a set of arithmetic exceptions that is itself charged.
+Locally this depends only on residues modulo $5\cdot7\cdot11\cdots$; but clusters of deletions require jumps of unbounded length, so no single finite check covers it.
+\item A bound, linear in $r$ with constant below $1$ and \emph{without} error terms, on the number of intrinsically bad gaps; or a supply of universal connectors larger than the number of bad gaps.
+The structure in Proposition~\ref{prop:bad16} (bad gaps need both endpoints divisible by several primes $\le13$) suggests that bad gaps are very rare, but turning this into an explicit count is a sieve problem again.
+\end{enumerate}
+
+Our conclusion is that the monotone-chain framework removes the sieve from the \emph{generic} part of the argument (Hall's condition becomes trivial), but cannot avoid arithmetic input for vertices with many small prime factors.
+This matches the role of the $\rho<1/2$ tail and the CRT atoms in the main manuscript.
+
+%======================================================================
+\section{Scripts and checks}
+\label{sec:scripts}
+%======================================================================
+
+All files are in \code{agents/m2/}; Python scripts run with \code{python3 -I}.
+
+\begin{itemize}
+\item \code{check\_basic.py}: parity facts (all pairs $<400$); Gap Lemma for every even $d<200$ with $d-1$ a prime power and every odd $x\le 20001$ ($530{,}000$ pairs); the bad gap $(12815,12831)$; Ladder Lemma and the fragile classification for every $\tau<10^6$; Lemma~\ref{lem:owned} for $c<62$; Theorem~\ref{thm:k1}'s explicit cycle for every $6\le n\le300$, every unit $u$ and every $m$ ($497{,}450$ cycles, each checked vertex by vertex).
+\item \code{thmE.py}: implements Theorem~\ref{thm:E} for the canonical sequence and checks every produced cycle (distinct vertices, all in $A$, consecutive vertices coprime, length $2m+1$).
+On $1500$ random and adversarial sets with $6\le n\le3000$: $267{,}139$ cycles verified; the Counting Lemma inequality holds in all $1500$ cases; in the $821$ sets satisfying the hypotheses of Theorem~\ref{thm:smallk}, every $m\le\lfloor n/6\rfloor$ produced a cycle.
+It also verifies cycles for $m\in\{1,2,2869,2870\}$ on the $n=17220$ example.
+\item \code{badgaps.c}: bad gaps $(x,x+d)$ for $x\le N$ (Proposition~\ref{prop:bad16}).
+\item \code{chain\_counterex.py} (with \code{hill.py}): Proposition~\ref{prop:counter} (output: slack $-1$).
+\item \code{lc\_test.c}: LC($2$) counterexamples (exhaustive over $x$ modulo $30030$: $26$ bad windows).
+\item \code{chain\_explore.py}, \code{test\_forms.py}, \code{test\_forms2.py}, \code{chain3.py}, \code{hill.py}: exploratory tests of cycle forms P and W (evidence only).
+\end{itemize}
+
+\end{document}

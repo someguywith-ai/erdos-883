@@ -1,0 +1,13 @@
+LHS/q lower bound M0 - 11/200 = 3046/7975 = 0.3819435736677116
+X=0: sup RHS/q (e=4^W) = 0.10874; (e=2^W2, breakpoints to 3.2e8) = 0.05693; worst-case slack >= 3714.6 demands at q=q0 scale; holds: True
+    n=81578: RHS/q=0.05693, slack lower bound 4419.0
+    n=85085: RHS/q=0.10874, slack lower bound 3874.3
+    n=1616615: RHS/q=0.01712, slack lower bound 98295.3
+X=514: sup RHS/q (e=4^W) = 0.14498; (e=2^W2, breakpoints to 3.2e8) = 0.09473; worst-case slack >= 3221.8 demands at q=q0 scale; holds: True
+    n=81578: RHS/q=0.09473, slack lower bound 3905.0
+    n=85085: RHS/q=0.14498, slack lower bound 3360.3
+    n=1616615: RHS/q=0.01903, slack lower bound 97781.3
+X=1026: sup RHS/q (e=4^W) = 0.18109; (e=2^W2, breakpoints to 3.2e8) = 0.13239; worst-case slack >= 2730.9 demands at q=q0 scale; holds: True
+    n=81578: RHS/q=0.13239, slack lower bound 3393.0
+    n=85085: RHS/q=0.18109, slack lower bound 2848.3
+    n=1616615: RHS/q=0.02093, slack lower bound 97269.3

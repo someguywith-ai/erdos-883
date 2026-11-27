@@ -1,0 +1,105 @@
+F2: CELL LEMMA (U3, incl. Step 0) + SHIFT LEMMA + UNIFORM core -- Lean statements  (2026-11-23)
+=================================================================================================
+Files (new, all compile, no sorry / native_decide / axioms beyond propext, Classical.choice, Quot.sound):
+  lean/Erdos883/CellCount.lean   counting toolbox (spacing, tails, floor-free cell index, per-run count)
+  lean/Erdos883/CellLemma.lean   window form of the Cell Lemma (core + Step 0), cell_window(_rat)
+  lean/Erdos883/CellShapes.lean  end pairs, shapes (L)/(F)/(B), orientation, count -> DGood, Uniform core
+  lean/Erdos883/CellRuns.lean    glue to AsymBox.runsChain / runsAt (chain splitting)
+  lean/Erdos883/ShiftLemma.lean  Shift Lemma forms used downstream + Lemma G after Shift
+Build: nice lake build Erdos883.CellShapes Erdos883.CellRuns Erdos883.ShiftLemma   (1410 lines total)
+Namespace: Erdos883.Cell (Shift forms in Erdos883).
+
+CONVENTIONS (one population window; positions in q-units relative to the window bottom)
+  𝕜 : any linearly ordered field (use ℚ); β : Preorder (socket values); γ : LinearOrder (LB values).
+  G : 𝕜 → β monotone       model quantile of the window: G s := Q(lo + s)   (any monotone Q, also
+                            below 0: positions < 0 may carry the global minimum)
+  cellVal G w a := G (a * w)           (= Box.cells value Q(lo + w*a); note a*w vs w*a: mul_comm)
+  φ : β → β → γ, monotone in both args (hφ : ∀ a a' b b', a ≤ a' → b ≤ b' → φ a b ≤ φ a' b').
+       No symmetry needed.  For the certificate: φ a b := LB(a*b); to get monotonicity on all of
+       β = ℚ use φ a b := LB(max a 0 * max b 0) (equal to LB(ab) since Q ≥ 0), or β = {x : ℚ // 0 ≤ x}.
+  pairLB φ x N k := φ (x (ilIdx N k)) (x (ilIdx N (k+1)))      k-th consecutive pair of IL(x0..x_{N-1})
+  realCount φ x N v := #{k < N-1 | pairLB φ x N k ≤ v}
+  selCount φ G w M v := #{i < M-1 | pairLB φ (cellVal G w) M i ≤ v}          (window Mass(v) = w * this)
+  runCount φ G w M v := #{i < M-1 | pairLB … i ≤ v ∧ (i < 2 ∨ ¬ pairLB … (i-2) ≤ v)}   (RUNS(v), 2 chains)
+  Hypotheses: (H0) hw : 1 ≤ w*q ;  hML : M*w ≤ L ;  (H2) hN : N ≤ L*q + 1 ;
+              (H1) hx : ∀ r < N, G (L - (N - 1 - r)/q) ≤ x r      (top-anchored, 0-based r; x NOT
+              required sorted; any N ≤ Lq+1 allowed: Step 0 is inside the proof)
+              hArch : ∃ n : ℕ, L*q < n   (Archimedean is not in the built Mathlib; automatic over ℚ:
+              rat_exists_nat_gt, and cell_window_rat drops it)
+
+MAIN THEOREMS
+ theorem cell_window (hG : Monotone G) (hφ) {q L w : 𝕜} {M N : ℕ} (hq : 0 < q) (hw : 1 ≤ w*q)
+   (hM : 3 ≤ M) (hML : M*w ≤ L) (hN : N ≤ L*q + 1) (hArch : ∃ n : ℕ, L*q < n)
+   (x : ℕ → β) (hx : ∀ r < N, G (L - (N - 1 - r)/q) ≤ x r) (v : γ) :
+   realCount φ x N v < q*w*selCount φ G w M v + runCount φ G w M v + q*(L - M*w) + q*w + 1
+   ∧ ∀ k < N-1, ∃ i < M-1, pairLB φ (cellVal G w) M i ≤ pairLB φ x N k
+ theorem cell_window_rat : same over ℚ without hArch.
+ theorem cell_core : the worst-list case (L*q < N ≤ L*q+1), Steps 1-6.
+
+ theorem cell_bulk   (shape (L); bulk model, small-κ T-only list)
+   cntLe ((List.range (N-1)).map (pairLB φ x N)) v < q*w*sel + runs + q*(L-M*w) + q*w + 1  ∧ domination.
+ theorem cell_framed (shape (F): T-block [p] ++ IL(z) ++ [bend]; UU t=0 bridge [y] ++ IL(z) ++ [u*])
+   extra hyps: (hN1 : 1 ≤ N) (hp : p' ≤ p) (he : e' ≤ e)    (real frames dominate model frames)
+   cntLe (framedLBs φ p x N e) v < q*w*sel_M + runs_M + q*(L-M*w) + q*w + 1
+        + ([φ p' (c (ilIdx M 0)) ≤ v] + [φ (c (ilIdx M (M-1))) e' ≤ v])        -- the 2 model end items
+   ∧ ∀ lam ∈ framedLBs φ p x N e, ∃ mu ∈ framedLBs φ p' c M e', mu ≤ lam
+   where framedLBs φ p x N e = φ p x_top :: (pairLB φ x N k)_{k<N-1} ++ [φ x_last e],
+         x_top = x (ilIdx N 0) = x (N-1), x_last = x (ilIdx N (N-1)) = x ((N+1)/2 - 1).
+ theorem cell_bridge (shape (B): bridge [u*] ++ IL(z_0..z_{N-2}) ++ [z_{N-1}]; model
+   [rs] ++ IL(c_0..c_{M-2}) ++ [c_{M-1}], i.e. framedLBs φ rs c (M-1) (c (M-1)))
+   hyps: hM : 4 ≤ M, hN1 : 2 ≤ N, hu : rs ≤ u, plus (H0),(H1),(H2) for the full N-element window.
+   cntLe (framedLBs φ u x (N-1) (x (N-1))) v < q*w*selCount φ G w (M-1) v + runCount φ G w (M-1) v
+        + q*(L-M*w) + 2*q*w + ([φ rs (c (ilIdx (M-1) 0)) ≤ v] + [φ (c (ilIdx (M-1) (M-2))) (c (M-1)) ≤ v])
+   ∧ domination (each real entry ≥ some entry of framedLBs φ rs c (M-1) (c (M-1))).
+   NOTE: allowance 2qw and NO "+1" (U3: D = 2w for (B)); (F)/(L) have qw + 1.  Explicit model
+   (B)+(F): total E = 1;  bulk (L)+(L): E = 2;  certificate pays C0 = 6.
+ Orientation: reversed T-block [p] ++ reverse(IL z) ++ [e] has the multiset of bounds
+   framedLBs (flip φ) e x N p (lemma framedLBs_flip, rfl); use cell_framed with flip φ (flip_mono).
+ End pairs: first_dom (x_top ≥ c_{M-1}), last_dom (x_last ≥ c_last; uses (H0),(H2)).
+
+COUNT -> GOODNESS (feeds Shift Lemma / Lemma G)
+ cntLe Λ v := (Λ.filter (· ≤ v)).card ; cntLe_add, cntLe_range_map, cntLe_framed.
+ theorem dgood_of_count {Λ : Multiset α} {q Δ} (h : ∀ lam ∈ Λ, #(Λ.filter (· ≤ lam)) + Δ ≤ q*lam) :
+   DGood Δ (Λ.map (q * ·))
+ theorem dgood_of_keys (hq : 0 < q) (B : α → α) (hcount : ∀ v, #(Λ.filter (· ≤ v)) ≤ B v)
+   (hstep : ∀ lam ∈ Λ, ∃ k ∈ K, k ≤ lam ∧ B lam ≤ B k) (hcert : ∀ k ∈ K, B k + Δ ≤ q*k) :
+   DGood Δ (Λ.map (q * ·))
+ theorem exists_key_step : hstep from "B depends only on {keys ≤ v}" + domination (∃ key ≤ lam).
+   Usage: Λ = real Hall list (q-units), K = model LBs (items of Built), B v = q*Mass(v) + RUNS(v)
+   + #unit(v) + q*D + E (from cell_* summed with cntLe_add), hcert from slackPv ≥ 0 via
+   uniform_scale; domination from the ∧-parts of cell_*.  The domination part matters: G_pv is a
+   min over keys only, while the count bound is positive below the smallest key -- it is the
+   (unstated in the paper, now proved, needs M ≥ 3) fact that every real pair dominates some model
+   pair that makes the key-only check sufficient.
+ theorem uniform_scale (hq : 0 < q) (hqu : 1 ≤ q*u) (hC : 0 ≤ C) (hslack : 0 ≤ k - mass - C*u - D) :
+   q*mass + q*D + C ≤ q*k          (P1 Uniform Lemma core: u = u1 ≥ 1/q, all u-coefficients ≥ 0;
+                                    class sets are fixed: sel/runs do not depend on q)
+
+GLUE TO THE EVALUATOR (CellRuns.lean; Asym.Box.runsChain / runsAt)
+ runsChain_eq v l prev : runsChain v l prev = #{a < |l| | l[a] ≤ v ∧ (a=0 → prevOK) ∧ (0<a → v < l[a-1])}
+ runsChain_chain v A μ : runsChain v ((List.range A).map μ) none = #runStartsBelow {a<A | μ a ≤ v} A
+ selCount_eq_chains / runCount_eq_chains (hM : 1 ≤ M): sel / runs = chain 0 (pairs 2a, a < M/2)
+   + chain 1 (pairs 2a+1, a < (M-1)/2).  The tag (fam, par, pos) of buildExplicit's interior item
+   i is exactly (par, pos) = ((i-1)%2, (i-1)/2) = chain/position of pair i-1 of the window's IL, so
+   F1 still needs: "the chain list extracted by runsAt (filterMap + insertionSort by pos) equals
+   (List.range A_c).map (fun a => LB(pair 2a+c))" -- evaluator-specific, not done by F2.
+
+SHIFT LEMMA (ShiftLemma.lean; the general corrected form is Erdos883.shift_lemma in Lists.lean)
+ DGood.mono : DGood Δ Λ → Δ' ≤ Δ → DGood Δ' Λ
+ shift_insert (hΛ : DGood Δ Λ) (hIns : ∀ x ∈ Ins, I ≤ x) (hΔ : |Ins| ≤ Δ) (hI : |Ins| = 0 ∨ |Ins| ≤ I) :
+   GoodL (Λ + Ins)                                    (τ = 0; M1 strip t ≤ 2, small-κ)
+ shift_insert_le (hS : |Ins| ≤ S) (hΔ : S ≤ Δ) (hI : S ≤ I) : GoodL (Λ + Ins)
+ shift_insert_sub (hσ : σ ≤ Δ) ... : GoodL ((Λ.map fun l => max 0 (l - σ)) + Ins)   (lower by e first)
+ lemmaG_shift (X : ι ⊕ κ → Finset β) (lam : ι → α) (mu : κ → α) (hlam, hmu : bounds ≤ |X|)
+   (hgood : DGood Δ (univ.val.map lam)) (hI : ∀ d, I ≤ mu d) (hΔ : |κ| ≤ Δ) (hIκ : |κ| ≤ I) :
+   ∃ x injective with x d ∈ X d.
+
+GAPS / REMARKS FOUND WHILE FORMALIZING
+ 1. Key-only certificate needs domination (see above).  Proved for M ≥ 3 cells ((F),(L)) and
+    M ≥ 4 ((B), the IL has M-1 cells).  All M in use (≥ 12) are fine.
+ 2. Shape (F) works for N ≥ 1 window elements (only N = 0, the bare pair [p, bend], is excluded);
+    (B) needs N ≥ 2.  M1 says "Cell Lemma needs N ≥ 2" -- conservative for (F).
+ 3. (H0) is used exactly as w q ≥ 1 (P1's ℓ ≥ (M+2)u1 with u1 ≥ 1/q implies it).
+ 4. Strictness: per window (F)/(L) bound has "+1", (B) none -> E = 1 explicit, 2 bulk (U3).
+ 5. No gap found in U3's proof; Step 4's middle bound ((L-1)-(K-1)wq+2s1q) is replaced by the
+    cleaner count  #middle ≤ q(2L - (M-1)w) - (N-1) < q(L - Mw) + qw + 1  (N > Lq after Step 0).

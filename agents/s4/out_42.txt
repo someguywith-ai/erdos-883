@@ -1,0 +1,8 @@
+n=42 N=14 bud=13 m=1: none nodes=560
+n=42 N=14 bud=13 m=2: none nodes=1571
+n=42 N=14 bud=13 m=3: none nodes=7515
+n=42 N=14 bud=13 m=4: none nodes=38227
+n=42 N=14 bud=13 m=5: none nodes=155469
+n=42 N=14 bud=13 m=6: none nodes=539905
+n=42 N=14 bud=13 m=7: none nodes=1582060
+wall_seconds=3

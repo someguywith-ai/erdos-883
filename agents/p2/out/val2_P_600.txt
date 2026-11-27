@@ -1,0 +1,5 @@
+600 boxes 505 tested 504 bad 0
+601 boxes 449 tested 446 bad 0
+602 boxes 448 tested 446 bad 0
+603 boxes 433 tested 427 bad 0
+TOTAL tested 1823 bad 0 poswise-checked 1748

@@ -1,0 +1,2 @@
+theorems ['mainConjectureUpTo_500', 'mainConjectureUpTo_600', 'mainConjectureUpTo_700', 'mainConjectureUpTo_800', 'mainConjectureUpTo_900', 'mainConjectureUpTo_1000', 'mainConjectureUpTo_1100', 'mainConjectureUpTo_1200', 'mainConjectureUpTo_1300', 'mainConjectureUpTo_1400', 'mainConjectureUpTo_1500', 'mainConjectureUpTo_1600', 'mainConjectureUpTo_1700']
+steps 1647 last 1700 kinds {'upTo_succ': 676, 'upTo_succ_nonunit': 600, 'upTo_succ_prime': 171, 'upTo_succ_top': 200} bad 0

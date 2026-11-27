@@ -1,0 +1,1 @@
+trials 4000 max X (real-model-deficit-RUNS) T family: -1.0  bridge family: -2.0  sum: -3.0 (S2 C0=6 covers sum)

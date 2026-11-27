@@ -1,0 +1,11 @@
+# L8 report (transcribed by the lead)
+- Proved: Cn.mainConjectureUpTo_1700, with checkpoints _700 .. _1700. Standard axioms.
+- Speed-ups (new modules, each proved):
+  - CnCheck2: leaf2_eq / chkM_of_chkM2, about 2.5x faster.
+  - CnTab2: prime-factor tables, about 18 s down to under 1 s.
+  - CnTab3: bitset Nodup.
+  - CnCheck3: SWAR goodness, about 15% faster.
+  - Generator cn_gen2.c: memoized split search, about 40% fewer leaves.
+- Timing per 100 values of n: 18 min near 800, 46 min near 1650. Full certificates take about 130 s near 1650.
+- Continue: certificates for 1701-1900 are pre-generated in agents/l8/unbuilt (see the hand-back for the commands).
+- No new lift exists for squarefree composite units.

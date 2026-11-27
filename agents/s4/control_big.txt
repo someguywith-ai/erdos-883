@@ -1,0 +1,10 @@
+n=54 N=18 bud=18 m=8: KILLABLE nodes=19
+n=54 N=18 bud=18 m=9: KILLABLE nodes=19
+n=58 N=19 bud=19 m=8: KILLABLE nodes=20
+n=58 N=19 bud=19 m=9: KILLABLE nodes=20
+n=60 N=20 bud=20 m=9: KILLABLE nodes=21
+n=60 N=20 bud=20 m=10: KILLABLE nodes=21
+n=62 N=21 bud=21 m=9: KILLABLE nodes=22
+n=62 N=21 bud=21 m=10: KILLABLE nodes=22
+n=64 N=21 bud=21 m=9: KILLABLE nodes=22
+n=64 N=21 bud=21 m=10: KILLABLE nodes=22

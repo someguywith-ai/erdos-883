@@ -1,0 +1,6 @@
+n=36 N=12 bud=11 m=1: none nodes=364
+n=36 N=12 bud=11 m=2: none nodes=751
+n=36 N=12 bud=11 m=3: none nodes=2443
+n=36 N=12 bud=11 m=4: none nodes=8172
+n=36 N=12 bud=11 m=5: none nodes=25649
+n=36 N=12 bud=11 m=6: none nodes=79464

@@ -1,0 +1,9 @@
+n=53 N=18 bud=17 m=1: none nodes=1140
+n=53 N=18 bud=17 m=2: none nodes=3115
+n=53 N=18 bud=17 m=3: none nodes=21774
+n=53 N=18 bud=17 m=4: none nodes=127074
+n=53 N=18 bud=17 m=5: none nodes=621080
+n=53 N=18 bud=17 m=6: none nodes=2624428
+n=53 N=18 bud=17 m=7: none nodes=9591510
+n=53 N=18 bud=17 m=8: none nodes=32287741
+wall_seconds=276

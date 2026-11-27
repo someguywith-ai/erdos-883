@@ -1,0 +1,95 @@
+V6 audit: U1's F1 (two quantile jumps at one breakpoint) and S1's small-kappa regime
+=====================================================================================
+
+VERDICT: NO EFFECT. The statement of the discretisation lemma (R5 1.8 / O3 A.2 / manuscript Lemma lem:disc,
+bound 2q|{phi<=w}| + J + 2) is TRUE as stated for step-function quantiles, including the two-jump case.
+Only step 6 of its proof is wrong; the corrected proof below gives the same constant J+2. So S1's
+Delta_0 = M_T q - (J+2) - e - D_E is unchanged: slack 4,419.03 demands at n = 81,578 (exact 105725344/23925),
+threshold 24,089 unaffected by F1. Even W1's conservative +2J (= +1026) leaves slack 3,393.0 at 81,578 and
+>= 2,848 at n = 85,085 (worst point of the tail), positive for all n >= 81,578. M1's small kappa on
+[4801, 81578] does not use the lemma at all.
+
+1. F1, precisely
+----------------
+Setting: Q nondecreasing, left-continuous, J jumps; phi(s) = Q(a+s) Q(b-s) on (0, L], L = (b-a)/2
+(O3 form a = 0, b = W; S1 form a = lambda', b = top').  f(s) = Q(a+s) is left-continuous nondecreasing,
+g(s) = Q(b-s) is right-continuous nonincreasing.  A jump c of Q gives the breakpoint c - a (if c <= a+L)
+or b - c (if c >= b-L = a+L); at most one in (0, L] per jump (both only if c = a+L, giving s = L).
+O3 A.2 step 6 (agents/o3/PROOFS.md:101): "Only one factor jumps there, so phi takes the value of one side
+and the sublevel set has no isolated points."  F1 (agents/u1/REPORT.md:18): false when two jumps c1 < c2
+satisfy c1 + c2 = a + b; then at s0 = c1 - a = b - c2 both f and g jump, f(s0) = f(s0-) (low), g(s0) = g(s0+)
+(low), so phi(s0) = low*low can be below phi on BOTH sides -> an isolated point of {phi <= w}.
+(Same if a jump sits at c = a+L: both factors jump at s = L.)
+
+2. How it enters S1
+-------------------
+Only through the "J + 2" term of the base list (S1 SMALLK.md 4.2-4.3, lines 57-63; manuscript
+docs/erdos883_full.tex:2304 "at most q Mass'(...) + J + 2", Delta_0 = M_T q - (J+2) - e - D_E at :2309,
+and the "518" = J+2 + 3 = 513+2+3 in the inequality at :2312).  Q = Q_T is the left inverse of the CRT
+step distribution F_T (512 residue values + atom), so Q_T is a STEP function with J <= 513 jumps
+(451 at every n checked).
+
+3. Corrected proof (constant unchanged) -- for step-function Q
+--------------------------------------------------------------
+Let B = set of breakpoints in (0, L]; partition (0, L] into the open intervals between consecutive points
+of {0} u B u {L} and the singletons of B.  phi is constant on each open interval.
+ * single breakpoint s0 (only f jumps): g continuous at s0, f left-continuous -> phi(s0) = left value: merge.
+ * single breakpoint s0 (only g jumps): f continuous, g right-continuous -> phi(s0) = right value: merge.
+   (s0 = L cannot be single: g jumps at L iff Q jumps at b-L = a+L iff f jumps at L.)
+ * double breakpoint (both jump): keep {s0} as its own piece.
+Let B1 = single, B2 = double breakpoints in (0, L), d = [L is a (double) breakpoint].
+Jumps used: J >= |B1| + 2|B2| + d (a double at s0 < L uses two distinct jumps c1 != c2; the one at L uses one).
+Pieces: open intervals |B| + 1 - d, plus |B2| + d singletons, total |B1| + 2|B2| + 1 <= J + 1 (also when d = 1:
+|B1|+|B2|+1 open + |B2|+1 singletons = |B1|+2|B2|+2 <= J+1 since J >= |B1|+2|B2|+1).
+So the sublevel set {phi <= w} is a union of maximal runs of consecutive pieces, at most ceil((J+1)/2)
+<= (J+2)/2 runs, each an interval of length l with <= ql+1 lattice points (an isolated point is a run of
+length 0 with <= 1 point).  Hence 2#{i : phi(i/q) <= w} <= 2q|{phi <= w}| + J + 2, exactly as stated.
+(The F1 coincidence trades one breakpoint for one singleton: net change 0.)
+Remark: this argument needs phi constant between breakpoints, i.e. a step-function Q. That holds for S1
+(and for O3's strip model, whose quantiles are also left inverses of atomic step CDFs), so U1's +452 for
+the strip is also unnecessary, though harmless.
+
+4. Exact recomputation (v6_f1_smallk.py: independent re-implementation, left-continuous Q, python3 -I, Fractions)
+-------------------------------------------------------------------------------------------------------
+n = 81,578 (out_81578.txt): M_T = 27877/63800 (reproduces S1/P1), J = 451 jumps,
+  coincidences (F1 breakpoints) over all 2,522 grid windows: 0;  max pieces per window 452 = J+1;
+  TRUE discretisation excess max_w [2 #lattice - q Mass'] = 2.11 demands (vs J+2 = 453 bound, 515 used).
+  slack (M_T - 11/200) q - 518 - e,  e = 2^W2 = 4^W = 256:
+     as stated / corrected lemma   +0    : 4,419.03  (exact 105725344/23925)
+     U1-style (number of coincidences <= (J+1)/2, 2 demands each)  +514 : 3,905.03
+     W1's conservative +2J_max = +1026  : 3,393.03
+Other n (out_more_n.txt): 81,579; 85,084; 85,085; 140,317; 187,891; 1,113,959; 1,616,615; 37,182,145; 1e9:
+  zero coincidences everywhere, pieces <= J+1, true excess <= 3.84 demands; M_T nondecreasing
+  (0.43694, 0.44194, 0.47273, 0.48885, 0.51376, 0.51538, 0.52113, 0.52113).
+
+5. All n >= 81,578 (v6_tail.py, out_tail.txt)
+---------------------------------------------
+S1's tail (SMALLK.md 4.6): M_T(q) nondecreasing in q; RHS/q = 6(518+X+e(n))/n, with e(n) <= 4^W(n),
+is decreasing on each W-plateau, and its values at the plateau starts P_w decrease in w (4 < p_{w+1}).
+NB: the claim "one check at n0 covers all larger n" is NOT literally true when n0 = 81,578 < P_5 = 85,085:
+RHS/q jumps UP at P_5 (0.0569 -> 0.1087 with X = 0, e = 4^W). The correct statement is
+sup_{n >= 81,578} RHS/q = max(RHS/q at 81,578, at P_5). With LHS/q >= M_T(81578) - 11/200 = 3046/7975 = 0.38194:
+   X = 0    : sup RHS/q = 0.10874 (e = 4^W), 0.05693 (e = 2^W2)  -> holds; slack >= 3,874 at 85,085
+   X = 514  : sup 0.14498                                        -> holds
+   X = 1026 : sup 0.18109                                        -> holds; slack >= 2,848 at 85,085
+So positive for every n >= 81,578 in all three accountings. (Manuscript :2316 wording "decreasing on each
+plateau and at the breakpoints" is fine if read as "check n0 and every breakpoint above it"; the numbers hold.)
+For n >= P_7 S1's argument additionally uses the Z2 tail (manuscript Sec. z2); F1 does not touch that part.
+Side note: below 81,578 (not used by the manuscript) a +1026 penalty would NOT be absorbed at 24,089
+(6(1544+256)/33,649 = 0.321 > M_T(24089)-0.055 ~ 0.195), so the 24,089 threshold survives only because the
+correct cost of F1 is 0, not because of W1's estimate.
+
+6. M1's small kappa for n in [4,801, 81,578]
+--------------------------------------------
+Not affected. agents/m1/m1_lower_n0.tex:47 ("strip and small-kappa regimes are re-proved in the same
+Cell-Lemma framework, since their old proofs used a discretisation lemma ..."), :396-397 ("S1's proof also used
+the jump-count lemma, with J <= 513. We keep S1's strategy and replace the counting."), :645; m1smallk.py:2-3
+docstring (replaces R5 Lemma 1.8 by the Cell Lemma, slack_pv/G_pv). m1core.py contains no jump/discretisation
+term (grep). The counting there is U3's Cell Lemma on the interval-exact two-sided distribution, which has no
+"J+2" term, so F1 has nothing to act on.
+
+Recommended manuscript change (Remark rem:discF1, docs/erdos883_full.tex:2275-2282): replace the
+unaudited 2J estimate by "the lemma holds as stated; a double breakpoint replaces one breakpoint by one
+singleton piece, so the number of pieces stays <= J+1 (V6). No correction to S1 (or to the strip)
+is needed; slack 4,419 at n0 stands."  And in the proof of lem:disc (:2272) replace "so the sublevel set
+has no isolated points" by the piece count of Sec. 3 above.

@@ -1,0 +1,2 @@
+n=84590: same-option point tests 1610, violations 0, worst (point-box) = 1.359e-02 at ((Fraction(4, 5), Fraction(7, 10), Fraction(19, 20)), 0.8407, 0.7028, 0.9985, 'UU', 0.8); t<0 or j>kappa cases 1590, UU(j=mu,t=0) below box margin in 0
+full re-optimisation at point still below box margin: 0

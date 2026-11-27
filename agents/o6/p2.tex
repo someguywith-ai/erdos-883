@@ -1,0 +1,284 @@
+%===================================================================
+\section{Combinatorial toolbox}
+\label{sec:comb}
+%===================================================================
+
+All lemmas in this section are elementary and \PH.
+
+\begin{definition}
+For a finite multiset $\Lambda$ of reals let $N_\Lambda(v)=\#\{\lambda\in\Lambda:\lambda\le v\}$.
+Call $\Lambda$ \emph{good} if $N_\Lambda(v)\le v$ for all $v\ge0$, and \emph{$\Delta$-good} if
+\[
+N_\Lambda(v)\le\max(0,\,v-\Delta)\qquad\text{for all } v\ge 0 .
+\]
+Equivalently, if $\lambda_{(1)}\le\lambda_{(2)}\le\cdots$ is the sorted list, $\Lambda$ is $\Delta$-good iff $\lambda_{(i)}\ge i+\Delta$ for every $i$.
+\end{definition}
+
+\begin{lemma}[Lemma G, sorted Hall]
+\label{lem:G}
+Let $X_d$ be finite sets indexed by demands $d$, and let $\lambda_d\le|X_d|$.
+If $\{\lambda_d\}$ is good, the sets $X_d$ have a system of distinct representatives.
+\end{lemma}
+
+\begin{proof}
+Process the demands in increasing order of $\lambda_d$.
+At step $i$ at most $i-1$ elements have been used, and $|X_d|\ge\lambda_{(i)}\ge i$.
+\end{proof}
+
+Only the size of each candidate set matters, so different demands may use different, overlapping pools (R2 A3).
+
+\begin{lemma}[Monotone operations]
+\label{lem:mono}
+\begin{enumerate}[label=(\alph*)]
+\item A sublist of a $\Delta$-good list is $\Delta$-good.
+\item If $\varphi:\Lambda'\to\Lambda$ is injective with $\lambda'\ge\varphi(\lambda')$ and $\Lambda$ is $\Delta$-good, then $\Lambda'$ is $\Delta$-good.
+\item If $\Lambda$ is $\Delta$-good and $0\le\sigma\le\Delta$, then $\{\max(0,\lambda-\sigma)\}$ is $(\Delta-\sigma)$-good.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a), (b): $N_{\Lambda'}(v)\le N_\Lambda(v)$.
+(c): the new count at $v$ equals $N_\Lambda(v+\sigma)\le\max(0,v+\sigma-\Delta)$.
+\end{proof}
+
+Part (c) is why the inclusion--exclusion error does not accumulate: lowering every lower bound by the same $e$ costs $e$ once, not once per demand.
+
+\begin{lemma}[Combination / Shift lemma (R5 Lemma 1.4)]
+\label{lem:shift}
+Let $\Lambda$ be $\Delta$-good, let $\mathrm{Ins}$ be a multiset of $s$ numbers, each at least $I$, and let $\Theta$ be a good list with $|\Theta|\le\tau$.
+If
+\[
+\Delta\ge s+\tau\qquad\text{and}\qquad (s=0\ \text{ or }\ I\ge s+\tau),
+\]
+then $\Lambda\uplus\mathrm{Ins}\uplus\Theta$ is good.
+\end{lemma}
+
+\begin{proof}
+Fix $v\ge0$.
+If $v<\Delta$ then $N_\Lambda(v)=0$; either $v<I$ and the count is $N_\Theta(v)\le v$, or $v\ge I\ge s+\tau$ and the count is at most $s+\tau\le v$.
+If $v\ge\Delta$ the count is at most $(v-\Delta)+s+\tau\le v$.
+\end{proof}
+
+The inherited version of the Shift Lemma required inserted values only to be at least $s$ while the list had margin $c$; the correct requirement is ``at least $s+c$'' (T6 found $110{,}000$ violations of the old form and none of the new one in $200{,}000$ cases).
+
+\begin{lemma}[Interleaving (R5 Lemma 1.5)]
+\label{lem:interleave}
+For $x_1\le\cdots\le x_L$ let the heavy/light interleave be
+\[
+\IL(x)=(x_L,\ x_1,\ x_{L-1},\ x_2,\ \dots),
+\]
+whose last entry is $x_{\lceil L/2\rceil}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $y_i\ge x_i$ for all $i$, every consecutive pair of $\IL(y)$ dominates the corresponding pair of $\IL(x)$ (in both entries).
+\item (Removing the lowest values.) If $y$ has length $L'=L-s$ and $y_i\ge x_{s+i}$, then the consecutive pairs of $\IL(y)$ dominate an injected sublist of the pairs of $\IL(x)$.
+\item Removing the \emph{highest} values is not monotone: $x=(1,1,10,10)$ has pair products $(10,10,10)$, while $(1,1,10)$ has $(10,1)$.
+\item Inserting a run of $e\ge1$ new vertices between two consecutive vertices of a path removes one pair and adds $e+1$ pairs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is clear.
+For (b), the pairs of $\IL(y)$ are $(y_{L'+1-i},y_i)$ and $(y_i,y_{L'-i})$; they dominate $(x_{L+1-i},x_{s+i})$ and $(x_{s+i},x_{L-i})$, which dominate the pairs $(x_{L+1-i},x_i)$ and $(x_i,x_{L-i})$ of $\IL(x)$, and the index ranges for $y$ lie inside those for $x$.
+(c) and (d) are direct.
+\end{proof}
+
+\begin{lemma}[Last-element lemma (P2, new); \PH, audited by Q1]
+\label{lem:last}
+In the situation of Lemma~\ref{lem:interleave}(b),
+\[
+\mathrm{last}(\IL(y))=y_{\lceil L'/2\rceil}\ \ge\ x_{\lceil L/2\rceil}=\mathrm{last}(\IL(x)).
+\]
+\end{lemma}
+
+\begin{proof}
+$y_{\lceil L'/2\rceil}\ge x_{s+\lceil L'/2\rceil}$ and
+\[
+s+\lceil L'/2\rceil=L-\lfloor L'/2\rfloor\ \ge\ \lceil L/2\rceil .
+\qedhere
+\]
+\end{proof}
+
+This matters because the last element of a chain is a socket of the pad or of the closing link.
+
+\begin{lemma}[Slack]
+\label{lem:slack}
+For every $m\le\lfloor n/6\rfloor$,
+\[
+|T_A|+k-(m+1)\;=\;|\Tb|+D-m\;\ge\;D .
+\]
+So after discarding any $x\le D$ vertices of $T_A\cup U$ one can still choose $t\le|T_A|$ and $j\le k$ with $t+j=m+1$.
+\end{lemma}
+
+\begin{proof}
+$|T_A|=|\Tb|-r$, $k=r+D+1$, and $m\le\lfloor n/6\rfloor\le|\Tb|$.
+\end{proof}
+
+\begin{lemma}[Forced vertices, ``Lemma X'' (R2 B3)]
+\label{lem:X}
+Let $V$ be a finite multiset of reals and $F\subseteq V$ with $|F|=f$.
+If $B=F\cup\{\text{the } w-f \text{ largest elements of } V\setminus F\}$, then the $i$-th largest element of $B\setminus F$ is at least the $(i+f)$-th largest element of $V$.
+\end{lemma}
+
+\begin{proof}
+Removing $f$ elements from a multiset lowers the $i$-th largest value to at worst the $(i+f)$-th largest.
+\end{proof}
+
+\begin{lemma}[Rank domination (R1 Domination (i)--(ii), exact rank form)]
+\label{lem:rankdom}
+Let the elements of a class be totally ordered by rank ($1$ = lowest).
+In any $k$-subset, the $i$-th largest element has rank at least $k-i+1$.
+If $r$ elements of a class of size $N_T$ are deleted, the $s$-th largest survivor has rank at least $N_T-r-s+1$.
+\end{lemma}
+
+\begin{proof}
+At most $i-1$ elements of the subset are larger than its $i$-th largest, and the subset has $k$ elements.
+The second claim is the same count applied to the survivors.
+\end{proof}
+
+%===================================================================
+\section{The triangle case \texorpdfstring{$m=1$}{m=1}: Theorem P}
+\label{sec:triangle}
+%===================================================================
+
+The box regime of the asymptotic certificate treats $m\ge2$ only (S2's box-cover step M4 refers $m=1$ to ``Theorem 1'', which in fact concerns $k=1$; see Section~\ref{sec:contradictions}).
+Version~1 of this manuscript therefore listed $m=1$ as an open gap.
+The following short theorem closes it for every $n$.
+It is due to agent P3; the lead re-checked it, and we give a complete proof.
+
+\begin{lemma}[Window Lemma; \PH, also checked over all residues mod $30$]
+\label{lem:window}
+Among any $5$ of $6$ consecutive integers there are $3$ that are pairwise coprime.
+\end{lemma}
+
+\begin{proof}
+Let the window be $W=\{x,x+1,\dots,x+5\}$.
+A common prime factor of two elements of $W$ divides their difference, which is at most $5$; so it is $2$, $3$ or $5$.
+Two odd elements of $W$ differ by $2$ or $4$, so they share no prime at all.
+Hence the three odd elements of $W$ are pairwise coprime.
+
+\emph{Case 1: the removed element is even.}
+The three odd elements remain, and we are done.
+
+\emph{Case 2: the removed element is odd.}
+Two odd elements $o_1,o_2$ remain (coprime, as shown), together with all three evens.
+It suffices to find an even $e\in W$ coprime to both $o_1$ and $o_2$.
+An even $e$ and an odd $o$ in $W$ have odd difference $|e-o|\in\{1,3,5\}$, so they share a prime only if $|e-o|=3$ and $3\mid o$, or $|e-o|=5$ and $5\mid o$.
+
+\begin{itemize}
+\item The three odd elements of $W$ are $o,o+2,o+4$, which are distinct mod~$3$; so exactly one of them is divisible by $3$.
+If $o$ is at position $p\in\{0,\dots,5\}$ of $W$, exactly one of $p-3$ and $p+3$ lies in $\{0,\dots,5\}$.
+So the odd multiple of $3$ excludes at most one even.
+\item A difference of $5$ inside $W$ occurs only for the pair $\{x,x+5\}$, which consists of one even and one odd element.
+So divisibility by $5$ excludes at most one even.
+\end{itemize}
+
+At most $2$ of the $3$ evens are excluded, so a suitable $e$ exists, and $\{o_1,o_2,e\}$ is pairwise coprime.
+\end{proof}
+
+Since all common prime factors involved are $2$, $3$ or $5$, the coprimality pattern of $W$ depends only on $x\bmod 30$.
+The script \code{agents/o5/window30.py} checks every residue class and every removed element (0 failures), and P3's \code{triangle_check.py} checks every $x\le10^5$ directly (0 failures).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  od/.style={circle,draw,thick,fill=orange!20,minimum size=9mm},
+  ev/.style={circle,draw,thick,fill=blue!12,minimum size=9mm}]
+\foreach \i/\s in {0/ev,1/od,2/ev,3/od,4/ev,5/od} {
+  \node[\s] (w\i) at (1.6*\i,0) {$x\!+\!\i$};
+}
+\draw[thick,cHand] (w1) to[bend left=40] node[above]{diff $2$} (w3);
+\draw[thick,cHand] (w3) to[bend left=40] node[above]{diff $2$} (w5);
+\draw[thick,cHand] (w1) to[bend left=55] node[above]{diff $4$} (w5);
+\draw[thick,dashed,red!70!black] (w0) to[bend right=35] node[below]{diff $3$} (w3);
+\draw[thick,dashed,red!70!black] (w0) to[bend right=55] node[below]{diff $5$} (w5);
+\end{tikzpicture}
+\caption{A window of six consecutive integers, drawn for even $x$ (odd elements shaded orange). Solid green arcs: odd--odd pairs, which are always coprime. Dashed red arcs: the only kinds of even--odd pairs that can share a prime (difference $3$, prime $3$; difference $5$, prime $5$).}
+\label{fig:window}
+\end{figure}
+
+\paragraph{Explanation of Figure~\ref{fig:window}.}
+The six circles are the integers $x,\dots,x+5$.
+The three odd ones are joined by green arcs: their differences are $2$ or $4$, so they are pairwise coprime, which is Case~1 of the proof.
+The dashed red arcs show, for one even element, the only ways it can fail to be coprime to an odd element: a difference of $3$ when the odd element is a multiple of $3$, or the difference $5$ between the two ends of the window.
+Each odd multiple of $3$ has only one even partner at distance $3$ inside the window, and only the end pair has distance $5$, so at most two evens are ever excluded (Case~2).
+
+\begin{theorem}[Theorem P (P3); \PH, checked exhaustively for $3\le n\le60$]
+\label{thm:P}
+For every $n\ge3$ and every $A\subseteq[n]$ with $|A|>f(n)$, the graph $G(A)$ contains a triangle.
+The bound is sharp: the multiples of $2$ or $3$ form a triangle-free set of size $f(n)$.
+\end{theorem}
+
+\begin{proof}
+First,
+\[
+f(n+6)=f(n)+3+2-1=f(n)+4 .
+\]
+Write $n=s+6\ell$ with $s\in\{3,4,5,6,7,8\}$ and $\ell\ge0$, and partition
+\[
+[n]=[s]\ \cup\ W_1\cup\cdots\cup W_\ell,\qquad W_i=\{s+6(i-1)+1,\ \dots,\ s+6i\},
+\]
+so that each $W_i$ consists of six consecutive integers and $f(n)=f(s)+4\ell$.
+If $|A|\ge f(s)+4\ell+1$, then by pigeonhole either $|A\cap W_i|\ge5$ for some $i$, and Lemma~\ref{lem:window} gives a triangle; or $|A\cap[s]|\ge f(s)+1$.
+
+It remains to treat the base cases: every subset of $[s]$ with $f(s)+1$ elements contains a triangle, for $3\le s\le8$.
+The values are $f(3)=2$, $f(4)=f(5)=3$, $f(6)=f(7)=4$ and $f(8)=5$.
+
+\begin{itemize}
+\item $s=3,4$: the subset contains $\{1,2,3\}$, a triangle.
+\item $s=5$: a $4$-subset of $[5]$ either omits $1$, and then contains the triangle $\{3,4,5\}$; or contains $1$, which is adjacent to everything, together with three elements of $\{2,3,4,5\}$, among which the only non-edge is $\{2,4\}$, so they contain an edge.
+\item $s=6$: $[6]$ is itself a window of six, and Lemma~\ref{lem:window} applies.
+\item $s=7$: if $1\notin A$, then $A$ has $5$ elements of the window $\{2,\dots,7\}$.
+If $1\in A$, then $A$ has $4$ elements of $\{2,\dots,7\}$; the largest set of pairwise non-coprime elements there is $\{2,4,6\}$, so $A$ contains an edge, which forms a triangle with $1$.
+\item $s=8$: if $A$ has $5$ elements of the window $\{3,\dots,8\}$ we are done.
+Otherwise $A\supseteq\{1,2\}$ and $A$ has $4$ elements of $\{3,\dots,8\}$, one of which is odd (there are only three evens); it is adjacent to $1$ and $2$.
+\end{itemize}
+
+Sharpness follows from Lemma~\ref{lem:classes}(c).
+\end{proof}
+
+The base cases and $n\le24$ were also confirmed by brute force (\code{agents/p3/triangle_check.py}, \code{agents/o5/window30.py}), and the hitting-set program \code{agents/p3/tri_hs.c} confirms the statement for every $3\le n\le60$.
+The statement is false for $n=1,2$, where $f(n)+1>n$ or no triangle fits.
+
+\paragraph{Literature.}
+The triangle case is the $k=2$ instance of a 1962 conjecture of Erd\H{o}s; Choi (Trans.\ AMS 183, 1973) states that the cases $k=1,2$ are known, but we could not pin down a primary source, so we rely on the proof above.
+
+\begin{remark}[Theorem B$'$, not needed]
+\label{rem:Bprime}
+The inherited material contained a ``Theorem B'' for small $k$ ($k\le U_2(n)/4$), originally needed for $n<24{,}218$.
+P3 audited it, found a sketch with omissions but no false step, and re-proved it as Theorem B$'$ under hypotheses $U_2\ge2(r+|D_E|)+5$ and $|P_3|+\lfloor\log_3 n\rfloor\ge r+2$, the latter machine-checked for $n\le30{,}000$ (minimum margin $12$, at $n=382$), with $684$ explicit adversarial cycles for $500\le n\le20{,}000$.
+In the present proof, small $k$ is covered by $C(n)$ for $n\le140{,}316$ and by S1's small-$\kappa$ theorem for $n\ge24{,}089$, so Theorem B$'$ is \emph{not used}.
+We record it only as an independent cross-check.
+\end{remark}
+
+%===================================================================
+\section{Range (i): exhaustive search for \texorpdfstring{$6\le n\le53$}{6<=n<=53}}
+\label{sec:exh}
+%===================================================================
+
+Since $f(n)=n-N$, the statement fails at $(n,m)$ if and only if some $D\subseteq[n]$ with $|D|\le N-1$ leaves $G([n]\setminus D)$ without $C_{2m+1}$ (a ``killing set'').
+
+\paragraph{Method (R3, R7; independently S4).}
+\begin{itemize}
+\item Find any $C_{2m+1}$ in the current graph. If none exists, $D$ kills.
+\item Otherwise every killing superset of $D$ must contain a vertex of that cycle; branch on those vertices, up to depth $N-1-|D|$.
+\item Vertices with the same radical are false twins (identical neighbourhoods, not adjacent), so swapping two of them is an automorphism.
+One may therefore assume that the deleted members of each twin class form a prefix, and branch over classes with earlier classes frozen.
+\item ``No cycle'' is declared only after a complete, unrestricted search, so a step cap on the cycle finder affects speed but never the verdict.
+\end{itemize}
+
+\paragraph{Results.}
+\begin{itemize}
+\item $6\le n\le41$: brute force over all $A$ with $|A|=f(n)+1$ (T3), validated against $\binom n{f+1}$ counts and a negative control.
+\item $42\le n\le47$: R3; $42\le n\le53$: R7 (\code{kill2.c}).
+\item S4 wrote an independent program (\code{hs.c}) and reproduced every ``none'' verdict for $12\le n\le53$ and every $m\le\lfloor n/6\rfloor$.
+It agreed with brute force on $450$ random instances ($m\le7$), and positive controls (budget $N$, which must be killable) succeed for $m=7,\dots,10$.
+\item $C(n)$ in mode E (Section~\ref{sec:crit}) also passes every $6\le n\le53$, which is a third, methodologically different confirmation.
+\item $n=54,55,56$: partial runs ($m\le8$) only; not counted.
+\end{itemize}
+
+\begin{theorem}[Finite verification; \ME, independent implementations R7 and S4]
+\label{thm:finite}
+For every $6\le n\le 53$ and every $1\le m\le\lfloor n/6\rfloor$, every $A\subseteq[n]$ with $|A|>f(n)$ has $C_{2m+1}\subseteq G(A)$.
+\end{theorem}
+
+Caveats: the twin collapse was validated against a symmetry-free run only up to $n=26$, and brute-force cross-checks only reach $m\le7$.

@@ -1,0 +1,4 @@
+{'n': 48, 'worst_rho_ordered': 1, 'worst_after_hillclimb': 1, 'at': (10, 0)}
+{'n': 60, 'worst_rho_ordered': 2, 'worst_after_hillclimb': 2, 'at': (6, 5)}
+{'n': 72, 'worst_rho_ordered': 1, 'worst_after_hillclimb': 1, 'at': (22, 0)}
+{'n': 100, 'worst_rho_ordered': 6, 'worst_after_hillclimb': 4, 'at': (4, 3)}

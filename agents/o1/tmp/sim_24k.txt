@@ -1,0 +1,1 @@
+n in [24218,30000] bridges=light instances=12 stats={'minslack': 3429, 'ok': 12} failures=[]

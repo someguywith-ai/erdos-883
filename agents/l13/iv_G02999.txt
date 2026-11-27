@@ -1,0 +1,6 @@
+rc=-9 time=76.3s peakRSS=2900MB maxrss(children)=2900MB KILLED(limit)
+
+
+real	1m16.420s
+user	0m57.281s
+sys	0m10.455s

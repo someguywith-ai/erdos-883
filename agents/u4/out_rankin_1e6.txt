@@ -1,0 +1,16 @@
+B(1/2,70/1) = 2^-a Pi(a)                      <= 1.4554342e-06   (as Fraction-upper, tail factor 1.0000233357)
+sup_{d<=1/2} B(d,70)/d = 2^-69 Pi(70)         <= 2.9108685e-06   (as Fraction-upper, tail factor 1.0000233357)
+   cross-check exact-power route Pi_[5,X](70): fx=1.718233366085e+15 pow=1.718233366085e+15
+B(1/2,6859/100) = 2^-a Pi(a)                  <= 1.4512587e-06   (as Fraction-upper, tail factor 1.0000228656)
+B(1/2,69/1) = 2^-a Pi(a)                      <= 1.4516112e-06   (as Fraction-upper, tail factor 1.0000230023)
+B(1/2,68/1) = 2^-a Pi(a)                      <= 1.4520047e-06   (as Fraction-upper, tail factor 1.0000226689)
+eps_tail(31,0.1) alpha=3803/20                <= 4.6320881e-06   (as Fraction-upper, tail factor 1.0000633999)
+eps_tail(31,0.1) alpha=190/1                  <= 4.6321316e-06   (as Fraction-upper, tail factor 1.0000633498)
+   cross-check exact-power route Pi_[37,X](190): fx=2.289162293932e+03 pow=2.289162293932e+03
+eps_tail(31,0.1) alpha=171/1                  <= 5.4184306e-06   (as Fraction-upper, tail factor 1.0000570134)
+eps_tail(31,0.1) alpha=209/1                  <= 5.3697443e-06   (as Fraction-upper, tail factor 1.0000696866)
+eps_tail(43,0.08) alpha=253.87                <= 1.4948729e-06   (as Fraction-upper, tail factor 1.0000846526)
+
+real	0m7.145s
+user	0m6.758s
+sys	0m0.013s

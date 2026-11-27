@@ -1,0 +1,224 @@
+%===================================================================
+\section{Range (ii): the finite criterion \texorpdfstring{$C(n)$}{C(n)} for \texorpdfstring{$6\le n\le140{,}316$}{6<=n<=140316}}
+\label{sec:crit}
+%===================================================================
+
+This section is based on P2's report (\code{agents/p2/REPORT.md}, transcribed by the lead from P2's hand-back because P2's own write was refused) and on Q1's independent audit (STATE.md Update~25).
+The criterion uses no CRT bookkeeping, no atoms, no cells, no Rankin bounds, no reserve $\mathrm{RES}$, no Shift Lemma and no monotonicity in $n$.
+It uses only the combinatorial toolbox, elementary sieve counts, and a finite computation for each $n$.
+
+\subsection{Definition of \texorpdfstring{$C(n)$}{C(n)}}
+
+\paragraph{Classes and ranks.}
+Use the classes $\Ub,\Tb,\Eb,\Sb$ of Section~\ref{sec:setup}, with $N=|\Ub|$, $N_T=|\Tb|$, $N_E=|\Eb|$ and $M_q=\lfloor n/6\rfloor$.
+The sets $\Ub$ and $\Tb$ are each totally ordered by the key $(\rho(x),x)$; rank $1$ is the smallest.
+In mode E any fixed total order is valid; in mode P the $\rho$-order matters.
+Write $\rho_a$ for the $\rho$-value of the element of rank $a$.
+
+\paragraph{Pool bounds.}
+Four functions of two ranks are used; each is nondecreasing in both arguments.
+
+\emph{Mode E (exact).}
+\begin{itemize}
+\item $L_{Ev}(a,b)$ = the minimum, over distinct units $u,u'$ with $\mathrm{rank}(u)\ge a$ and $\mathrm{rank}(u')\ge b$, of $\#\{x\le n \text{ even}:\gcd(x,uu')=1\}$.
+\item $L_T(a,b)$ = the same with $x\in\Tb$.
+\item $L_{TT}(a,b)$ = the minimum over distinct $\tau,\tau'\in\Tb$ (ranks $\ge a,b$) of $\#\{x\in\Eb:\gcd(x,\tau\tau')=1\}$.
+\item $L_{TU}(a,b)$ = the minimum over $\tau\in\Tb$ (rank $\ge a$) and $u\in\Ub$ (rank $\ge b$) of $\#\{x\in\Eb:\gcd(x,\tau u)=1\}$.
+\end{itemize}
+They are computed exactly by inclusion--exclusion followed by two-dimensional suffix minima.
+
+\emph{Mode P (product bounds)}, with $W_2=W_2(n)$ as in Lemma~\ref{lem:W2}:
+\[
+L_{Ev}(a,b)=\Big\lceil \tfrac n2\,\rho_a\rho_b-2^{W_2-1}-10^{-7}\Big\rceil,
+\qquad
+L_{T}(a,b)=\Big\lceil \tfrac n6\,\rho_a\rho_b-2^{W_2-1}-10^{-7}\Big\rceil,
+\]
+\[
+L_{TT}(a,b),\ L_{TU}(a,b)=\Big\lceil \tfrac n3\,\rho\rho'-\tfrac23\,2^{W_2}-10^{-7}\Big\rceil .
+\]
+
+\paragraph{Defect-partner thresholds.}
+$X(k,r)$ is a $\Tb$-rank and $Y(k)$ a $\Ub$-rank.
+\begin{itemize}
+\item Mode E: $X(k,r)$ is the minimum, over units $u$ of rank $\ge k$, of the $(r+1)$-th largest $\Tb$-rank among elements coprime to $u$ ($0$ if there is none).
+$Y(k)$ is the minimum over units $u$ of rank $R\ge k$ of
+\[
+\max\big\{\,y\le R:\ (y-1)+\#\{v:\ y\le\mathrm{rank}(v)<R,\ \gcd(v,u)>1\}\le k-2\,\big\}.
+\]
+\item Mode P:
+\[
+X(k,r)=\Big\lceil \tfrac n6\,\rho_k-2^{W(n)-1}\Big\rceil-r,
+\qquad
+Y(k)=k-1-\Big(N-\Big\lceil\tfrac n3\,\rho_k-2^{W(n)}\Big\rceil\Big).
+\]
+\end{itemize}
+
+\paragraph{Model lists.}
+All entries are in rank terms.
+Put $D_E=\min(D_1,N_E)$ and
+\[
+\mathrm{link}(a,b)=\max\big(0,\,L_{Ev}(a,b)-D_1\big)+\max\big(0,\,L_T(a,b)-r_1-t\big).
+\]
+The first term counts even link candidates (pool $\Eb\cup\Sb$, minus all $D_1$ deletions), the second counts $T$-links (minus deleted and block elements).
+For a shape, $j$, $t$ and parameters $(k_0,r_1,D_1)$:
+
+\begin{itemize}
+\item \textbf{TU} (needs $X(k_0,r_1)\ge1$ and $1\le t\le N_T-r_1$):
+bridge chain $b=\IL(k_0-j+1,\dots,k_0)$; block chain $c=(X,\ \IL(N_T-r_1-t+1,\dots,N_T-r_1-1))$.
+Demands: $j-1$ entries $\mathrm{link}(b_p,b_{p+1})$; $t-1$ entries $L_{TT}(c_p,c_{p+1})-D_E$; and the pad $L_{TU}(c_{\mathrm{last}},b_{\mathrm{last}})-D_E$.
+\item \textbf{UU} (needs $j\ge2$ and $Y\ge1$):
+bridge chain $b=\IL(k_0-j+1,\dots,k_0-2,\ k_0)$; block chain $c=\IL(N_T-r_1-t+1,\dots,N_T-r_1)$.
+Demands: $j-2$ links on $b$; $L_{TU}(c_1,Y)-D_E$; $t-1$ entries $L_{TT}$ on $c$; and the pad.
+\item \textbf{UU0} ($t=0$, $j=m+1$): the chain $(\IL(k_0-j+1,\dots,k_0-2,\ k_0),\ Y)$ with $j-1$ links and $T$-penalty $r_1$.
+\end{itemize}
+
+Each model list has exactly $m$ entries.
+It is \emph{good} if its sorted entries satisfy $\lambda_{(i)}\ge i$ (Lemma~\ref{lem:G}).
+
+\paragraph{Boxes and families.}
+A box is $[D_0,D_1]\times[r_0,r_1]\times[m_0,m_1]$, with $k_0=D_0+r_0+1$.
+It passes if some option in one of three families gives a good list.
+\begin{itemize}
+\item \textbf{Family A} ($j$ fixed, $t$ varies): evaluate at $t=m_1+1-j$.
+Requires $j\le k_0$, $t\le N_T-r_1$, and the smallest $t\ge1$ ($\ge2$ for TU when $m_0<m_1$).
+\item \textbf{Family B} ($t$ fixed, $j$ varies): evaluate at $j=m_1+1-t$.
+Requires $j\le k_0$, and the smallest $j\ge1$ for TU, $\ge2$ for UU/UU0.
+\item \textbf{Family C} (single $m$; at the actual $r$, $j=j_0+(r-r_0)$ and $t=t_0-(r-r_0)$; $w=r_1-r_0$).
+The list consists of links on $\IL(b+1,\dots,b+j_0)$ with $T$-penalty $r_0+t_0$, where $b=k_0-j_0$ (for UU, $\IL(b+1,\dots,b+j_0-2,\ k_0)$); then the block ($X$ or $Y$ followed by $\IL(a+1,\dots,a+L)$, where $a=N_T-r_0-t_0$, $L=t_0-w-1$ for TU and $L=t_0-w$ for UU, $L\ge1$); then the pad; then $w$ copies of
+\[
+\lambda_x=\min\big(\mathrm{link}(b+c,\,b+c+1),\ L_{TT}(a+c',\,a+c'+1)-D_E\big),
+\]
+with $c=\max(1,\lfloor\text{bridge length}/2\rfloor)$ and $c'=\max(1,\lfloor L/2\rfloor)$, indices clamped downward.
+Family C is purely a speed-up for the strip-like region ($D$ near $0$, $m$ near $N_T$).
+\end{itemize}
+
+\begin{definition}[The criterion]
+\label{def:Cn}
+$C(n)$ holds if the program's adaptive cover of
+\[
+R(n)=\{(D,r,m):\ D+r+1\le N,\ r\le N_T,\ 1\le m\le M_q\}
+\]
+consists entirely of passing boxes.
+A single failing point is retried with every admissible $j$ before it is recorded as a failure.
+\end{definition}
+
+Two speed-ups do not affect soundness: coarse grouping (each chain is cut into $8$ groups per pair type and every demand in a group receives the group's minimum bound, which only lowers entries), and a histogram implementation of the Hall test.
+
+\subsection{The implication}
+
+\begin{theorem}[$C(n)\Rightarrow$ statement at $n$ (P2); \PH, audited by Q1]
+\label{thm:Cn}
+If $C(n)$ holds, then for every $A\subseteq[n]$ with $|A|>f(n)$ and every $1\le m\le\lfloor n/6\rfloor$, the graph $G(A)$ contains $C_{2m+1}$.
+\end{theorem}
+
+\begin{proof}
+We follow P2's nine steps.
+
+\emph{Step 1 (reduction).}
+By monotonicity assume $|A|=f(n)+1$.
+Then $(D,r,m)\in R(n)$, and $D_E\le\min(D,N_E)$.
+
+\emph{Step 2 (strategy).}
+Let $u^*$ be the highest-rank element of $U$.
+In the TU shape, the bridges are the top $j$ elements of $U$, in $\IL$ order with $u^*$ first; $\tau_{\mathrm{def}}$ is the highest-rank element of $T_A$ coprime to $u^*$; the free block is the top $t-1$ of $T_A\setminus\{\tau_{\mathrm{def}}\}$.
+In the UU shape, $u'$ is the highest-rank element of $U\setminus\{u^*\}$ coprime to $u^*$; the free bridges are the top $j-2$ of $U\setminus\{u^*,u'\}$, in $\IL$ order; the block is the top $t$ of $T_A$.
+
+\emph{Step 3 (rank domination).}
+By Lemma~\ref{lem:rankdom}, $\mathrm{rank}(u^*)\ge k\ge k_0$, and every chain position holds an element of rank at least the model rank.
+
+\emph{Step 4 (forced vertices).}
+By Lemma~\ref{lem:X} and the definition of $X$, $\tau_{\mathrm{def}}$ has rank $\ge X(k_0,r_1)$, because at most $r\le r_1$ of the $\Tb$-elements coprime to $u^*$ are deleted.
+Likewise $u'$ exists with rank $\ge y$ whenever $(y-1)+\#(\text{non-coprime units with rank in }[y,R))\le k-2$, which is how $Y$ is defined.
+In mode P, $X$ and $Y$ are lower bounds for these quantities by the sieve counts of Lemma~\ref{lem:pool}.
+
+\emph{Step 5 (pool bounds).}
+The candidate set of a demand has size at least the class count of elements coprime to both sockets, minus deletions, minus the block.
+The even pool $E_A\cup S_A$ and the $T$-pool $T_A\setminus\text{block}$ are disjoint, so their bounds add, as in $\mathrm{link}(a,b)$.
+
+\emph{Step 6 (position-wise domination).}
+Since every bound is nondecreasing in both ranks, the actual entry at each position of the actual list is at least the model entry at the same position.
+
+\emph{Step 7 ($m$-ranges).}
+For $m<m_1$ in a box of family A or B, the actual chains are shorter than the model chains.
+By Lemma~\ref{lem:interleave}(b) (removing the lowest elements), the pairs of the shorter chain dominate an injected sublist of the model pairs, and by Lemma~\ref{lem:last} the last element (a pad or closing socket) is also dominated.
+Lemma~\ref{lem:mono}(a),(b) then transfer goodness.
+
+\emph{Step 8 (family C, Lemma D).}
+Here $j\le k$ and $t\le N_T-r$ hold automatically, and $r+t=r_0+t_0$ is constant across the box.
+Bridges and block have fixed bottoms: bridge ranks are $\ge b+i$ and block ranks $\ge a+i$.
+The pairs that the length-$j_0$ model also has dominate it; the remaining $J-J_0$ pairs have both sockets at ranks $\ge b+c$ and $b+c+1$ (or the block analogue), so each is at least $\lambda_x$.
+Hence the actual list dominates the model list plus $w$ copies of $\lambda_x$.
+
+\emph{Step 9 (conclusion).}
+The actual list of candidate counts dominates a good list, hence is good (Lemma~\ref{lem:mono}).
+Lemma~\ref{lem:G} gives a system of distinct representatives, and Lemma~\ref{lem:assembly} assembles $C_{2m+1}$.
+\end{proof}
+
+Because every bound depends only on ranks, the ``$\rho$-only'' hypothesis of the Domination Theorem (Theorem~\ref{thm:dom}) is not needed: domination is automatic.
+This is the key difference from the older pipeline (Remark~\ref{rem:oldpipe}).
+
+\subsection{Floating point}
+
+Mode E is integer-only; floating point only fixes the order, and any order is valid.
+In mode P each $\rho$ is a product of at most $7$ doubles; for $n\le1.5\cdot10^5$ the rounding error is below $10^{-8}$, and the guard $10^{-7}$ covers it.
+This is an argued bound, not an interval enclosure; we label mode P \MF.
+$W(n)$ and $W_2(n)$ are computed by exact search over the first $20$ primes, which loses nothing by an exchange argument.
+
+\subsection{Computational results}
+
+\begin{theorem}[P2; reproduced by Q1]
+\label{thm:Cnruns}
+$C(n)$ holds for every integer $6\le n\le140{,}316$.
+\begin{itemize}
+\item Mode E passes every $6\le n\le3000$ (\ME).
+\item Mode P passes every $3001\le n\le140{,}316$ (\MF).
+\end{itemize}
+\end{theorem}
+
+Mode P alone fails exactly at the $42$ values
+\[
+n\in\{6,\dots,19,\ 25,\ 26,\ 35,\dots,39,\ 41,\dots,45,\ 77,\dots,87,\ 90,\ 91,\ 92,\ 96,\ 97\},
+\]
+all of which pass in mode E.
+Mode P's absolute slack is thin around $n=77$--$97$; this is why mode E is used up to $3000$.
+At $n=140{,}316$ a mode-P run takes about $0.3$\,s and uses $49{,}419$ boxes; mode E at $n=3000$ takes about $0.2$\,s.
+
+\paragraph{Coverage check (O5).}
+We aggregated all production logs (\code{agents/p2/out/*.txt} and Q1's re-runs \code{agents/q1/out_crit_P_*.txt}): every $n\in[6,140{,}316]$ has a PASS line, and the only FAIL lines are mode-P runs for $n\in\{77,\dots,97\}$, which are covered by mode E.
+O5 also re-ran \texttt{crit E 6 60}, \texttt{crit E 3000 3000}, \texttt{crit P 77 97} and \texttt{crit P 140316 140316} and obtained the logged verdicts.
+
+\subsection{Validation and audit}
+
+\paragraph{P2's own validation.}
+An independent Python checker (\code{validate.py}) sampled about $140{,}000$ adversarial sets $A$ (mode P for $54\le n\le1500$, mode E for $54\le n\le150$) and checked defect-partner ranks, position-wise candidate counts against the model, the sorted Lemma~G condition, a real system of distinct representatives and the assembled cycle: $0$ violations.
+Deliberately broken builds were caught: deletion penalty halved ($15$ flags), block ranks at $r_0$ instead of $r_1$ ($2{,}169$ flags), family-C extras inflated ($2{,}415$ flags).
+
+\paragraph{Q1's audit (22 checks, all confirmed).}
+\begin{itemize}
+\item No step where \code{crit.c} is more optimistic than the proof was found.
+\item Q1's own checker, written from the proof and not from \code{crit.c}: mode E pointwise over all $(D,r,m)$ and all $j$ for $6\le n\le300$, $0$ failures; $14{,}433{,}100$ box points for $n\le300$ and $82{,}607$ at $n=600,1000,1999,3000$, $0$ failures.
+\item Mode P: own implementation reproduces exactly \code{crit}'s $772$ failing points for $n\le120$ ($42$ failing $n$); box claims at $n\in\{500,2000,3001,5000,10000,20000,50000,140316\}$, $0$ failures (at $n=50{,}000$ all $9{,}067$ boxes).
+\item Pool bounds re-derived and brute-forced: evens $2^{W_2-1}$; $\Tb$-pool; the $\Eb$-count against two $\Tb$ or $\Tb\&\Ub$ sockets with error $(2/3)2^{W_2}$ needs a per-term argument (each Möbius term errs by a $\delta\in(-2/3,2/3]$, total at most $(2/3)(2^w-1)$; the naive Legendre bound $2^w-2/3$ would not suffice).
+\item Real $A$ versus model: adversarial $n=20$--$200$ ($242{,}404$ instances) and $n=250$--$450$ ($23{,}313$), and \emph{every} $A$ with $|A|=f(n)+1$ and every $m$ for $6\le n\le23$ ($1{,}984{,}876$ instances): $0$ violations. Tests are live: inflating bounds by $2$ gives $1{,}720$ violations.
+\end{itemize}
+
+Q1's caveats: (1) P2's written proof was not in the repository and was transcribed by the lead; (2) the ranges $[3001,17731]$, $[49401,50708]$, $[63901,64798]$, $[74201,74849]$ had first been passed by an older binary without family C, and Q1 re-passed them with \code{crit.c}; the rest of $[17732,140316]$ was spot-checked bit-identical, not fully re-run by Q1; (3) the $n$-range mode of \code{crit.c} ($\Delta>1$) is unaudited and is not used in production.
+
+\subsection{A second finite verifier (cross-check only)}
+
+O4 built an independent ``M-pipeline'' (\code{agents/o4/mono_final.c}) with index-monotone sieve bounds (Lemma~1: for units $a,b\le n$, the number of evens coprime to $ab$ exceeds $(n/2)\rho(a)\rho(b)-2^{\omega(a)+\omega(b)}$, with suffix maxima of $2^\omega$), a domination theorem in rank form (Theorem~A), an $m$-reduction (Theorem~M1) and box theorems (M2, M3).
+It passes every $n\in[12,140{,}316]$ except $n=13$.
+
+Q2 confirmed Lemma~1 ($\approx83$M exhaustive pairs for $n\le1000$, $80$M random pairs to $5000$), Theorem~A ($15{,}700$ real-$A$ configurations) and the Lemma-G part of M1.
+But Q2 found a substantive flaw: \textbf{O4's defect check uses exact counts on specific model vertices and is not carried over to arbitrary $A$}.
+$47$ of $15{,}700$ real-$A$ end-to-end assemblies failed, all $t=0$ unit--unit closures whose top units pairwise share a prime (e.g.\ $n=65$, units $\{5,35,55,65\}$); a $t\ge1$ alternative existed in all $12$ cases checked.
+O4's extra allowance EXTRA$=3$ is also unproved.
+So the M-pipeline is a \emph{cross-check only}; the finite range rests on $C(n)$, whose forced-vertex thresholds $X,Y$ are explicit and rank-monotone.
+O4 and P2 agree on $30$ sampled $n$.
+
+\begin{remark}[The old pipeline is withdrawn]
+\label{rem:oldpipe}
+Version~1 cited the T3/R4/S3 ``pipeline'' (pass at every $14\le n\le140{,}316$) as evidence.
+O4 showed that for small model pairs it used exact coprime counts, which are not monotone in $\rho$, while the Domination Theorem needs a monotone lower bound; so its passes did not carry over to arbitrary $A$ even at grid points.
+It is no longer used anywhere in this manuscript.
+\end{remark}

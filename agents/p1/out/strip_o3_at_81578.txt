@@ -1,0 +1,6 @@
+n=81578 q=13596.333 e=256 JU=451 JT=451 Ddisc=906
+  M_s = 863/3025 = 0.285289 at kU=48/200, kT-kU=0g
+  Delta0'/q = 0.149825; (s+tau q)/q = 0.010991; slack (3.1a) = 1887.63 = 0.13883 q
+  I/q = 0.43117; slack (3.1b) = 0.42018 q
+  defect: min_k max(TU,UU) = 0.14291 on piece (0.5341,0.6870] Q=0.7714; min UU on [0.95,1] = 0.62507
+  ALL OK: True

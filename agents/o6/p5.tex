@@ -1,0 +1,366 @@
+%===================================================================
+\section{Dependency structure and lemma-by-lemma status}
+\label{sec:table}
+%===================================================================
+
+\begin{figure}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\small,align=center},
+  box/.style={draw,rounded corners=2pt,thick,minimum height=1.3cm,inner sep=3pt},
+  wide/.style={box,text width=3.6cm},
+  nar/.style={box,text width=2.05cm},
+  hand/.style={fill=green!12,draw=cHand},
+  exact/.style={fill=blue!10,draw=cExact},
+  ia/.style={fill=violet!12,draw=cIA},
+  num/.style={fill=orange!18,draw=cNum},
+  xc/.style={fill=gray!10,draw=gray,dashed},
+  ar/.style={-{Stealth[length=2.4mm]},thick,gray!65!black}]
+% ---------------- row 0: foundations
+\node[wide,hand]  (F1) at (2.4,0)  {\textbf{F1}\\ classes, $f(n)=n-N$,\\ length identity,\\ cycle assembly};
+\node[wide,hand]  (F2) at (7.6,0)  {\textbf{F2}\\ Lemma G, shift,\\ interleave, last-element,\\ Lemma X, rank dom.};
+\node[wide,hand]  (F3) at (12.8,0) {\textbf{F3}\\ pool counts (Möbius),\\ $W_2(n)$, $e(n)=2^{W_2}$};
+\node[wide,ia]    (F4) at (18.4,0) {\textbf{F4}\\ Rankin constants (IA),\\ CRT $C=799$,\\ Lemma C (U4)};
+% ---------------- row 1
+\node[nar,hand]  (WL)  at (1.2,-3.8)  {\textbf{N1}\\ Window\\ Lemma};
+\node[nar,exact] (EX)  at (3.6,-3.8)  {\textbf{N2}\\ exhaustive\\ $n\le53$\\ (S4 audit)};
+\node[nar,hand]  (CD)  at (6.0,-3.8)  {\textbf{N3}\\ $C(n)\Rightarrow$\\ theorem\\ (P2; Q1)};
+\node[nar,hand]  (DOM) at (8.5,-3.8)  {\textbf{N4}\\ domination,\\ defect\\ existence (T6)};
+\node[nar,hand]  (CELL) at (11.0,-3.8) {\textbf{N5}\\ Cell Lemma,\\ general $M$\\ (U3)};
+\node[nar,hand]  (S1)  at (15.6,-3.8) {\textbf{N6}\\ S1 small $\kappa$\\ $n\ge24{,}089$\\ (O1 audit)};
+\node[nar,hand]  (ST)  at (18.0,-3.8) {\textbf{N7}\\ O3 strip\\ $n\ge46{,}440$\\ (U1)};
+\node[nar,ia]    (Z2)  at (20.4,-3.8) {\textbf{N8}\\ O3 $Z_2$\\ $n\ge P_7$\\ (U2)};
+% ---------------- row 2
+\node[nar,hand]  (TP)  at (1.2,-7.4)  {\textbf{N9}\\ Theorem P\\ triangle\\ $m=1$};
+\node[nar,exact] (CR)  at (5.4,-7.4)  {\textbf{N10}\\ $C(n)$ passes\\ $6\le n\le$\\ $140{,}316$};
+\node[nar,xc]    (O4)  at (8.0,-7.4)  {\textbf{N11}\\ O4 M-pipeline\\ (cross-check)};
+\node[nar,exact] (P1)  at (10.6,-7.4) {\textbf{N12}\\ P1 certificate\\ $81{,}578$\\ (Q2 rerun)};
+\node[nar,hand]  (UL)  at (13.2,-7.4) {\textbf{N13}\\ Uniform\\ Lemma + 5\\ plateau runs};
+\node[nar,num]   (RES) at (20.4,-7.4) {\textbf{N14}\\ RES $=16$\\ (chosen),\\ box cover};
+% ---------------- row 3
+\node[box,very thick,fill=yellow!20,text width=5.2cm,minimum height=1.5cm] (main) at (10.4,-11.2) {\large\textbf{Main theorem}\\ all $n\ge6$, $m\le\lfloor n/6\rfloor$\\ (conditional)};
+% ---------------- edges
+\draw[ar] (F1.south) -- (EX.north);
+\draw[ar] (F1.south) -- (CD.north);
+\draw[ar] (F2.south) -- (CD.north);
+\draw[ar] (F2.south) -- (DOM.north);
+\draw[ar] (F2.south) -- (CELL.north);
+\draw[ar] (F2.south) -- (S1.north);
+\draw[ar] (F3.south) -- (CD.north);
+\draw[ar] (F3.south) -- (DOM.north);
+\draw[ar] (F4.south) -- (DOM.north);
+\draw[ar] (F4.south) -- (S1.north);
+\draw[ar] (F4.south) -- (ST.north);
+\draw[ar] (F4.south) -- (Z2.north);
+\draw[ar] (WL.south) -- (TP.north);
+\draw[ar] (CD.south) -- (CR.north);
+\draw[ar,dashed] (O4.west) -- (CR.east);
+\draw[ar] (DOM.south) -- (P1.north);
+\draw[ar] (CELL.south) -- (P1.north);
+\draw[ar] (CELL.south) -- (UL.north);
+\draw[ar] (P1.east) -- (UL.west);
+\draw[ar] (RES.west) -- (UL.east);
+\draw[ar] (RES.north) -- (Z2.south);
+\draw[ar] (TP.south) |- ([yshift=-3mm]main.west);
+\draw[ar] (EX.south) |- ([yshift=3mm]main.west);
+\draw[ar] (CR.south) -- (main.north west);
+\draw[ar] (UL.south) -- (main.north east);
+\draw[ar] (S1.south) |- ([yshift=4mm]main.east);
+\draw[ar] (ST.south) |- (main.east);
+\draw[ar] (Z2.east) -- ++(0.6,0) |- ([yshift=-4mm]main.east);
+\end{tikzpicture}}
+
+\vspace{1.4em}
+\begin{tikzpicture}[every node/.style={font=\scriptsize},
+  sw/.style={draw,thick,minimum width=6mm,minimum height=3.5mm}]
+\node[sw,fill=green!12,draw=cHand] at (0,0) {};    \node[right] at (0.4,0) {proved by hand};
+\node[sw,fill=blue!10,draw=cExact] at (3.6,0) {};  \node[right] at (4.0,0) {machine-checked};
+\node[sw,fill=violet!12,draw=cIA] at (7.4,0) {};   \node[right] at (7.8,0) {interval arithmetic};
+\node[sw,fill=orange!18,draw=cNum] at (0,-0.7) {}; \node[right] at (0.4,-0.7) {chosen constant / numerical support only};
+\node[sw,fill=gray!10,draw=gray,dashed] at (7.4,-0.7) {}; \node[right] at (7.8,-0.7) {cross-check, not used};
+\end{tikzpicture}
+\caption{Dependency graph (labels F1--F4, N1--N14 refer to the descriptions in the text and to Table~\ref{tab:deps}). An arrow $X\to Y$ means that the proof of $Y$ uses $X$. The colour of a node is the weakest status among its contents; the name in brackets is the auditor. The left half (N1--N3, N9--N11) is the finite part; the right half (N4--N8, N12--N14) is the asymptotic part.}
+\label{fig:dag}
+\end{figure}
+
+\paragraph{Explanation of Figure~\ref{fig:dag}.}
+The top row holds the foundations.
+F1 is the cycle structure (classes, the identity $f(n)=n-N$, the length identity and cycle assembly); F2 is the list toolbox (Lemma~G and its relatives, including P2's new last-element lemma and rank domination); F3 is the sieve counting with the error $e(n)$; F4 groups the analytic inputs inherited from earlier rounds (Rankin constants, the CRT constant and Lemma~C), all re-derived by U4.
+
+The left half of the second and third rows is the finite part of the proof.
+The Window Lemma (N1) yields the triangle theorem (N9), which needs nothing else.
+The exhaustive search (N2) uses only F1.
+P2's implication ``$C(n)\Rightarrow$ theorem'' (N3) uses F1--F3 but none of F4, and together with the machine runs (N10) it covers $6\le n\le140{,}316$.
+O4's M-pipeline (N11, dashed grey) agrees with N10 but is not used, because its defect step was found not to transfer to arbitrary $A$.
+
+The right half is the asymptotic part.
+Domination and defect existence (N4) and the Cell Lemma (N5) feed P1's exact certificate at $81{,}578$ (N12); the Uniform Lemma with five plateau runs (N13) extends it to every larger $n$, using the reserve and box-cover bookkeeping (N14).
+The small-$\kappa$ theorem (N6), the strip (N7) and the $Z_2$ lemma for $n\ge P_7$ (N8) complete the asymptotic regime.
+Each node now names, in brackets, an agent other than its author who audited or re-derived it (Table~\ref{tab:deps} has the details).
+The only orange node left is N14: $\mathrm{RES}=16$ is a chosen hedge over an enumerated value of $3$, not a derived constant.
+The asymptotic side remains the conditional part of the theorem, for the reasons listed in Section~\ref{sec:gaps}.
+
+\subsection*{Status table}
+
+Audit legend: an agent named in the ``audited by'' column wrote independent code or an independent derivation, or re-derived the statement by hand.
+After the U1--U4 audits every row that the main theorem uses has at least one such entry (STATE.md, ``Audit status summary'').
+All auditors are AI agents; see Section~\ref{sec:gaps}.
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\caption{Every lemma used, with its status and the location of its proof or code. Paths are relative to the repository root.}\label{tab:deps}\\
+\toprule
+ID & Statement & Status & Audited by & Proof / code\\
+\midrule
+\endfirsthead
+\toprule
+ID & Statement & Status & Audited by & Proof / code\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}l}{\textit{Foundations (F1--F3)}}\\
+L1 & Class structure; $f(n)=n-N$ & \PH & T4 (ILP $n\le60$) & Lemma~\ref{lem:classes}; \code{agents/t4/fn_check.py}\\
+L2 & Reduction to $|A|=f+1$; $r+D=k-1$ & \PH & T4, S4 & \S2.2\\
+L3 & Length identity $|C|=2t+2j-\varepsilon_{TU}-\varepsilon_{UU}$ & \PH & T4 (290 cycles) & Lemma~\ref{lem:length}; \code{agents/t4/lemma2_check.py}\\
+L4 & Cycle assembly incl.\ $T$-links & \PH & T6; Q1 ($2.0$M cycles) & \code{agents/r2/PROOFS.md} A1\\
+L5 & Lemma G; monotone list operations & \PH & T4, T6 & Lemmas~\ref{lem:G}, \ref{lem:mono}\\
+L6 & Combination/Shift lemma (extras $\ge s+c$) & \PH & T6 (200k tests) & \code{agents/r5/PROOFS.md} 1.4\\
+L7 & Interleaving (a)--(d) & \PH & T6 & R5 Lemma 1.5\\
+L8 & Last-element lemma (new) & \PH & Q1 & Lemma~\ref{lem:last}; \code{agents/p2/REPORT.md}\\
+L9 & Slack lemma; Lemma X; rank domination & \PH & T6 (100k), Q1 & Lemmas~\ref{lem:slack}, \ref{lem:X}, \ref{lem:rankdom}\\
+L10 & Pool counts; $\rho(ab)\ge\rho(a)\rho(b)$ & \PH & Q1 (brute force $n\le2000$, 70 $n$ to $140{,}316$) & Lemma~\ref{lem:pool}; \code{agents/q1/poolchk.c}\\
+L11 & $W$, $W_2$ breakpoints & \PH{} + \ME & O1, Q2 & \code{agents/p1/w2tail.py}\\
+\multicolumn{5}{@{}l}{\textit{Triangle (N1, N9)}}\\
+L12 & Window Lemma & \PH; \ME{} (mod 30) & lead; O5 & Lemma~\ref{lem:window}; \code{agents/o5/window30.py}\\
+L13 & Theorem P (triangle, all $n\ge3$) & \PH; \ME{} $n\le60$ & lead (checked proof and base cases) & Thm.~\ref{thm:P}; \code{agents/p3/tri_hs.c}\\
+L14 & Theorem B$'$ (not used) & \PH{} + \ME{} ($n\le30{,}000$) & none (not used) & Remark~\ref{rem:Bprime}; \code{agents/p3/u2_table.py}\\
+\multicolumn{5}{@{}l}{\textit{Finite range (N2, N3, N10, N11)}}\\
+L15 & Exhaustive $6\le n\le53$ & \ME & S4 (indep.\ code) & \code{agents/r7/kill2.c}, \code{agents/s4/hs.c}, \code{agents/t3/brute.c}\\
+L16 & Lemma D (family C, new) & \PH & Q1 & Thm.~\ref{thm:Cn} step 8\\
+L17 & $C(n)\Rightarrow$ statement (9 steps) & \PH{} (transcribed) & Q1 (22 checks; exhaustive real $A$, $n\le23$) & Thm.~\ref{thm:Cn}; \code{agents/p2/REPORT.md}\\
+L18 & $C(n)$, mode E, $6\le n\le3000$ & \ME & Q1 (full $n\le300$, sampled to 3000) & \code{agents/p2/crit.c}; \code{agents/q1/q1chk.c}\\
+L19 & $C(n)$, mode P, $3001\le n\le140{,}316$ & \MF & Q1 (boxes at 8 $n$; 4 ranges re-run) & \code{agents/p2/crit.c}, \code{agents/p2/out/}\\
+L20 & O4 M-pipeline & \NO; defect step \OP & Q2 (flaw found) & \code{agents/o4/mono_final.c}\\
+\multicolumn{5}{@{}l}{\textit{Asymptotic inputs (F4, N4, N5, N14)}}\\
+L21 & Rankin bound & \PH & T5; U4 (re-proof) & Thm.~\ref{thm:rankin}; \code{agents/u4/}\\
+L22 & Rankin constants $\varepsilon_{\mathrm{tail}}$, $f(1/2)$, $\beta$ & \IA & T5 (indep.\ mp); U4 (fixed-point, directed rounding); U2 & \code{agents/t2b/run.py}; \code{agents/u4/rankin_fx.py}\\
+L23 & $\rho<1/2\Rightarrow x\ge P_7$ & \PH & T5, T6 & Lemma~\ref{lem:P7}\\
+L24 & CRT counting, $C=799$, atoms $533/799$ & \PH{} + \ME & T6 (own sieve); U4 (re-proof, new algorithm, $n\le2\cdot10^6$) & \code{agents/r6/crt_exact.py}; \code{agents/u4/crt_u4.py}\\
+L25 & Lemma C (placeholder atom); atom independent of $D$ & \PH & T6; U4 & R1 \S6.2; R6 \S2.3; \S\ref{sec:u4}\\
+L26 & Domination theorem ($\rho$-only); Shift lemma & \PH & T6 (4000 tests); Q2 (tests) & \code{agents/r1/DOMINATION.md}\\
+L27 & Defect existence (B2); $u^*=\max\rho$ & \PH & T6; U2 (Step 9, $n\ge P_7$) & R2 B1--B2\\
+L28 & Cell Lemma, general $M$, (H0)--(H2) & \PH & U3 (indep.\ re-derivation, 6,366 sims); O1 (numerical) & Lemma~\ref{lem:cell}; \code{agents/u3/}\\
+L29 & Box cover M1--M5, 13-point $j$ grid, tight rule & \PH & O1 (partial); U1 (cover of integer points) & S2 \S2--\S3; \code{agents/u1/u1_cover.py}\\
+L30 & $\mathrm{RES}=16$ (enumerated 3) & reading of model; chosen hedge & S2 (enumeration); O1, Q2 (via cert.\ rerun) & S2 \S4\\
+\multicolumn{5}{@{}l}{\textit{Asymptotic certificate (N12, N13)}}\\
+L31 & Certificate at $81{,}578$, $M=400$, all 12,161 boxes & \ME & Q2 (byte-identical rerun) & \code{agents/p1/p1run.py}; \code{out/full_81578_M400.txt}\\
+L32 & Uniform Lemma (monotone in $n$ per plateau) & \PH & Q2 (13,743 checks; 200 $n$) & \code{agents/p1/N0_FINAL.md} \S3\\
+L33 & Plateau reference runs (5) & \ME & Q2 (natural recompute) & \code{agents/p1/out/full_*_M400.txt}\\
+\multicolumn{5}{@{}l}{\textit{Special regimes (N6--N8)}}\\
+L34 & Small $\kappa$: Theorem S, $n\ge24{,}089$ & \PH{} + \ME & O1 & \code{agents/s1/SMALLK.md}; \code{agents/p1/s1_least.py}\\
+L35 & Strip theorem, $n\ge46{,}440$ (with U1 F1--F3) & \PH{} + \ME & U1 (own exact code) & \code{agents/o3/PROOFS.md} A; \code{agents/u1/u1_strip.py}\\
+L36 & Lemma S7 ($Z_2$ endpoint, $\kappa<0.05$) & \PH & O3 (re-proof); U2 & S1 \S7; O3 B.4\\
+L37 & R5 tail list (Prop.\ 2.4/2.6, corrected) & \PH{} + \IA & T6 partial; O3; U2 (2000-interval cover) & R5 \S2; O3 B.3--B.6\\
+L38 & Theorem Z2, $n\ge P_7$ (Step 9 restated) & \PH{} + \IA{} (cover, plateau induction) & U2 & \code{agents/o3/PROOFS.md} B; \code{agents/u2/z2_iv.py}\\
+\multicolumn{5}{@{}l}{\textit{Withdrawn}}\\
+L39 & T3/R4/S3 pipeline, $14\le n\le140{,}316$ & \NO; does not transfer & O4 (flaw) & Remark~\ref{rem:oldpipe}\\
+\end{longtable}
+}
+
+%===================================================================
+\section{Explicit constants}
+\label{sec:constants}
+%===================================================================
+
+{\small
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\caption{Constants used in the argument.}\label{tab:constants}\\
+\toprule
+quantity & value & source\\
+\midrule
+\endfirsthead
+\toprule
+quantity & value & source\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+prime cutoff, tail factor & $P_0=31$, $\eta=0.10$ & dossier\\
+CRT constant & $C=799$; $c_U=533$, $c_T=799$ (true $\Tb$-constant $799/2$) & R6, T6, U4\\
+tail beyond $P_0$ & $\varepsilon_{\mathrm{tail}}\le4.6323\cdot10^{-6}$ ($\alpha=190.15$); U4: $4.6320881\cdot10^{-6}$ ($0.004\%$ slack) & T2b (interval), U4\\
+small-$\rho$ tail & $f(1/2)\le1.4513\cdot10^{-6}$ (U4: $1.4512587\cdot10^{-6}$); $\beta=1.46\cdot10^{-6}$ ($\alpha=70$) & T2b (interval), U4, U2\\
+atom & $\varepsilon_{\mathrm{tot}}=6.1\cdot10^{-6}$; $a=6\varepsilon_{\mathrm{tot}}+c/q$ & R5, R6\\
+tail budget & $\tau=3.5\cdot10^{-5}\ge24\varepsilon_2=3.4831\cdot10^{-5}$ & R5\\
+grid & $h=1/20$ (12,180 boxes, 19 strip), 13 values of $j$ & dossier, R2\\
+cells & $M=400$ (12,096 boxes), $M=200$ (65 boxes), $C_0=6$ (U3: $E=1$ explicit, $2$ bulk suffice) & P1, U3\\
+reserve & $\mathrm{RES}=16$ (enumerated 3) & R6, S2\\
+inclusion--exclusion & $e=2^{W_2(n)}$; $256$ on $[33{,}649,187{,}890]$ & S2\\
+existence threshold & $(2^{\max(5,W)}+2)/q$; coefficient $34$, then $66$ from $1{,}616{,}615$ & S2, P1\\
+gap at $n_0=81{,}578$ & $12134933/2400000=5.0562$ demands (explicit; $10.056$ with U3's $E$); bulk $19.80$ (redundant) & P1, Q2, U3\\
+gap at $81{,}577$ & $-258510067/33600000=-7.6938$ ($-2.694$ with U3's $E$) & P1, Q2, U3\\
+tail reference & $e^*=2048$, THR $66$, $N_T=7{,}159{,}295$ & P1\\
+strip & $M_s=863/3025$ at $81{,}578$; slack $1{,}887.6$; $\Delta_{\mathrm{disc}}\le906+452$; least $n$ $46{,}440$ (slack $0.004$) & O3, P1, U1\\
+small $\kappa$ & $M_T=27877/63800$ at $81{,}578$ vs need $0.11193$; least $n$ $24{,}089$ & S1, P1\\
+$Z_2$ & $(T^*)$ ratio $8.62$ (crude $4^W$) / $1323$ (true $e$) at $P_7$, min $165$ over plateaus; Step 9 margin $104.8$ at $P_7$; $q\ge5.92\cdot10^6$ & O3, U2\\
+$C(n)$ mode P guard & $10^{-7}$; error bound $<10^{-8}$ & P2\\
+$C(n)$ mode P bounds & evens $2^{W_2-1}$; $\Tb$ $2^{W_2-1}$; $\Eb$ vs two sockets $\tfrac23 2^{W_2}$ & P2, Q1\\
+\end{longtable}
+}
+
+%===================================================================
+\section{Gaps and caveats}
+\label{sec:gaps}
+%===================================================================
+
+This section is meant to be complete.
+We first list the hypotheses H1--H6 of Theorem~\ref{thm:main}; all of them concern only the asymptotic part (step 3 of the assembly), which is the only argument for $n\ge140{,}317$.
+Since version~2, every one of them has been audited or re-derived by at least one agent other than its author (STATE.md Updates 28--31).
+We keep them as named hypotheses because those audits are by AI agents and have not been refereed (see ``Remaining caveats'' below).
+
+\begin{enumerate}[label=\textbf{H\arabic*.},leftmargin=2.6em]
+\item \textbf{Cell Lemma} (Lemma~\ref{lem:cell}).
+Hand proof by S2 (general $M$ by P1).
+\emph{Audited:} re-derived independently by U3, with explicit hypotheses (H0)--(H2) and smaller constants ($E=1$/$2$ against $C_0=6$); confirmed numerically by O1 and U3.
+\emph{Residual:} not formalised.
+
+\item \textbf{CRT counting and atoms} (Lemmas~\ref{lem:crt}, \ref{lem:C}).
+\emph{Audited:} T6 (own sieve) and U4 (re-proof; $C=799$ by a different algorithm; empirical maximum deviation $42$ units / $33$ $\Tb$ over every $n\le2\cdot10^6$; atom independent of $D$).
+
+\item \textbf{Rankin constants} (Proposition~\ref{prop:rankinconst}).
+\emph{Audited:} T2b, T5, U4 (different arithmetic) and U2 (own enclosures).
+\emph{Residual:} $\varepsilon_{\mathrm{tail}}$ has only $0.004\%$ slack (harmless for the margin, which is flat in the atom).
+
+\item \textbf{Reserve and box bookkeeping.}
+$\mathrm{RES}=16$ is a \emph{chosen} hedge over S2's enumeration ($3$), which is a reading of the model rather than a machine check.
+The box-cover monotonicities M1--M5 and the tight-option rule are hand arguments with float checks; U1 checked that every integer point is covered (up to the boundary points of U1 F3, Section~\ref{sec:strip}).
+P1's $5$-demand cushion (now $10$ demands with U3's constants) absorbs missed unit terms.
+
+\item \textbf{Shift Lemma, Domination Theorem, defect existence} (Lemma~\ref{lem:shift}, Theorem~\ref{thm:dom}, Proposition~\ref{prop:defect}).
+Hand proofs (R5, R1, R2), each tested with tens of thousands of random cases (T6) and by Q2; defect existence for $n\ge P_7$ re-checked by U2 (Step 9).
+\emph{Residual:} tested, not re-derived line by line in this round.
+
+\item \textbf{O3's strip theorem and $Z_2$ lemma} (Theorems~\ref{thm:strip}, \ref{thm:z2}).
+\emph{Audited:} strip by U1 (own exact code; corrections F1--F3 applied here); $Z_2$ by U2 (own interval arithmetic, rigorous $2000$-subinterval cover, plateau induction for $(T^*)$; Step 9 restated, bulk check declared redundant).
+\end{enumerate}
+
+\paragraph{Remaining caveats (asymptotic part).}
+\begin{itemize}
+\item \textbf{AI-only audits in one framework.}
+All authors and all auditors are AI agents, and every audit was carried out inside the same Hall/Lemma-G-plus-strategy framework; an error in that framework would not be caught by these audits.
+\item \textbf{$\mathrm{RES}=16$} is a choice (H4), not a derived constant.
+\item \textbf{Thin slacks.}
+$\varepsilon_{\mathrm{tail}}$ has $0.004\%$ slack; the strip's least $n$ ($46{,}440$) has $0.004$ demands of slack and depends on rounding conventions, but it is irrelevant to $n_0$ (the strip slack at $81{,}578$ is $1{,}887.6$ demands, or at least $1{,}435$ after U1 F1).
+The binding gap at $n_0$ is $5.056$ demands with $C_0=6$ ($10.056$ with U3's constants).
+\item \textbf{Boundary points} (U1 F3): integer points just outside the box grid are handled by a short direct argument recorded in Section~\ref{sec:strip}, not by the certificate.
+\end{itemize}
+
+\paragraph{Caveats on the finite part (not hypotheses, but honest limits).}
+\begin{itemize}
+\item \textbf{One production implementation of $C(n)$.}
+\code{crit.c} is the only program that ran every $n$; Q1's independent checker re-verified the full pointwise statement for $n\le300$, every box at several $n$ up to $140{,}316$, four sub-ranges in full, and spot checks elsewhere, but did not re-run the entire range $[17{,}732,140{,}316]$ independently.
+\item \textbf{Transcribed proof.}
+P2's written proof of Theorem~\ref{thm:Cn} was not in the repository; the lead transcribed it from P2's hand-back, and Q1 audited that transcription.
+Lemma D and the last-element lemma are new.
+\item \textbf{Mode P floating point.}
+The $\rho$-products are doubles with an argued error bound below $10^{-8}$ and a guard of $10^{-7}$; this is not an interval enclosure.
+\item \textbf{Unused code paths.}
+The $n$-range mode of \code{crit.c} ($\Delta>1$) is unaudited (not used in production).
+\item \textbf{Exhaustive search.}
+The twin collapse was validated against symmetry-free runs only up to $n=26$; brute-force cross-checks reach only $m\le7$.
+\end{itemize}
+
+\paragraph{Shared framework.}
+P1, P2 and O4 all use the same Hall/Lemma-G-plus-strategy framework (cycle shapes, rank domination, interleaving).
+Their agreement is therefore not independent evidence for the framework itself; the framework rests on the hand proofs of Sections~\ref{sec:shape}--\ref{sec:comb}.
+O4's M-pipeline in particular is only a cross-check: its defect step is unproved, and Q2 exhibited real sets $A$ for which its $t=0$ unit--unit closure fails.
+
+\paragraph{The range $n\ge140{,}317$.}
+Above $140{,}316$ there is no finite verification at all; the theorem there rests entirely on the asymptotic certificate and on H1--H6.
+P1's ``least $n$'' values are least only within a scanned window below them; this does not affect the theorem, since $C(n)$ covers everything below $140{,}317$.
+
+\paragraph{Review, formalisation, literature.}
+\begin{itemize}
+\item \textbf{No human review.} No part of the manuscript has been refereed or read by an independent human mathematician.
+\item \textbf{No formalisation.} No Lean (or other) formal verification exists of any part.
+\item \textbf{Audits are not refereeing.} The audits U1--U4, like all earlier ones, were done by AI agents; they increase confidence but do not replace review by a human expert.
+\item \textbf{Other claims.} Other unrefereed claims of a full solution of Question~1 exist (Section~\ref{sec:intro}); we have not examined them, and we make no priority claim.
+\item \textbf{Literature second-hand.} The problem's wording and status were obtained from secondary sources; erdosproblems.com was not reachable from the sandbox.
+The triangle theorem's classical status could not be traced to a primary source (hence our own proof).
+\end{itemize}
+
+%===================================================================
+\section{Inconsistencies found between source files}
+\label{sec:contradictions}
+%===================================================================
+
+We list every disagreement we found.
+None of them invalidates a certified number used here, but several affect how conclusions should be stated.
+
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{STATE.md is internally inconsistent.}
+Its header says $n_0=81{,}578$, while the ``Claim under test'' line still says $n_0=82{,}558$ (with $84{,}590$, $140{,}317$ and $355{,}617$ as alternatives).
+The current value is $81{,}578$ (P1, confirmed by Q2).
+
+\item \textbf{O4's M-pipeline: claim versus audit.}
+STATE Update~23 (O4) presents the M-pipeline as a parameter-rigorous finite-$n$ proof; Update~26 (Q2) shows that its defect check does not transfer to arbitrary $A$.
+We follow Q2: cross-check only.
+
+\item \textbf{Old pipeline.}
+Version~1 and STATE Updates~4, 10, 17 treat the T3/R4/S3 pipeline as strong evidence for $14\le n\le140{,}316$; O4 showed it was not even sound at its grid points (Remark~\ref{rem:oldpipe}).
+
+\item \textbf{Plateau gaps.}
+P1 reports minimum gaps $564.52$, $5{,}496.4$, $8{,}451.3$, $40{,}010.1$ on the later plateaus; Q2's natural recomputation gives $1{,}534.7$, $11{,}458.6$, $17{,}102.5$, $78{,}481.1$.
+Not a contradiction: P1's option search was hint-limited, so its figures are valid lower bounds.
+
+\item \textbf{The case $m=1$.}
+S2's box-cover step M4 attributes $m=1$ to ``Theorem~1'', which concerns $k=1$.
+Resolved by Theorem~\ref{thm:P}.
+
+\item \textbf{Stale reference points.}
+O3 (strip, $Z_2$) and S1 were written relative to $n_0=82{,}558$ or $140{,}317$ and cite the old ``$q$-monotonicity sketch''.
+P1 re-ran both at $81{,}578$ (strip slack $1{,}887.6$ demands; S1 slack $4{,}419$) and replaced the sketch by the Uniform Lemma; O3's threshold side check also holds at $81{,}578$ ($35.46\ge34$).
+S1's least $n$ ``$24{,}218$'' is refined to $24{,}089$ by P1 (S1 itself only claimed the least $n$ lies in $(24{,}062,24{,}218]$).
+
+\item \textbf{Inclusion--exclusion constant for the $\Eb$-pool.}
+P2's report justifies the error $(2/3)2^{W_2}$ for $\Eb$-counts against two sockets; Q1 notes that the naive Legendre argument gives only $2^w-2/3$ and that a per-term argument is needed, which Q1 supplied.
+The bound is correct, but the justification as written by P2 was incomplete.
+
+\item \textbf{Cell Lemma hypothesis $N\ge M$.}
+S2 states the Cell Lemma with $N\ge M$ but \code{cert_s2.py} never enforced it; P1 enforces it, which removes all $M=400$ options for $65$ boxes.
+The S2/O1 figure $82{,}558$ at $M=200$ is unaffected, and O1's sensitivity run at $M=400$ (made before the hypothesis was enforced) has the same worst gap, $32.35$, in P1's enforced rerun.
+
+\item \textbf{Flat cell allowance.}
+R1 regarded the flat $2/M$ allowance as justified; S2 showed the argument incomplete.
+So $140{,}317$ and $84{,}590$ are conservative only numerically.
+
+\item \textbf{Number of strip boxes.}
+R1, R5 and T2a count $20$; R6, S2 and O3 count $19$ (the extra one has $\kappa_{\mathrm{lo}}=0$ and belongs to the small-$\kappa$ regime). Resolved by O3 Lemma A.1.
+
+\item \textbf{Small $\kappa$ open or closed; monotonicity in $q$.}
+S2 listed $\kappa<0.05$ as open while S1 closed it (since audited by O1); R6 marked its monotonicity Lemma 2.4 ``QED'' while T6 called it a sketch (now superseded by the Uniform Lemma).
+
+\item \textbf{Step 9 of Theorem Z2: stale margin.}
+O3 quoted a margin of $15{,}075$ at $P_7$, computed against S2's surplus $34/q_0$; against P1's certificate, which is the one used, the margin is $104.8$ (U2 F1). Restated in Section~\ref{sec:z2}; the step still holds.
+
+\item \textbf{``Both models are required''.}
+Version~2 (and P1's reports) said both the explicit and the bulk model must pass. U2 showed the bulk check is logically redundant, because the explicit model contains every demand and the rules BR and Lemma~B.5 exist only in the explicit builder. $n_0$ rests on the explicit model alone; numerically nothing changes.
+
+\item \textbf{Slack of $\varepsilon_{\mathrm{tail}}$.}
+Version~2 quoted $0.17\%$; U4's enclosure $4.6320881\cdot10^{-6}$ against the stated $4.6323\cdot10^{-6}$ gives $0.004\%$.
+
+\item \textbf{$(T^*)$ ratio at $P_7$.}
+O3's figure $8.62$ uses the crude bound $e\le4^W$; the figure $1323$ (O3 Step 7.5, U2) uses the true $e=2^{W_2}$; U2's plateau-induction minimum $165$ uses $4^W$ with the exact $\delta_0$ at $w=7$. These are three different quantities, all $\ge1$; there is no conflict, but version~2 quoted only the first.
+
+\item \textbf{Grid versus cover.}
+O3 described its $4001$-point grid check of Prop.~2.4 as covering $[\delta_0,1/2]$; it was not a rigorous cover (the analytic argument was). U2 supplied a rigorous $2000$-subinterval cover.
+
+\item \textbf{Lemma A.2 and $\kappa_T\le1$.}
+O3's ``only one factor jumps at each breakpoint'' and ``$\kappa_T\le1$'' are false in edge cases (U1 F1, F2); corrected in Section~\ref{sec:strip}.
+
+\item \textbf{Minor.}
+STATE Update~19 contains the garbled value ``7e7(P7?)'' (O3's checks were at $P_7$, $4\cdot10^7$, $10^9$, $10^{12}$); \code{cert_s2.py} hard-codes $W=5$ in the threshold (harmless, O3 Step 9); \code{p1core.W2} searches primes $\le53$ only (harmless below $1.79\cdot10^{10}$).
+\end{enumerate}

@@ -1,0 +1,1 @@
+Defect lemma (P0=31, eta=0.1): worst min-LB 0.1429 q at (kappa,rho_T)=(np.float64(0.6), np.float64(0.6)); failing boxes 0

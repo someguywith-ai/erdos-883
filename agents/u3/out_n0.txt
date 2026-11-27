@@ -1,0 +1,4 @@
+81577 ['3/5', '0', '19/20'] E:C0=1:gap=-2.6938:opt=('TU', 3, 0):runs=8 E:C0=6:gap=-7.6938:opt=('TU', 3, 0):runs=8 B:C0=2:gap=23.7991:opt=3:runs=8 B:C0=6:gap=19.7991:opt=3:runs=8
+81577 ['13/20', '0', '19/20'] E:C0=1:gap=93.5758:opt=('TU', 4, 0):runs=7 E:C0=6:gap=88.5758:opt=('TU', 4, 0):runs=7 B:C0=2:gap=156.7093:opt=4:runs=8 B:C0=6:gap=152.7093:opt=4:runs=8
+81578 ['3/5', '0', '19/20'] E:C0=1:gap=10.0562:opt=('TU', 3, 0):runs=8 E:C0=6:gap=5.0562:opt=('TU', 3, 0):runs=8 B:C0=2:gap=23.8028:opt=3:runs=8 B:C0=6:gap=19.8028:opt=3:runs=8
+81578 ['13/20', '0', '19/20'] E:C0=1:gap=93.5803:opt=('TU', 4, 0):runs=7 E:C0=6:gap=88.5803:opt=('TU', 4, 0):runs=7 B:C0=2:gap=156.7146:opt=4:runs=8 B:C0=6:gap=152.7146:opt=4:runs=8

@@ -1,0 +1,6 @@
+MODE=left boxes=12200 ok=12180 strip=20 nojfeasible=0 failing(<=0)=0
+WORST bulk margin exact: 3557/57000 = 0.06240350877192982 box (a,b,c)/20 = (11, 0, 19)
+worst >= 0.0624 ? True
+STRIP worst: 10137/28600 = 0.35444055944055947 at kappa 11/50
+DEFECT boxes=609 worst min-LB exact=1/7 = 0.14285714285714285 at (kappa,rho_T)=(Fraction(3, 5), Fraction(3, 5)) option=('UU', Fraction(1, 2)) fails=0
+defect >= 0.1429 ? False

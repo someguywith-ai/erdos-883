@@ -1,0 +1,5 @@
+n=24 N=8 bud=7 m=1: none nodes=120
+n=24 N=8 bud=7 m=2: none nodes=290
+n=24 N=8 bud=7 m=3: none nodes=942
+n=24 N=8 bud=7 m=4: none nodes=2947
+wall_seconds=0

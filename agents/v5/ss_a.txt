@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/v5/stripsim.py", line 34, in <module>
+    st = C.build_windows(cb, ct, rs, p, 'UU' if uut0 else kind, o, bwin, None if uut0 else twin, d, F(0), uut0=uut0)
+  File "/home/user/erdos883/agents/m1/m1core.py", line 311, in build_windows
+    tx, tw = ctxt.cells('T', *twin); tl = twin[1] - twin[0]
+             ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'cells'

@@ -1,0 +1,8 @@
+[P1 exact N=81577 M=400 RES=16 e=256 THRcoef=34 u=6/N] boxes 3 strip 0 time 1s
+ explicit: boxes 3 no-option 0; worst G_pv gap -7.6938 demands (= -258510067/33600000) at 3/5,0,19/20 RUNS 8 opt ('UU', 3, 1); S2-form gap of that option -9.6938; #gap<0: 1; #gap<5: 1
+   boxes certified with a smaller per-box M: [400]
+   5 worst: [('3/5,0,19/20', -7.694, -9.694, 8), ('13/20,0,19/20', 88.576, 87.576, 7), ('7/10,0,19/20', 195.552, 193.552, 6)]
+ bulk: boxes 3 no-option 0; worst G_pv gap 19.7991 demands (= 665248433/33600000) at 3/5,0,19/20 RUNS 8 opt 3; S2-form gap of that option 17.7991; #gap<0: 0; #gap<5: 0
+   boxes certified with a smaller per-box M: []
+   5 worst: [('3/5,0,19/20', 19.799, 17.799, 8), ('13/20,0,19/20', 152.709, 150.709, 8), ('7/10,0,19/20', 197.552, 195.552, 6)]
+ ALL BOXES PASS (G_pv >= 0, exact): False ; min gap over both models: -7.693751994047619

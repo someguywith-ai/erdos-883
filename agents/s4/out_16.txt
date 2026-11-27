@@ -1,0 +1,3 @@
+n=16 N=5 bud=4 m=1: none nodes=35
+n=16 N=5 bud=4 m=2: none nodes=53
+wall_seconds=0

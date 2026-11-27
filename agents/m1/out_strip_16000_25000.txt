@@ -1,0 +1,3 @@
+[M1 strip] N1=16000 N2=25000 h=1/20 g=1/200 e=128 THR=34 RES=16 sub-boxes=1045 FAIL=0 time=46s
+ min gap (demands): 851.2074833249977 = 1649198326/1937481 at box ['3/20', '3/20', '19/20'] kl 39/200 rl 3/20 x 9/10 y None
+ STRIP PASSES: True

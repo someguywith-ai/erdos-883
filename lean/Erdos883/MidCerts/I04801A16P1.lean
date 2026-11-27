@@ -1,0 +1,142 @@
+import Erdos883.MidCerts.I04801A16P0
+
+/-! Box rows `ib ∈ [8, 15]` of column `ia = 16` on `[4801, 6544]` (F1, agents/f1/gen_mid.py).
+Hints: the smallest passing cell number `M` and an option, from agents/f1/minM.py. -/
+
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+namespace Erdos883.MidCerts.I04801
+
+open Erdos883.Mid Erdos883.Asym Erdos883.Asym.Box
+
+theorem r16_08_0 : boxSegOK I mdl 16 8 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_08_1 : boxSegOK I mdl 16 8 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_08_2 : boxSegOK I mdl 16 8 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_08_3 : boxSegOK I mdl 16 8 15
+    [(25, Kind.TU, 11, false), (25, Kind.TU, 11, false), (25, Kind.TU, 6, false), (25, Kind.TU, 6, false), (25, Kind.TU, 5, false)] = true := by
+  decide +kernel
+
+theorem r16_09_0 : boxSegOK I mdl 16 9 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_09_1 : boxSegOK I mdl 16 9 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_09_2 : boxSegOK I mdl 16 9 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_09_3 : boxSegOK I mdl 16 9 15
+    [(25, Kind.TU, 11, false), (25, Kind.TU, 6, false), (25, Kind.TU, 6, false), (25, Kind.TU, 5, false), (25, Kind.TU, 5, false)] = true := by
+  decide +kernel
+
+theorem r16_10_0 : boxSegOK I mdl 16 10 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_10_1 : boxSegOK I mdl 16 10 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_10_2 : boxSegOK I mdl 16 10 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_10_3 : boxSegOK I mdl 16 10 15
+    [(25, Kind.TU, 7, false), (25, Kind.TU, 7, false), (25, Kind.TU, 6, false), (25, Kind.TU, 5, false), (25, Kind.TU, 4, false)] = true := by
+  decide +kernel
+
+theorem r16_11_0 : boxSegOK I mdl 16 11 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_11_1 : boxSegOK I mdl 16 11 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_11_2 : boxSegOK I mdl 16 11 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_11_3 : boxSegOK I mdl 16 11 15
+    [(12, Kind.UU, 12, false), (25, Kind.TU, 6, false), (25, Kind.TU, 6, false), (25, Kind.TU, 5, false), (25, Kind.TU, 4, false)] = true := by
+  decide +kernel
+
+theorem r16_12_0 : boxSegOK I mdl 16 12 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_12_1 : boxSegOK I mdl 16 12 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_12_2 : boxSegOK I mdl 16 12 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_12_3 : boxSegOK I mdl 16 12 15
+    [(12, Kind.UU, 12, false), (25, Kind.TU, 6, false), (25, Kind.TU, 6, false), (25, Kind.TU, 6, false), (25, Kind.TU, 5, false)] = true := by
+  decide +kernel
+
+theorem r16_13_0 : boxSegOK I mdl 16 13 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_13_1 : boxSegOK I mdl 16 13 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_13_2 : boxSegOK I mdl 16 13 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_13_3 : boxSegOK I mdl 16 13 15
+    [(12, Kind.UU, 12, false), (25, Kind.TU, 7, false), (25, Kind.TU, 7, false), (25, Kind.TU, 5, false), (25, Kind.UU, 3, false)] = true := by
+  decide +kernel
+
+theorem r16_14_0 : boxSegOK I mdl 16 14 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_14_1 : boxSegOK I mdl 16 14 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_14_2 : boxSegOK I mdl 16 14 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_14_3 : boxSegOK I mdl 16 14 15
+    [(12, Kind.UU, 12, false), (25, Kind.TU, 7, false), (25, Kind.TU, 6, false), (25, Kind.TU, 5, false), (25, Kind.TU, 3, false)] = true := by
+  decide +kernel
+
+theorem r16_15_0 : boxSegOK I mdl 16 15 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_15_1 : boxSegOK I mdl 16 15 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_15_2 : boxSegOK I mdl 16 15 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r16_15_3 : boxSegOK I mdl 16 15 15
+    [(12, Kind.UU, 12, false), (25, Kind.UU, 7, false), (25, Kind.UU, 7, false), (25, Kind.TU, 8, false), (25, Kind.UU, 0, false)] = true := by
+  decide +kernel
+
+
+end Erdos883.MidCerts.I04801

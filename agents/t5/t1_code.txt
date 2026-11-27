@@ -1,0 +1,9 @@
+[code] P0=31 eta=0.1 eps=4.64e-06: defect boxes 609
+  ORIGINAL defect.py : worst min-LB 0.1429 at (np.float64(0.6), np.float64(0.6)); failing 0
+  WITH U-U pads      : worst min-LB -0.3800 at (np.float64(1.95), np.float64(0.0)); failing 41 [(np.float64(1.6), np.float64(0.0)), (np.float64(1.65), np.float64(0.0)), (np.float64(1.65), np.float64(0.05)), (np.float64(1.7), np.float64(0.0)), (np.float64(1.7), np.float64(0.05)), (np.float64(1.7), np.float64(0.1)), (np.float64(1.75), np.float64(0.0)), (np.float64(1.75), np.float64(0.05))]
+  split: kappa_lo<1 (t>=1 can be forced): boxes 209, worst min-LB 0.1429 at (0.6, 0.6), failing 0
+         kappa_lo>=1 (t=0 always feasible, pads not needed there): boxes 400, failing-with-pads 41, min kappa failing 1.6
+  boxes where only U-U (not T-U) option is available: 120
+  UU-only boxes: worst pad LB (np.float64(-0.8119174942704352), (np.float64(1.95), np.float64(0.0)))
+  HALL bulk boxes 12200: baseline worst margin 0.0624 at (np.float64(0.55), np.float64(0.0), np.float64(0.95)), failing 0
+  HALL with +2 pad demands on 6492 U-U-preferred boxes (weight 1/q each, q=n0/6): worst margin 0.0624 at (np.float64(0.55), np.float64(0.0), np.float64(0.95)), failing 0 []

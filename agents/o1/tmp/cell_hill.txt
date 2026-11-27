@@ -1,0 +1,1 @@
+hill-climb max X per family: {'T': -1.0, 'B': -2.0}

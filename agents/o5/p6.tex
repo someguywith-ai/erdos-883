@@ -1,0 +1,93 @@
+%===================================================================
+\appendix
+\section{How to reproduce}
+\label{app:repro}
+%===================================================================
+
+All paths are relative to \texttt{/home/user/erdos883}; each line that begins with \texttt{cd agents/} or \texttt{cd src} starts from that directory, and \texttt{cd ../x} lines continue from the line above.
+Python~3 with \texttt{numpy}, \texttt{sympy} and \texttt{mpmath} and a C compiler are assumed.
+Approximate run times are for one core of the sandbox.
+
+\subsection*{A.1 Arithmetic constants}
+
+\begin{verbatim}
+cd src && python3 crt_all.py                 # C = 799 (P0 = 31)
+cd agents/r6 && python3 crt_exact.py 31      # exact max over thresholds
+cd agents/t2b && python3 run.py 2000000      # interval Rankin, ~3.5 min
+cd agents/p1 && python3 w2tail.py            # W, W2 breakpoints, e* = 2048
+\end{verbatim}
+
+\subsection*{A.2 Triangle theorem}
+
+\begin{verbatim}
+cd agents/o5 && python3 window30.py          # Window Lemma mod 30, f(n+6),
+                                             # base cases s = 3..8
+cd agents/p3 && python3 triangle_check.py    # x <= 1e5, brute n <= 24
+cd agents/p3 && gcc -O2 -o tri_hs tri_hs.c && ./tri_hs 3 60
+\end{verbatim}
+
+\subsection*{A.3 Exhaustive search, \texorpdfstring{$n\le53$}{n<=53}}
+
+\begin{verbatim}
+cd agents/s4 && gcc -O3 -o hs hs.c && ./sweep.sh $(seq 12 53)   # S4
+cd agents/r7 && gcc -O3 -o kill2 kill2.c && ./kill2 53          # R7
+cd agents/t3 && gcc -O3 -o brute brute.c && ./brute 41 0 1      # n <= 41
+\end{verbatim}
+
+\subsection*{A.4 Finite criterion \texorpdfstring{$C(n)$}{C(n)}}
+
+\begin{verbatim}
+cd agents/p2 && gcc -O2 -march=native -o crit crit.c -lm
+TMW=64 ./crit E 6 3000            # mode E: every n, PASS lines
+TMW=64 ./crit P 3001 140316       # mode P: every n (several CPU-hours;
+                                  # production split: see out/*.txt)
+TMW=64 ./crit P 77 97             # mode P alone fails here (mode E passes)
+python3 validate.py 54 1500 1000 1 P   # sampled adversarial A
+# Q1's independent checker
+cd ../q1 && gcc -O2 -o q1chk q1chk.c -lm
+./q1chk E 6 300                   # pointwise, all (D,r,m), all j
+./crit P 50000 50000 1 | ./q1chk Pbox 50000     # box claims
+python3 q1exh.py 6 23             # every A, every m (exhaustive)
+sh run_misc.sh                    # further Pbox / Ppt checks
+\end{verbatim}
+
+\subsection*{A.5 Asymptotic certificate}
+
+\begin{verbatim}
+cd agents/p1
+python3 p1run.py 81578 400 --np 2 --out out/full_81578_M400.json
+                                  # all 12,180 boxes, exact; gap 5.0562
+python3 p1run.py 81577 400 --boxes crit300.json   # fails: -7.6938
+python3 p1bisect.py 400 16 0 81000 82558 crit300.json 400
+sh queue_refs.sh                  # plateau runs 187891, 1113959,
+                                  # 1616615, tail 7159295 (e*=2048)
+python3 s1_least.py 24062 24218   # small kappa: least n = 24,089
+cd ../o3
+python3 strip_o3.py boxes         # the 19 strip boxes
+python3 strip_o3.py ineq 81578    # strip inequality at n0
+python3 least_n.py 40000 82558    # least n = 46,440
+python3 z2_check.py               # Z2 inequalities at P7, 4e7, 1e9, 1e12
+cd ../q2
+python3 monostep.py 1000          # Uniform Lemma steps 1-2
+python3 run_plateau.py 0 1 2 3 4  # natural recompute, 5 plateaus
+\end{verbatim}
+
+\subsection*{A.6 Cross-checks not used in the proof}
+
+\begin{verbatim}
+cd agents/o4 && gcc -O2 -o mono mono_final.c -lm
+./mono 12 140316 1 0 out/F_rerun.txt      # O4 M-pipeline
+cd agents/q2 && python3 realA.py 31 120 200 1   # Q2 real-A test (finds
+                                          # the O4 defect flaw)
+cd agents/p3 && python3 u2_table.py 30000 # Theorem B' side condition
+\end{verbatim}
+
+\subsection*{A.7 Compiling this manuscript}
+
+\begin{verbatim}
+cd docs && latexmk -pdf manuscript.tex
+\end{verbatim}
+
+The section files used to build it are in \code{agents/o5/} (\code{p1.tex} to \code{p6.tex}); \code{docs/manuscript.tex} is their concatenation.
+
+\end{document}

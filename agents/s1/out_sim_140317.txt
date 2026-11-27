@@ -1,0 +1,1 @@
+n in [140317,140317] bridges=light instances=60 stats={'minslack': 18810, 'ok': 60} failures=[]

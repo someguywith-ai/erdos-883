@@ -1,0 +1,10 @@
+[lightT] P0=31 eta=0.1 eps=4.64e-06: defect boxes 609
+  WITH U-U pads      : worst min-LB -0.3800 at (np.float64(1.95), np.float64(0.0)); failing 41 [(np.float64(1.6), np.float64(0.0)), (np.float64(1.65), np.float64(0.0)), (np.float64(1.65), np.float64(0.05)), (np.float64(1.7), np.float64(0.0)), (np.float64(1.7), np.float64(0.05)), (np.float64(1.7), np.float64(0.1)), (np.float64(1.75), np.float64(0.0)), (np.float64(1.75), np.float64(0.05))]
+  split: kappa_lo<1 (t>=1 can be forced): boxes 209, worst min-LB 0.1429 at (0.6, 0.6), failing 0
+  HALL bulk boxes 12200: baseline worst margin -0.0598 at (np.float64(0.95), np.float64(0.0), np.float64(0.95)), failing 5
+  HALL with +2 pad demands on 6492 U-U-preferred boxes (weight 1/q each, q=n0/6): worst margin -0.0598 at (np.float64(0.95), np.float64(0.0), np.float64(0.95)), failing 5 [(np.float64(0.8), np.float64(0.0), np.float64(0.95)), (np.float64(0.85), np.float64(0.0), np.float64(0.95)), (np.float64(0.9), np.float64(0.0), np.float64(0.9)), (np.float64(0.9), np.float64(0.0), np.float64(0.95)), (np.float64(0.95), np.float64(0.0), np.float64(0.95))]
+[lightT] P0=43 eta=0.08 eps=1.5e-06: defect boxes 609
+  WITH U-U pads      : worst min-LB -0.3072 at (np.float64(1.95), np.float64(0.0)); failing 31 [(np.float64(1.65), np.float64(0.0)), (np.float64(1.7), np.float64(0.0)), (np.float64(1.7), np.float64(0.05)), (np.float64(1.75), np.float64(0.0)), (np.float64(1.75), np.float64(0.05)), (np.float64(1.75), np.float64(0.1)), (np.float64(1.8), np.float64(0.0)), (np.float64(1.8), np.float64(0.05))]
+  split: kappa_lo<1 (t>=1 can be forced): boxes 209, worst min-LB 0.1771 at (0.6, 0.6), failing 0
+  HALL bulk boxes 12200: baseline worst margin -0.0598 at (np.float64(0.95), np.float64(0.0), np.float64(0.95)), failing 3
+  HALL with +2 pad demands on 6552 U-U-preferred boxes (weight 1/q each, q=n0/6): worst margin -0.0598 at (np.float64(0.95), np.float64(0.0), np.float64(0.95)), failing 3 [(np.float64(0.9), np.float64(0.0), np.float64(0.9)), (np.float64(0.9), np.float64(0.0), np.float64(0.95)), (np.float64(0.95), np.float64(0.0), np.float64(0.95))]

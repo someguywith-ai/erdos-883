@@ -1,0 +1,778 @@
+LBTEST n=12 bad=0
+POINT n=12 configs=16 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=13 bad=0
+POINT n=13 configs=22 pointfails=3 mq_ok_but_m_fails=0
+LBTEST n=14 bad=0
+POINT n=14 configs=22 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=15 bad=0
+POINT n=15 configs=26 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=16 bad=0
+POINT n=16 configs=26 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=17 bad=0
+POINT n=17 configs=34 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=18 bad=0
+POINT n=18 configs=51 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=19 bad=0
+POINT n=19 configs=63 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=20 bad=0
+POINT n=20 configs=63 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=21 bad=0
+POINT n=21 configs=72 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=22 bad=0
+POINT n=22 configs=72 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=23 bad=0
+POINT n=23 configs=87 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=24 bad=0
+POINT n=24 configs=116 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=25 bad=0
+POINT n=25 configs=136 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=26 bad=0
+POINT n=26 configs=136 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=27 bad=0
+POINT n=27 configs=152 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=28 bad=0
+POINT n=28 configs=152 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=29 bad=0
+POINT n=29 configs=176 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=30 bad=0
+POINT n=30 configs=220 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=31 bad=0
+POINT n=31 configs=250 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=32 bad=0
+POINT n=32 configs=250 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=33 bad=0
+POINT n=33 configs=275 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=34 bad=0
+POINT n=34 configs=275 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=35 bad=0
+POINT n=35 configs=310 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=36 bad=0
+POINT n=36 configs=372 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=37 bad=0
+POINT n=37 configs=414 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=38 bad=0
+POINT n=38 configs=414 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=39 bad=0
+POINT n=39 configs=450 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=40 bad=0
+POINT n=40 configs=450 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=41 bad=0
+POINT n=41 configs=498 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=42 bad=0
+POINT n=42 configs=581 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=43 bad=0
+POINT n=43 configs=637 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=44 bad=0
+POINT n=44 configs=637 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=45 bad=0
+POINT n=45 configs=686 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=46 bad=0
+POINT n=46 configs=686 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=47 bad=0
+POINT n=47 configs=749 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=48 bad=0
+POINT n=48 configs=856 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=49 bad=0
+POINT n=49 configs=928 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=50 bad=0
+POINT n=50 configs=928 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=51 bad=0
+POINT n=51 configs=992 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=52 bad=0
+POINT n=52 configs=992 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=53 bad=0
+POINT n=53 configs=1072 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=54 bad=0
+POINT n=54 configs=1206 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=55 bad=0
+POINT n=55 configs=1296 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=56 bad=0
+POINT n=56 configs=1296 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=57 bad=0
+POINT n=57 configs=1377 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=58 bad=0
+POINT n=58 configs=1377 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=59 bad=0
+POINT n=59 configs=1476 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=60 bad=0
+POINT n=60 configs=1640 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=61 bad=0
+POINT n=61 configs=1750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=62 bad=0
+POINT n=62 configs=1750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=63 bad=0
+POINT n=63 configs=1850 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=64 bad=0
+POINT n=64 configs=1850 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=65 bad=0
+POINT n=65 configs=1970 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=66 bad=0
+POINT n=66 configs=2167 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=67 bad=0
+POINT n=67 configs=2299 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=68 bad=0
+POINT n=68 configs=2299 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=69 bad=0
+POINT n=69 configs=2420 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=70 bad=0
+POINT n=70 configs=2420 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=71 bad=0
+POINT n=71 configs=2563 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=72 bad=0
+POINT n=72 configs=2796 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=73 bad=0
+POINT n=73 configs=2952 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=74 bad=0
+POINT n=74 configs=2952 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=75 bad=0
+POINT n=75 configs=3096 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=76 bad=0
+POINT n=76 configs=3096 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=77 bad=0
+POINT n=77 configs=3264 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=78 bad=0
+POINT n=78 configs=3536 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=79 bad=0
+POINT n=79 configs=3718 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=80 bad=0
+POINT n=80 configs=3718 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=81 bad=0
+POINT n=81 configs=3887 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=82 bad=0
+POINT n=82 configs=3887 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=83 bad=0
+POINT n=83 configs=4082 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=84 bad=0
+POINT n=84 configs=4396 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=85 bad=0
+POINT n=85 configs=4606 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=86 bad=0
+POINT n=86 configs=4606 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=87 bad=0
+POINT n=87 configs=4802 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=88 bad=0
+POINT n=88 configs=4802 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=89 bad=0
+POINT n=89 configs=5026 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=90 bad=0
+POINT n=90 configs=5385 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=91 bad=0
+POINT n=91 configs=5625 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=92 bad=0
+POINT n=92 configs=5625 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=93 bad=0
+POINT n=93 configs=5850 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=94 bad=0
+POINT n=94 configs=5850 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=95 bad=0
+POINT n=95 configs=6105 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=96 bad=0
+POINT n=96 configs=6512 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=97 bad=0
+POINT n=97 configs=6784 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=98 bad=0
+POINT n=98 configs=6784 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=99 bad=0
+POINT n=99 configs=7040 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=100 bad=0
+POINT n=100 configs=7040 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=101 bad=0
+POINT n=101 configs=7328 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=102 bad=0
+POINT n=102 configs=7786 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=103 bad=0
+POINT n=103 configs=8092 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=104 bad=0
+POINT n=104 configs=8092 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=105 bad=0
+POINT n=105 configs=8381 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=106 bad=0
+POINT n=106 configs=8381 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=107 bad=0
+POINT n=107 configs=8704 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=108 bad=0
+POINT n=108 configs=9216 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=109 bad=0
+POINT n=109 configs=9558 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=110 bad=0
+POINT n=110 configs=9558 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=111 bad=0
+POINT n=111 configs=9882 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=112 bad=0
+POINT n=112 configs=9882 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=113 bad=0
+POINT n=113 configs=10242 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=114 bad=0
+POINT n=114 configs=10811 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=115 bad=0
+POINT n=115 configs=11191 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=116 bad=0
+POINT n=116 configs=11191 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=117 bad=0
+POINT n=117 configs=11552 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=118 bad=0
+POINT n=118 configs=11552 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=119 bad=0
+POINT n=119 configs=11951 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=120 bad=0
+POINT n=120 configs=12580 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=121 bad=0
+POINT n=121 configs=13000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=122 bad=0
+POINT n=122 configs=13000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=123 bad=0
+POINT n=123 configs=13400 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=124 bad=0
+POINT n=124 configs=13400 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=125 bad=0
+POINT n=125 configs=13840 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=126 bad=0
+POINT n=126 configs=14532 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=127 bad=0
+POINT n=127 configs=14994 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=128 bad=0
+POINT n=128 configs=14994 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=129 bad=0
+POINT n=129 configs=15435 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=130 bad=0
+POINT n=130 configs=15435 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=131 bad=0
+POINT n=131 configs=15918 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=132 bad=0
+POINT n=132 configs=16676 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=133 bad=0
+POINT n=133 configs=17182 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=134 bad=0
+POINT n=134 configs=17182 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=135 bad=0
+POINT n=135 configs=17666 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=136 bad=0
+POINT n=136 configs=17666 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=137 bad=0
+POINT n=137 configs=18194 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=138 bad=0
+POINT n=138 configs=19021 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=139 bad=0
+POINT n=139 configs=19573 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=140 bad=0
+POINT n=140 configs=19573 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=141 bad=0
+POINT n=141 configs=20102 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=142 bad=0
+POINT n=142 configs=20102 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=143 bad=0
+POINT n=143 configs=20677 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=144 bad=0
+POINT n=144 configs=21576 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=145 bad=0
+POINT n=145 configs=22176 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=146 bad=0
+POINT n=146 configs=22176 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=147 bad=0
+POINT n=147 configs=22752 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=148 bad=0
+POINT n=148 configs=22752 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=149 bad=0
+POINT n=149 configs=23376 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=150 bad=0
+POINT n=150 configs=24350 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=151 bad=0
+POINT n=151 configs=25000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=152 bad=0
+POINT n=152 configs=25000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=153 bad=0
+POINT n=153 configs=25625 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=154 bad=0
+POINT n=154 configs=25625 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=155 bad=0
+POINT n=155 configs=26300 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=156 bad=0
+POINT n=156 configs=27352 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=157 bad=0
+POINT n=157 configs=28054 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=158 bad=0
+POINT n=158 configs=28054 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=159 bad=0
+POINT n=159 configs=28730 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=160 bad=0
+POINT n=160 configs=28730 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=161 bad=0
+POINT n=161 configs=29458 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=162 bad=0
+POINT n=162 configs=30591 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=163 bad=0
+POINT n=163 configs=31347 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=164 bad=0
+POINT n=164 configs=31347 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=165 bad=0
+POINT n=165 configs=32076 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=166 bad=0
+POINT n=166 configs=32076 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=167 bad=0
+POINT n=167 configs=32859 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=168 bad=0
+POINT n=168 configs=34076 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=169 bad=0
+POINT n=169 configs=34888 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=170 bad=0
+POINT n=170 configs=34888 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=171 bad=0
+POINT n=171 configs=35672 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=172 bad=0
+POINT n=172 configs=35672 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=173 bad=0
+POINT n=173 configs=36512 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=174 bad=0
+POINT n=174 configs=37816 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=175 bad=0
+POINT n=175 configs=38686 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=176 bad=0
+POINT n=176 configs=38686 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=177 bad=0
+POINT n=177 configs=39527 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=178 bad=0
+POINT n=178 configs=39527 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=179 bad=0
+POINT n=179 configs=40426 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=180 bad=0
+POINT n=180 configs=41820 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=181 bad=0
+POINT n=181 configs=42750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=182 bad=0
+POINT n=182 configs=42750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=183 bad=0
+POINT n=183 configs=43650 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=184 bad=0
+POINT n=184 configs=43650 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=185 bad=0
+POINT n=185 configs=44610 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=186 bad=0
+POINT n=186 configs=46097 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=187 bad=0
+POINT n=187 configs=47089 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=188 bad=0
+POINT n=188 configs=47089 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=189 bad=0
+POINT n=189 configs=48050 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=190 bad=0
+POINT n=190 configs=48050 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=191 bad=0
+POINT n=191 configs=49073 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=192 bad=0
+POINT n=192 configs=50656 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=193 bad=0
+POINT n=193 configs=51712 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=194 bad=0
+POINT n=194 configs=51712 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=195 bad=0
+POINT n=195 configs=52736 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=196 bad=0
+POINT n=196 configs=52736 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=197 bad=0
+POINT n=197 configs=53824 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=198 bad=0
+POINT n=198 configs=55506 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=199 bad=0
+POINT n=199 configs=56628 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=200 bad=0
+POINT n=200 configs=56628 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=201 bad=0
+POINT n=201 configs=57717 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=202 bad=0
+POINT n=202 configs=57717 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=203 bad=0
+POINT n=203 configs=58872 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=204 bad=0
+POINT n=204 configs=60656 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=205 bad=0
+POINT n=205 configs=61846 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=206 bad=0
+POINT n=206 configs=61846 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=207 bad=0
+POINT n=207 configs=63002 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=208 bad=0
+POINT n=208 configs=63002 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=209 bad=0
+POINT n=209 configs=64226 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=210 bad=0
+POINT n=210 configs=66115 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=211 bad=0
+POINT n=211 configs=67375 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=212 bad=0
+POINT n=212 configs=67375 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=213 bad=0
+POINT n=213 configs=68600 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=214 bad=0
+POINT n=214 configs=68600 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=215 bad=0
+POINT n=215 configs=69895 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=216 bad=0
+POINT n=216 configs=71892 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=217 bad=0
+POINT n=217 configs=73224 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=218 bad=0
+POINT n=218 configs=73224 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=219 bad=0
+POINT n=219 configs=74520 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=220 bad=0
+POINT n=220 configs=74520 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=221 bad=0
+POINT n=221 configs=75888 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=222 bad=0
+POINT n=222 configs=77996 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=223 bad=0
+POINT n=223 configs=79402 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=224 bad=0
+POINT n=224 configs=79402 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=225 bad=0
+POINT n=225 configs=80771 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=226 bad=0
+POINT n=226 configs=80771 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=227 bad=0
+POINT n=227 configs=82214 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=228 bad=0
+POINT n=228 configs=84436 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=229 bad=0
+POINT n=229 configs=85918 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=230 bad=0
+POINT n=230 configs=85918 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=231 bad=0
+POINT n=231 configs=87362 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=232 bad=0
+POINT n=232 configs=87362 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=233 bad=0
+POINT n=233 configs=88882 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=234 bad=0
+POINT n=234 configs=91221 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=235 bad=0
+POINT n=235 configs=92781 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=236 bad=0
+POINT n=236 configs=92781 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=237 bad=0
+POINT n=237 configs=94302 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=238 bad=0
+POINT n=238 configs=94302 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=239 bad=0
+POINT n=239 configs=95901 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=240 bad=0
+POINT n=240 configs=98360 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=241 bad=0
+POINT n=241 configs=100000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=242 bad=0
+POINT n=242 configs=100000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=243 bad=0
+POINT n=243 configs=101600 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=244 bad=0
+POINT n=244 configs=101600 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=245 bad=0
+POINT n=245 configs=103280 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=246 bad=0
+POINT n=246 configs=105862 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=247 bad=0
+POINT n=247 configs=107584 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=248 bad=0
+POINT n=248 configs=107584 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=249 bad=0
+POINT n=249 configs=109265 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=250 bad=0
+POINT n=250 configs=109265 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=251 bad=0
+POINT n=251 configs=111028 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=252 bad=0
+POINT n=252 configs=113736 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=253 bad=0
+POINT n=253 configs=115542 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=254 bad=0
+POINT n=254 configs=115542 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=255 bad=0
+POINT n=255 configs=117306 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=256 bad=0
+POINT n=256 configs=117306 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=257 bad=0
+POINT n=257 configs=119154 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=258 bad=0
+POINT n=258 configs=121991 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=259 bad=0
+POINT n=259 configs=123883 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=260 bad=0
+POINT n=260 configs=123883 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=261 bad=0
+POINT n=261 configs=125732 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=262 bad=0
+POINT n=262 configs=125732 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=263 bad=0
+POINT n=263 configs=127667 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=264 bad=0
+POINT n=264 configs=130636 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=265 bad=0
+POINT n=265 configs=132616 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=266 bad=0
+POINT n=266 configs=132616 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=267 bad=0
+POINT n=267 configs=134552 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=268 bad=0
+POINT n=268 configs=134552 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=269 bad=0
+POINT n=269 configs=136576 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=270 bad=0
+POINT n=270 configs=139680 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=271 bad=0
+POINT n=271 configs=141750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=272 bad=0
+POINT n=272 configs=141750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=273 bad=0
+POINT n=273 configs=143775 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=274 bad=0
+POINT n=274 configs=143775 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=275 bad=0
+POINT n=275 configs=145890 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=276 bad=0
+POINT n=276 configs=149132 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=277 bad=0
+POINT n=277 configs=151294 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=278 bad=0
+POINT n=278 configs=151294 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=279 bad=0
+POINT n=279 configs=153410 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=280 bad=0
+POINT n=280 configs=153410 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=281 bad=0
+POINT n=281 configs=155618 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=282 bad=0
+POINT n=282 configs=159001 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=283 bad=0
+POINT n=283 configs=161257 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=284 bad=0
+POINT n=284 configs=161257 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=285 bad=0
+POINT n=285 configs=163466 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=286 bad=0
+POINT n=286 configs=163466 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=287 bad=0
+POINT n=287 configs=165769 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=288 bad=0
+POINT n=288 configs=169296 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=289 bad=0
+POINT n=289 configs=171648 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=290 bad=0
+POINT n=290 configs=171648 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=291 bad=0
+POINT n=291 configs=173952 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=292 bad=0
+POINT n=292 configs=173952 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=293 bad=0
+POINT n=293 configs=176352 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=294 bad=0
+POINT n=294 configs=180026 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=295 bad=0
+POINT n=295 configs=182476 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=296 bad=0
+POINT n=296 configs=182476 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=297 bad=0
+POINT n=297 configs=184877 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=298 bad=0
+POINT n=298 configs=184877 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=299 bad=0
+POINT n=299 configs=187376 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=300 bad=0
+POINT n=300 configs=191200 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=301 bad=0
+POINT n=301 configs=193750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=302 bad=0
+POINT n=302 configs=193750 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=303 bad=0
+POINT n=303 configs=196250 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=304 bad=0
+POINT n=304 configs=196250 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=305 bad=0
+POINT n=305 configs=198850 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=306 bad=0
+POINT n=306 configs=202827 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=307 bad=0
+POINT n=307 configs=205479 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=308 bad=0
+POINT n=308 configs=205479 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=309 bad=0
+POINT n=309 configs=208080 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=310 bad=0
+POINT n=310 configs=208080 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=311 bad=0
+POINT n=311 configs=210783 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=312 bad=0
+POINT n=312 configs=214916 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=313 bad=0
+POINT n=313 configs=217672 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=314 bad=0
+POINT n=314 configs=217672 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=315 bad=0
+POINT n=315 configs=220376 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=316 bad=0
+POINT n=316 configs=220376 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=317 bad=0
+POINT n=317 configs=223184 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=318 bad=0
+POINT n=318 configs=227476 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=319 bad=0
+POINT n=319 configs=230338 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=320 bad=0
+POINT n=320 configs=230338 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=321 bad=0
+POINT n=321 configs=233147 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=322 bad=0
+POINT n=322 configs=233147 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=323 bad=0
+POINT n=323 configs=236062 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=324 bad=0
+POINT n=324 configs=240516 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=325 bad=0
+POINT n=325 configs=243486 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=326 bad=0
+POINT n=326 configs=243486 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=327 bad=0
+POINT n=327 configs=246402 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=328 bad=0
+POINT n=328 configs=246402 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=329 bad=0
+POINT n=329 configs=249426 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=330 bad=0
+POINT n=330 configs=254045 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=331 bad=0
+POINT n=331 configs=257125 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=332 bad=0
+POINT n=332 configs=257125 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=333 bad=0
+POINT n=333 configs=260150 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=334 bad=0
+POINT n=334 configs=260150 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=335 bad=0
+POINT n=335 configs=263285 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=336 bad=0
+POINT n=336 configs=268072 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=337 bad=0
+POINT n=337 configs=271264 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=338 bad=0
+POINT n=338 configs=271264 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=339 bad=0
+POINT n=339 configs=274400 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=340 bad=0
+POINT n=340 configs=274400 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=341 bad=0
+POINT n=341 configs=277648 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=342 bad=0
+POINT n=342 configs=282606 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=343 bad=0
+POINT n=343 configs=285912 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=344 bad=0
+POINT n=344 configs=285912 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=345 bad=0
+POINT n=345 configs=289161 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=346 bad=0
+POINT n=346 configs=289161 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=347 bad=0
+POINT n=347 configs=292524 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=348 bad=0
+POINT n=348 configs=297656 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=349 bad=0
+POINT n=349 configs=301078 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=350 bad=0
+POINT n=350 configs=301078 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=351 bad=0
+POINT n=351 configs=304442 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=352 bad=0
+POINT n=352 configs=304442 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=353 bad=0
+POINT n=353 configs=307922 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=354 bad=0
+POINT n=354 configs=313231 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=355 bad=0
+POINT n=355 configs=316771 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=356 bad=0
+POINT n=356 configs=316771 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=357 bad=0
+POINT n=357 configs=320252 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=358 bad=0
+POINT n=358 configs=320252 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=359 bad=0
+POINT n=359 configs=323851 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=360 bad=0
+POINT n=360 configs=329340 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=361 bad=0
+POINT n=361 configs=333000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=362 bad=0
+POINT n=362 configs=333000 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=363 bad=0
+POINT n=363 configs=336600 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=364 bad=0
+POINT n=364 configs=336600 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=365 bad=0
+POINT n=365 configs=340320 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=366 bad=0
+POINT n=366 configs=345992 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=367 bad=0
+POINT n=367 configs=349774 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=368 bad=0
+POINT n=368 configs=349774 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=369 bad=0
+POINT n=369 configs=353495 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=370 bad=0
+POINT n=370 configs=353495 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=371 bad=0
+POINT n=371 configs=357338 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=372 bad=0
+POINT n=372 configs=363196 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=373 bad=0
+POINT n=373 configs=367102 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=374 bad=0
+POINT n=374 configs=367102 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=375 bad=0
+POINT n=375 configs=370946 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=376 bad=0
+POINT n=376 configs=370946 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=377 bad=0
+POINT n=377 configs=374914 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=378 bad=0
+POINT n=378 configs=380961 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=379 bad=0
+POINT n=379 configs=384993 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=380 bad=0
+POINT n=380 configs=384993 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=381 bad=0
+POINT n=381 configs=388962 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=382 bad=0
+POINT n=382 configs=388962 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=383 bad=0
+POINT n=383 configs=393057 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=384 bad=0
+POINT n=384 configs=399296 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=385 bad=0
+POINT n=385 configs=403456 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=386 bad=0
+POINT n=386 configs=403456 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=387 bad=0
+POINT n=387 configs=407552 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=388 bad=0
+POINT n=388 configs=407552 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=389 bad=0
+POINT n=389 configs=411776 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=390 bad=0
+POINT n=390 configs=418210 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=391 bad=0
+POINT n=391 configs=422500 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=392 bad=0
+POINT n=392 configs=422500 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=393 bad=0
+POINT n=393 configs=426725 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=394 bad=0
+POINT n=394 configs=426725 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=395 bad=0
+POINT n=395 configs=431080 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=396 bad=0
+POINT n=396 configs=437712 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=397 bad=0
+POINT n=397 configs=442134 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=398 bad=0
+POINT n=398 configs=442134 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=399 bad=0
+POINT n=399 configs=446490 pointfails=0 mq_ok_but_m_fails=0
+LBTEST n=400 bad=0
+POINT n=400 configs=446490 pointfails=0 mq_ok_but_m_fails=0

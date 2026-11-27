@@ -1,0 +1,15 @@
+W2>= 1 first at n=               5   W>= 1 first at n=                     5
+W2>= 2 first at n=               7   W>= 2 first at n=                    35
+W2>= 3 first at n=              35   W>= 3 first at n=                   385
+W2>= 4 first at n=              77   W>= 4 first at n=                 5,005
+W2>= 5 first at n=             385   W>= 5 first at n=                85,085
+W2>= 6 first at n=           1,309   W>= 6 first at n=             1,616,615
+W2>= 7 first at n=           6,545   W>= 7 first at n=            37,182,145
+W2>= 8 first at n=          33,649   W>= 8 first at n=         1,078,282,205
+W2>= 9 first at n=         187,891   W>= 9 first at n=        33,426,748,355
+W2>=10 first at n=       1,113,959   W>=10 first at n=     1,236,789,689,135
+W2>=11 first at n=       7,159,295   W>=11 first at n=    50,708,377,254,535
+W2>=12 first at n=      46,750,697   W>=12 first at n= 2,180,460,221,945,005
+W2>=13 first at n=     320,489,005   W>=13 first at n=102,481,630,431,415,235
+W2>=14 first at n=   2,330,704,103   W>=14 first at n=5,431,526,412,865,007,455
+W2>=15 first at n=  17,906,235,655   W>=15 first at n=320,460,058,359,035,439,845

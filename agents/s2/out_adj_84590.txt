@@ -1,0 +1,4 @@
+n=84590 q=14098.3 need=0.019328  (flat allowance 0.01 replaced by exact cell-lemma allowance)
+ explicit: worst adjusted margin 0.023588 at ['3/5', '0', '19/20']; boxes below need 0; max RUNS 14
+ bulk    : worst adjusted margin 0.025605 at ['3/5', '0', '19/20']; boxes below need 0; max RUNS 14
+ sample fails: [] []

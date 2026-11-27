@@ -1,0 +1,8 @@
+n 95001 need 0.06571851912085136 = 416221669/6333400000
+[EXACT n=95001 cU=533 cT=799 eps=61/10000000] explicit worst margin 1299380867/42205777600 = 0.03078680 at ['3/5', '0', '19/20']; bulk worst 297/9800 = 0.03030612 at ['7/10', '0', '19/20']; strip worst 0.292012 at k=43/200; boxes without option: explicit 0 bulk 0
+level0 (H=1/20): boxes 12161 failing 9 worst passing 0.06870588235294117
+[EXACT n=95001 cU=533 cT=799 eps=61/10000000] explicit worst margin 258953729/4813384000 = 0.05379868 at ['5/8', '0', '39/40']; bulk worst 8187/152000 = 0.05386184 at ['5/8', '0', '39/40']; strip wors
+level 1 (H=1/40): boxes 72 failing 3 worst passing 0.07257993487533926
+[EXACT n=95001 cU=533 cT=799 eps=61/10000000] explicit worst margin 1068258273/14186816000 = 0.07529937 at ['23/40', '0', '79/80']; bulk worst 1033/14000 = 0.07378571 at ['23/40', '0', '79/80']; strip
+level 2 (H=1/80): boxes 24 failing 0 worst passing 0.07378571428571429
+RESULT n=95001: unresolved boxes 0, leaves 12245, worst leaf margin 146/2125 = 0.06870588, need 0.06571852 -> ALL EXACT OK

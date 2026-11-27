@@ -1,0 +1,491 @@
+chunk 601-700 start Sun Nov 22 19:39:58 UTC 2026
+605 OK 191s
+restart 606-700 Sun Nov 22 19:49:14 UTC 2026
+CnCerts 606 OK 36s
+CnCerts 611 OK 89s
+CnCerts 612 OK 37s
+CnCerts 618 OK 41s
+CnCerts 623 OK 96s
+CnCerts 624 OK 40s
+CnCerts 625 OK 110s
+CnCerts 629 OK 98s
+chunk 601-700 done Sun Nov 22 19:58:21 UTC 2026
+start CnCerts2 630-700 Sun Nov 22 19:58:49 UTC 2026
+CnCerts2 630 OK 20s
+CnCerts2 635 OK 45s
+CnCerts2 636 OK 23s
+CnCerts2 637 OK 51s
+CnCerts2 642 OK 22s
+CnCerts2 648 OK 23s
+CnCerts2 649 FAIL 29s
+warning: Erdos883/CnCheck.lean:379:15: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true_eq, pT] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Erdos883/CnCheck.lean:379:33: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true, pT] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [1988/1989] Building Erdos883.CnCerts2.N0649 (26s)
+trace: .> LEAN_PATH=/home/user/erdos883/lean/.lake/packages/Cli/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/batteries/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/Qq/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/aesop/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/plausible/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/user/erdos883/lean/.lake/build/lib/lean /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N0649.lean -o /home/user/erdos883/lean/.lake/build/lib/lean/Erdos883/CnCerts2/N0649.olean -i /home/user/erdos883/lean/.lake/build/lib/lean/Erdos883/CnCerts2/N0649.ilean -c /home/user/erdos883/lean/.lake/build/ir/Erdos883/CnCerts2/N0649.c --setup /home/user/erdos883/lean/.lake/build/ir/Erdos883/CnCerts2/N0649.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- Erdos883.CnCerts2.N0649
+error: build failed
+CnCerts2 654 OK 26s
+CnCerts2 655 OK 52s
+CnCerts2 660 OK 21s
+CnCerts2 665 OK 51s
+CnCerts2 666 OK 23s
+CnCerts2 667 OK 54s
+CnCerts2 671 OK 33s
+CnCerts2 672 OK 20s
+CnCerts2 678 OK 19s
+CnCerts2 679 OK 41s
+CnCerts2 684 OK 21s
+CnCerts2 685 OK 39s
+CnCerts2 689 OK 35s
+CnCerts2 690 OK 19s
+CnCerts2 695 OK 36s
+CnCerts2 696 OK 21s
+CnCerts2 697 OK 41s
+chunk CnCerts2 630-700 done Sun Nov 22 20:11:34 UTC 2026
+chunk 649-649 start Sun Nov 22 20:11:39 UTC 2026
+CnCerts2 649 OK 49s
+chunk 649-649 certs done Sun Nov 22 20:12:28 UTC 2026
+CnMain 700 OK 6s Sun Nov 22 20:12:34 UTC 2026
+chunk 701-800 start Sun Nov 22 20:12:34 UTC 2026
+CnCerts2 702 OK 21s
+CnCerts2 703 OK 41s
+CnCerts2 707 OK 38s
+CnCerts2 708 OK 23s
+CnCerts2 713 OK 38s
+CnCerts2 714 OK 23s
+CnCerts2 715 OK 45s
+CnCerts2 720 OK 22s
+CnCerts2 721 OK 45s
+CnCerts2 725 OK 40s
+CnCerts2 726 OK 23s
+CnCerts2 731 OK 41s
+CnCerts2 732 OK 22s
+CnCerts2 737 OK 41s
+CnCerts2 738 OK 23s
+CnCerts2 744 OK 24s
+CnCerts2 745 OK 49s
+CnCerts2 749 OK 31s
+CnCerts2 750 OK 11s
+CnCerts2 755 OK 30s
+CnCerts2 756 OK 12s
+CnCerts2 762 OK 11s
+CnCerts2 763 OK 40s
+CnCerts2 767 OK 35s
+CnCerts2 768 OK 13s
+CnCerts2 774 OK 12s
+CnCerts2 775 OK 41s
+CnCerts2 779 OK 37s
+CnCerts2 780 OK 12s
+CnCerts2 781 OK 39s
+CnCerts2 785 OK 34s
+CnCerts2 786 OK 13s
+CnCerts2 791 OK 37s
+CnCerts2 792 OK 11s
+CnCerts2 793 OK 40s
+CnCerts2 798 OK 12s
+CnCerts2 799 OK 44s
+chunk 701-800 certs done Sun Nov 22 20:30:28 UTC 2026
+CnMain 800 OK 8s Sun Nov 22 20:30:36 UTC 2026
+chunk 801-900 start Sun Nov 22 20:30:39 UTC 2026
+CnCerts2 803 OK 36s
+CnCerts2 804 OK 13s
+CnCerts2 805 OK 42s
+CnCerts2 810 OK 12s
+CnCerts2 815 OK 37s
+CnCerts2 816 OK 12s
+CnCerts2 817 OK 45s
+CnCerts2 822 OK 16s
+CnCerts2 828 OK 14s
+CnCerts2 833 OK 39s
+CnCerts2 834 OK 11s
+CnCerts2 835 OK 41s
+CnCerts2 840 OK 11s
+CnCerts2 841 OK 41s
+CnCerts2 845 OK 37s
+CnCerts2 846 OK 12s
+CnCerts2 847 OK 47s
+CnCerts2 851 OK 41s
+CnCerts2 852 OK 12s
+CnCerts2 858 OK 12s
+CnCerts2 864 OK 12s
+CnCerts2 865 OK 51s
+CnCerts2 869 OK 47s
+CnCerts2 870 OK 11s
+CnCerts2 871 OK 47s
+CnCerts2 875 OK 41s
+CnCerts2 876 OK 12s
+CnCerts2 882 OK 13s
+CnCerts2 888 OK 12s
+CnCerts2 889 OK 55s
+CnCerts2 893 OK 46s
+CnCerts2 894 OK 12s
+CnCerts2 895 OK 50s
+CnCerts2 899 OK 43s
+CnCerts2 900 OK 12s
+chunk 801-900 start Sun Nov 22 20:47:14 UTC 2026
+CnCerts2 803 OK 1s
+CnCerts2 804 OK 1s
+CnCerts2 805 OK 1s
+CnCerts2 810 OK 1s
+CnCerts2 815 OK 1s
+CnCerts2 816 OK 1s
+CnCerts2 817 OK 1s
+CnCerts2 822 OK 13s
+CnCerts2 828 OK 1s
+CnCerts2 833 OK 1s
+CnCerts2 834 OK 1s
+CnCerts2 835 OK 1s
+CnCerts2 840 OK 1s
+CnCerts2 841 OK 1s
+CnCerts2 845 OK 1s
+CnCerts2 846 OK 1s
+CnCerts2 847 OK 1s
+CnCerts2 851 OK 1s
+CnCerts2 852 OK 1s
+CnCerts2 858 OK 1s
+CnCerts2 864 OK 1s
+CnCerts2 865 OK 1s
+CnCerts2 869 OK 1s
+CnCerts2 870 OK 1s
+CnCerts2 871 OK 1s
+CnCerts2 875 OK 2s
+CnCerts2 876 OK 1s
+CnCerts2 882 OK 1s
+CnCerts2 888 OK 1s
+CnCerts2 889 OK 1s
+CnCerts2 893 OK 2s
+CnCerts2 894 OK 1s
+CnCerts2 895 OK 1s
+CnCerts2 899 OK 1s
+CnCerts2 900 OK 1s
+chunk 801-900 certs done Sun Nov 22 20:48:03 UTC 2026
+CnMain 900 OK 8s Sun Nov 22 20:48:12 UTC 2026
+chunk 901-1000 start Sun Nov 22 20:48:16 UTC 2026
+chunk 901-1000 start Sun Nov 22 20:48:17 UTC 2026
+CnCerts2 901 OK 67s
+CnCerts2 905 OK 38s
+CnCerts2 906 OK 11s
+CnCerts2 912 OK 11s
+CnCerts2 913 OK 41s
+CnCerts2 917 OK 40s
+CnCerts2 918 OK 13s
+CnCerts2 923 OK 47s
+CnCerts2 924 OK 11s
+CnCerts2 925 OK 43s
+CnCerts2 930 OK 12s
+CnCerts2 931 OK 53s
+CnCerts2 935 OK 41s
+CnCerts2 936 OK 10s
+gen 1001 FAIL
+CnCerts2 942 OK 18s
+CnCerts2 943 OK 48s
+CnCerts2 948 OK 12s
+CnCerts2 949 OK 45s
+CnCerts2 954 OK 11s
+CnCerts2 955 OK 45s
+CnCerts2 959 OK 42s
+CnCerts2 960 OK 11s
+CnCerts2 961 OK 49s
+CnCerts2 965 OK 45s
+CnCerts2 966 OK 11s
+CnCerts2 972 OK 12s
+CnCerts2 973 OK 47s
+CnCerts2 978 OK 12s
+CnCerts2 979 OK 51s
+CnCerts2 984 OK 12s
+CnCerts2 985 OK 51s
+CnCerts2 989 OK 45s
+CnCerts2 990 OK 12s
+CnCerts2 995 OK 47s
+CnCerts2 996 OK 13s
+chunk 901-1000 certs done Sun Nov 22 21:06:14 UTC 2026
+CnMain 1000 OK 9s Sun Nov 22 21:06:23 UTC 2026
+chunk 1001-1100 start Sun Nov 22 21:14:53 UTC 2026
+CnCerts2 1001 OK 44s
+CnCerts2 1002 OK 13s
+CnCerts2 1003 OK 49s
+CnCerts2 1007 OK 47s
+CnCerts2 1008 OK 14s
+CnCerts2 1014 OK 14s
+CnCerts2 1015 OK 56s
+CnCerts2 1020 OK 14s
+CnCerts2 1025 OK 54s
+CnCerts2 1026 OK 14s
+CnCerts2 1027 OK 55s
+CnCerts2 1032 OK 13s
+CnCerts2 1037 OK 47s
+CnCerts2 1038 OK 13s
+CnCerts2 1043 OK 50s
+CnCerts2 1044 OK 13s
+CnCerts2 1045 OK 61s
+CnCerts2 1050 OK 15s
+CnCerts2 1055 OK 51s
+CnCerts2 1056 OK 13s
+CnCerts2 1057 OK 55s
+CnCerts2 1062 OK 13s
+CnCerts2 1067 OK 50s
+CnCerts2 1068 OK 13s
+CnCerts2 1073 OK 53s
+CnCerts2 1074 OK 13s
+CnCerts2 1075 OK 58s
+CnCerts2 1079 OK 52s
+CnCerts2 1080 OK 12s
+CnCerts2 1081 OK 57s
+CnCerts2 1085 OK 48s
+CnCerts2 1086 OK 13s
+CnCerts2 1092 OK 14s
+CnCerts2 1098 OK 13s
+CnCerts2 1099 OK 63s
+chunk 1001-1100 certs done Sun Nov 22 21:34:30 UTC 2026
+CnMain 1100 OK 12s Sun Nov 22 21:34:42 UTC 2026
+chunk 1101-1200 start Sun Nov 22 21:34:42 UTC 2026
+CnCerts2 1104 OK 15s
+CnCerts2 1105 OK 65s
+CnCerts2 1110 OK 13s
+CnCerts2 1111 OK 68s
+CnCerts2 1115 OK 56s
+CnCerts2 1116 OK 15s
+CnCerts2 1121 OK 57s
+CnCerts2 1122 OK 14s
+CnCerts2 1127 OK 57s
+CnCerts2 1128 OK 14s
+CnCerts2 1133 OK 58s
+CnCerts2 1134 OK 14s
+CnCerts2 1135 OK 69s
+CnCerts2 1139 OK 59s
+CnCerts2 1140 OK 16s
+CnCerts2 1141 OK 68s
+CnCerts2 1145 OK 62s
+CnCerts2 1146 OK 16s
+CnCerts2 1147 OK 74s
+CnCerts2 1152 OK 17s
+CnCerts2 1157 OK 63s
+CnCerts2 1158 OK 15s
+CnCerts2 1159 OK 70s
+CnCerts2 1164 OK 16s
+CnCerts2 1165 OK 73s
+CnCerts2 1169 OK 60s
+CnCerts2 1170 OK 15s
+CnCerts2 1175 OK 58s
+CnCerts2 1176 OK 14s
+CnCerts2 1177 OK 66s
+CnCerts2 1182 OK 15s
+CnCerts2 1183 OK 67s
+CnCerts2 1188 OK 15s
+CnCerts2 1189 OK 68s
+CnCerts2 1194 OK 16s
+CnCerts2 1195 OK 75s
+CnCerts2 1199 OK 67s
+CnCerts2 1200 OK 16s
+chunk 1101-1200 certs done Sun Nov 22 22:01:38 UTC 2026
+CnMain 1200 OK 12s Sun Nov 22 22:01:50 UTC 2026
+chunk 1201-1300 start Sun Nov 22 22:01:50 UTC 2026
+CnCerts2 1205 OK 64s
+CnCerts2 1206 OK 16s
+CnCerts2 1207 OK 73s
+CnCerts2 1211 OK 69s
+CnCerts2 1212 OK 17s
+CnCerts2 1218 OK 16s
+CnCerts2 1219 OK 81s
+CnCerts2 1224 OK 17s
+CnCerts2 1225 OK 75s
+CnCerts2 1230 OK 19s
+CnCerts2 1235 OK 73s
+CnCerts2 1236 OK 18s
+CnCerts2 1241 OK 72s
+CnCerts2 1242 OK 18s
+CnCerts2 1243 OK 84s
+CnCerts2 1247 OK 71s
+CnCerts2 1248 OK 18s
+CnCerts2 1253 OK 71s
+CnCerts2 1254 OK 16s
+CnCerts2 1255 OK 78s
+CnCerts2 1260 OK 15s
+CnCerts2 1261 OK 77s
+CnCerts2 1265 OK 71s
+CnCerts2 1266 OK 16s
+CnCerts2 1267 OK 83s
+CnCerts2 1271 OK 74s
+CnCerts2 1272 OK 18s
+CnCerts2 1273 OK 83s
+CnCerts2 1278 OK 18s
+CnCerts2 1284 OK 18s
+CnCerts2 1285 OK 82s
+CnCerts2 1290 OK 18s
+CnCerts2 1295 OK 74s
+CnCerts2 1296 OK 18s
+chunk 1201-1300 certs done Sun Nov 22 22:29:01 UTC 2026
+CnMain 1300 OK 14s Sun Nov 22 22:29:15 UTC 2026
+chunk 1301-1400 start Sun Nov 22 22:29:15 UTC 2026
+CnCerts2 1302 OK 18s
+CnCerts2 1308 OK 20s
+CnCerts2 1309 OK 88s
+CnCerts2 1313 OK 80s
+CnCerts2 1314 OK 19s
+CnCerts2 1315 OK 88s
+CnCerts2 1320 OK 18s
+CnCerts2 1325 OK 76s
+CnCerts2 1326 OK 18s
+CnCerts2 1331 OK 78s
+CnCerts2 1332 OK 19s
+CnCerts2 1333 OK 89s
+CnCerts2 1337 OK 78s
+CnCerts2 1338 OK 19s
+CnCerts2 1339 OK 93s
+CnCerts2 1343 OK 73s
+CnCerts2 1344 OK 18s
+CnCerts2 1345 OK 93s
+CnCerts2 1349 OK 81s
+CnCerts2 1350 OK 18s
+CnCerts2 1351 OK 96s
+CnCerts2 1355 OK 85s
+CnCerts2 1356 OK 20s
+CnCerts2 1357 OK 93s
+CnCerts2 1362 OK 20s
+CnCerts2 1363 OK 98s
+CnCerts2 1368 OK 21s
+CnCerts2 1369 OK 101s
+CnCerts2 1374 OK 20s
+CnCerts2 1375 OK 97s
+CnCerts2 1379 OK 82s
+CnCerts2 1380 OK 18s
+CnCerts2 1385 OK 82s
+CnCerts2 1386 OK 19s
+CnCerts2 1387 OK 99s
+CnCerts2 1391 OK 85s
+CnCerts2 1392 OK 20s
+CnCerts2 1393 OK 98s
+CnCerts2 1397 OK 91s
+CnCerts2 1398 OK 20s
+chunk 1301-1400 certs done Sun Nov 22 23:08:24 UTC 2026
+CnMain 1400 OK 16s Sun Nov 22 23:08:40 UTC 2026
+chunk 1401-1500 start Sun Nov 22 23:08:40 UTC 2026
+CnCerts2 1403 OK 91s
+CnCerts2 1404 OK 20s
+CnCerts2 1405 OK 98s
+CnCerts2 1410 OK 20s
+CnCerts2 1411 OK 93s
+CnCerts2 1415 OK 81s
+CnCerts2 1416 OK 20s
+CnCerts2 1417 OK 95s
+CnCerts2 1421 OK 84s
+CnCerts2 1422 OK 19s
+CnCerts2 1428 OK 20s
+CnCerts2 1434 OK 19s
+CnCerts2 1435 OK 95s
+CnCerts2 1440 OK 20s
+CnCerts2 1441 OK 99s
+CnCerts2 1445 OK 87s
+CnCerts2 1446 OK 21s
+CnCerts2 1452 OK 20s
+CnCerts2 1457 OK 89s
+CnCerts2 1458 OK 19s
+CnCerts2 1463 OK 87s
+CnCerts2 1464 OK 20s
+CnCerts2 1465 OK 94s
+CnCerts2 1469 OK 83s
+CnCerts2 1470 OK 20s
+CnCerts2 1475 OK 89s
+CnCerts2 1476 OK 20s
+CnCerts2 1477 OK 96s
+CnCerts2 1482 OK 20s
+CnCerts2 1488 OK 20s
+CnCerts2 1494 OK 21s
+CnCerts2 1495 OK 100s
+CnCerts2 1500 OK 20s
+chunk 1401-1500 certs done Sun Nov 22 23:38:40 UTC 2026
+CnMain 1500 OK 14s Sun Nov 22 23:38:54 UTC 2026
+chunk 1501-1600 start Sun Nov 22 23:38:54 UTC 2026
+CnCerts2 1501 OK 100s
+CnCerts2 1505 OK 91s
+CnCerts2 1506 OK 20s
+CnCerts2 1507 OK 106s
+CnCerts2 1512 OK 21s
+CnCerts2 1513 OK 109s
+CnCerts2 1517 OK 91s
+CnCerts2 1518 OK 22s
+CnCerts2 1519 OK 112s
+CnCerts2 1524 OK 21s
+CnCerts2 1525 OK 109s
+CnCerts2 1529 OK 95s
+CnCerts2 1530 OK 21s
+CnCerts2 1535 OK 91s
+CnCerts2 1536 OK 20s
+CnCerts2 1537 OK 102s
+CnCerts2 1541 OK 88s
+CnCerts2 1542 OK 21s
+CnCerts2 1547 OK 91s
+CnCerts2 1548 OK 21s
+CnCerts2 1554 OK 21s
+CnCerts2 1555 OK 111s
+CnCerts2 1560 OK 21s
+CnCerts2 1561 OK 113s
+CnCerts2 1565 OK 105s
+CnCerts2 1566 OK 24s
+CnCerts2 1572 OK 23s
+CnCerts2 1573 OK 123s
+CnCerts2 1577 OK 99s
+CnCerts2 1578 OK 22s
+CnCerts2 1584 OK 21s
+CnCerts2 1585 OK 117s
+CnCerts2 1589 OK 103s
+CnCerts2 1590 OK 25s
+CnCerts2 1591 OK 118s
+CnCerts2 1595 OK 101s
+CnCerts2 1596 OK 22s
+chunk 1501-1600 certs done Mon Nov 23 00:20:55 UTC 2026
+CnMain 1600 OK 15s Mon Nov 23 00:21:11 UTC 2026
+chunk 1601-1700 start Mon Nov 23 00:21:11 UTC 2026
+CnCerts2 1602 OK 24s
+CnCerts2 1603 OK 124s
+CnCerts2 1608 OK 23s
+CnCerts2 1614 OK 23s
+CnCerts2 1615 OK 122s
+CnCerts2 1620 OK 23s
+CnCerts2 1625 OK 103s
+CnCerts2 1626 OK 24s
+CnCerts2 1631 OK 110s
+CnCerts2 1632 OK 23s
+CnCerts2 1633 OK 128s
+CnCerts2 1638 OK 23s
+CnCerts2 1639 OK 132s
+CnCerts2 1643 OK 114s
+CnCerts2 1644 OK 25s
+CnCerts2 1645 OK 132s
+CnCerts2 1649 OK 110s
+CnCerts2 1650 OK 24s
+CnCerts2 1651 OK 130s
+CnCerts2 1655 OK 118s
+CnCerts2 1656 OK 26s
+CnCerts2 1661 OK 118s
+CnCerts2 1662 OK 24s
+CnCerts2 1668 OK 25s
+CnCerts2 1673 OK 116s
+CnCerts2 1674 OK 24s
+CnCerts2 1675 OK 133s
+CnCerts2 1679 OK 117s
+CnCerts2 1680 OK 25s
+CnCerts2 1681 OK 142s
+CnCerts2 1685 OK 123s
+CnCerts2 1686 OK 25s
+CnCerts2 1687 OK 140s
+CnCerts2 1691 OK 118s
+CnCerts2 1692 OK 24s
+CnCerts2 1698 OK 27s
+chunk 1601-1700 certs done Mon Nov 23 01:06:53 UTC 2026
+CnMain 1700 OK 19s Mon Nov 23 01:07:12 UTC 2026
+STOP before 1701

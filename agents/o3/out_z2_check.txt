@@ -1,0 +1,63 @@
+
+=== n = 3.71821e+07  q = 6.19702e+06  W = 7  W2 = 11  e = 2048
+  delta_0 (Rankin floor for every rho in L) = 0.467615;  actual min rho over x<=n = rho(P_W) = 0.490765
+  (T*) ratio 1.9997 q delta0^2 / e = 1323  (need >= 1)   e/q = 0.00033 (need <= 0.1)
+  c(1/2) <= 2 eps2 n = 107.92;  |Theta| <= 24 eps2 q = 215.85;  when a Z2 vertex is kept: D < c(1/2)
+  Prop 2.4: min_s [ell(s)-24 q B(s,70)]/(q s^2) over 4001 log-grid pts = 1.998468 at s=0.5000 (analytic bound: 2-144beta-e/(q d0^2) = 1.998278)
+  ell'(s)/(q s) >= 4-3360 beta = 3.995094 > 0
+  ell(1/2) - 24 eps2 q = 3.096e+06 >= 0
+  S7: min over rho* of (#coprime T in T_A')/(q rho*) >= 0.999634 (rho*=0.5000, count >= 3.097e+06)
+  bulk defect partner (x=1/2 option, after <= c(1/2) discards): q*34/q0 - 2^W - 2 - c(1/2) = 15074.9 > 0
+  bulk combination: (tau - 24 eps2) q - 1 = 0.04606 >= 0
+  extras: 0.2q - e - (c(1/2)+1) - 24 eps2 q = 1.23703e+06 > 0
+  S1 (S1'): (26/55 - 1/200 - 1/10 - 3.5e-5) q - 518 - 4^W = 2.2617e+06 > 0
+  strip (3.1a): (M_s(q0) - 1/20 - 1/100 - tau) q - 906 - e - 13 = 1.39294e+06 > 0
+
+=== n = 4e+07  q = 6.66667e+06  W = 7  W2 = 11  e = 2048
+  delta_0 (Rankin floor for every rho in L) = 0.467127;  actual min rho over x<=n = rho(P_W) = 0.490765
+  (T*) ratio 1.9997 q delta0^2 / e = 1420  (need >= 1)   e/q = 0.000307 (need <= 0.1)
+  c(1/2) <= 2 eps2 n = 116.10;  |Theta| <= 24 eps2 q = 232.21;  when a Z2 vertex is kept: D < c(1/2)
+  Prop 2.4: min_s [ell(s)-24 q B(s,70)]/(q s^2) over 4001 log-grid pts = 1.998561 at s=0.5000 (analytic bound: 2-144beta-e/(q d0^2) = 1.998382)
+  ell'(s)/(q s) >= 4-3360 beta = 3.995094 > 0
+  ell(1/2) - 24 eps2 q = 3.331e+06 >= 0
+  S7: min over rho* of (#coprime T in T_A')/(q rho*) >= 0.999658 (rho*=0.5000, count >= 3.332e+06)
+  bulk defect partner (x=1/2 option, after <= c(1/2) discards): q*34/q0 - 2^W - 2 - c(1/2) = 16227.2 > 0
+  bulk combination: (tau - 24 eps2) q - 1 = 0.1253 >= 0
+  extras: 0.2q - e - (c(1/2)+1) - 24 eps2 q = 1.33094e+06 > 0
+  S1 (S1'): (26/55 - 1/200 - 1/10 - 3.5e-5) q - 518 - 4^W = 2.43438e+06 > 0
+  strip (3.1a): (M_s(q0) - 1/20 - 1/100 - tau) q - 906 - e - 13 = 1.49873e+06 > 0
+
+=== n = 1e+09  q = 1.66667e+08  W = 7  W2 = 13  e = 8192
+  delta_0 (Rankin floor for every rho in L) = 0.446133;  actual min rho over x<=n = rho(P_W) = 0.490765
+  (T*) ratio 1.9997 q delta0^2 / e = 8098  (need >= 1)   e/q = 4.92e-05 (need <= 0.1)
+  c(1/2) <= 2 eps2 n = 2902.60;  |Theta| <= 24 eps2 q = 5805.20;  when a Z2 vertex is kept: D < c(1/2)
+  Prop 2.4: min_s [ell(s)-24 q B(s,70)]/(q s^2) over 4001 log-grid pts = 1.999593 at s=0.5000 (analytic bound: 2-144beta-e/(q d0^2) = 1.999543)
+  ell'(s)/(q s) >= 4-3360 beta = 3.995094 > 0
+  ell(1/2) - 24 eps2 q = 8.332e+07 >= 0
+  S7: min over rho* of (#coprime T in T_A')/(q rho*) >= 0.999916 (rho*=0.5000, count >= 8.333e+07)
+  bulk defect partner (x=1/2 option, after <= c(1/2) discards): q*34/q0 - 2^W - 2 - c(1/2) = 408799 > 0
+  bulk combination: (tau - 24 eps2) q - 1 = 27.13 >= 0
+  extras: 0.2q - e - (c(1/2)+1) - 24 eps2 q = 3.33164e+07 > 0
+  S1 (S1'): (26/55 - 1/200 - 1/10 - 3.5e-5) q - 518 - 4^W = 6.12651e+07 > 0
+  strip (3.1a): (M_s(q0) - 1/20 - 1/100 - tau) q - 906 - e - 13 = 3.75333e+07 > 0
+
+=== n = 1e+12  q = 1.66667e+11  W = 9  W2 = 16  e = 65536
+  delta_0 (Rankin floor for every rho in L) = 0.404210;  actual min rho over x<=n = rho(P_W) = 0.458556
+  (T*) ratio 1.9997 q delta0^2 / e = 8.309e+05  (need >= 1)   e/q = 3.93e-07 (need <= 0.1)
+  c(1/2) <= 2 eps2 n = 2902600.00;  |Theta| <= 24 eps2 q = 5805200.00;  when a Z2 vertex is kept: D < c(1/2)
+  Prop 2.4: min_s [ell(s)-24 q B(s,70)]/(q s^2) over 4001 log-grid pts = 1.999788 at s=0.5000 (analytic bound: 2-144beta-e/(q d0^2) = 1.999787)
+  ell'(s)/(q s) >= 4-3360 beta = 3.995094 > 0
+  ell(1/2) - 24 eps2 q = 8.332e+10 >= 0
+  S7: min over rho* of (#coprime T in T_A')/(q rho*) >= 0.999965 (rho*=0.5000, count >= 8.333e+10)
+  bulk defect partner (x=1/2 option, after <= c(1/2) discards): q*34/q0 - 2^W - 2 - c(1/2) = 4.08929e+08 > 0
+  bulk combination: (tau - 24 eps2) q - 1 = 2.813e+04 >= 0
+  extras: 0.2q - e - (c(1/2)+1) - 24 eps2 q = 3.33246e+10 > 0
+  S1 (S1'): (26/55 - 1/200 - 1/10 - 3.5e-5) q - 518 - 4^W = 6.12818e+10 > 0
+  strip (3.1a): (M_s(q0) - 1/20 - 1/100 - tau) q - 906 - e - 13 = 3.75423e+10 > 0
+analytic (T*) ratio at n=3.72e+07: 8.622
+analytic (T*) ratio at n=1e+08: 11.14
+analytic (T*) ratio at n=1e+12: 121
+analytic (T*) ratio at n=1e+20: 1.429e+04
+analytic (T*) ratio at n=1e+50: 8.423e+11
+analytic (T*) ratio at n=1e+100: 7.52e+24
+exponent 34/35 - ln4/ln7 = 0.25901419721252705

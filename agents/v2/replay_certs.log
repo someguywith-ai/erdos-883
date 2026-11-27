@@ -1,0 +1,34 @@
+== Erdos883.CnCerts2.N1698
+OK Erdos883.CnCerts2.N1698: 28 constants replayed one by one in 21442 ms
+[exit=0 peakRSS=5425MB peakAnon=2600MB]
+== Erdos883.CnCerts2.N0630
+OK Erdos883.CnCerts2.N0630: 25 constants replayed one by one in 15511 ms
+[exit=0 peakRSS=3754MB peakAnon=934MB]
+== Erdos883.CnCerts2.N0749
+OK Erdos883.CnCerts2.N0749: 397 constants replayed one by one in 20224 ms
+[exit=0 peakRSS=3316MB peakAnon=493MB]
+== Erdos883.CnCerts2.N0834
+OK Erdos883.CnCerts2.N0834: 28 constants replayed one by one in 6439 ms
+[exit=0 peakRSS=3693MB peakAnon=870MB]
+== Erdos883.CnCerts2.N1691
+OK Erdos883.CnCerts2.N1691: 868 constants replayed one by one in 106671 ms
+[exit=0 peakRSS=4245MB peakAnon=1419MB]
+== Erdos883.CnCerts2.N1687
+OK Erdos883.CnCerts2.N1687: 868 constants replayed one by one in 123481 ms
+[exit=0 peakRSS=5393MB peakAnon=2568MB]
+== Erdos883.CnPCerts.I0605
+OK Erdos883.CnPCerts.I0605: 451 constants replayed one by one in 88377 ms
+[exit=0 peakRSS=3772MB peakAnon=905MB]
+== Erdos883.CnPCerts.I0695
+OK Erdos883.CnPCerts.I0695: 541 constants replayed one by one in 122993 ms
+[exit=0 peakRSS=3984MB peakAnon=1115MB]
+== Erdos883.CnPCerts.G0701
+OK Erdos883.CnPCerts.G0701: 479 constants replayed one by one in 59012 ms
+[exit=0 peakRSS=3999MB peakAnon=1128MB]
+== Erdos883.CnPCerts.G0797
+OK Erdos883.CnPCerts.G0797: 546 constants replayed one by one in 63975 ms
+[exit=0 peakRSS=4263MB peakAnon=1392MB]
+== Erdos883.CnCerts.N0625
+OK Erdos883.CnCerts.N0625: 334 constants replayed one by one in 89521 ms
+[exit=0 peakRSS=5013MB peakAnon=2194MB]
+DONE

@@ -1,0 +1,4 @@
+P0=31 eta=0.1 eps_tail=6.0836e-06 cells=200 h=0.05: 12200 boxes
+  feasible boxes: worst certified margin 0.0624 (box corner kappa,rho_T,mu = (np.float64(0.55), np.float64(0.0), np.float64(0.95))); failing: 0
+  diagonal strip boxes (r = k-1, m ~ q: all of U forced) needing the separate pointwise check: 20
+  strip pointwise check (rho_T=kappa, mu=1, D=0, j=k): worst margin 0.3544 at kappa=0.235

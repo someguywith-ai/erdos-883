@@ -1,0 +1,27 @@
+Recorded outputs (agent M2, 2026-11-23)
+
+check_basic.py:
+  parity facts ok
+  gap lemma ok on 530000 pairs; d<=14 all covered: True
+  bad 16-gap (12815, 12831) 12815 =5*11*233; 12831 =3*7*13*47
+  ladder lemma ok; fragile rungs exactly tau = 9, 15 mod 30
+  power-owned rungs: [(3, 2), (3, 3), (15, 4), (255, 8), (4095, 12), (65535, 16)] ... (tau=3 or c = 0 mod 4)
+  Theorem 6.1 cycles verified: 497450
+
+thmE.py (~1 min):
+  verified cycles: 267139  bound checks: 1500  sets where small-k theorem applies: 821
+  n=17220 example: Theorem E cycles verified for m in {1,2,q-1,q}; D_Pi = 7
+
+chain_counterex.py (several minutes):
+  n 17220 q 2870 |T| 2870
+  slack (>=0 means criterion succeeds at m=q): -1
+
+badgaps.c (gcc -O2 badgaps.c -o badgaps; ./badgaps 2000000 d):
+  d=16: 134 bad x <= 2e6 (first 12815, 17199; period 30030); d=22: 1 (x=1328613);
+  d=18,20,24,26,28,30,32,34,36: 0
+
+lc_test.c (gcc -O2 lc_test.c -o lc_test; ./lc_test 2 30030):
+  m=2 X=30030 tot=6606600 bad=26  (first: window [1144,1155], B={1144,1145,1146,1148,1149,1150,1152,1154,1155})
+
+test_forms2.py 1 300 150:  {'P': 3431, 'W': 435} fails 0   (exploratory)
+hill.py (n<=150): only negative slack found at n=30 (U=[5,7,13,19,25], D=[2,4,8,10]) -- pure-form artefact, n<=4800 Lean-proved.

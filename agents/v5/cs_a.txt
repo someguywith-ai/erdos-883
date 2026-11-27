@@ -1,0 +1,2 @@
+[V5 cellsim] N1=4801 N2=6544 boxes=30 checks=409519 viol(E=1)=0 viol(C0=6)=0
+ worst excess count - (qMass+qD+#end+RUNS): (-1.20025, ['11/10', '3/10', '1/10'], ['UU', 12, 0], 100, 4801, 121, 0, 0.05, 1.9570297910182304)

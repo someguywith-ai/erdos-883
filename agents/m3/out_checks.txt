@@ -1,0 +1,8 @@
+C1 ok: counts and residue characterisation, n <= 200000
+C2 ok: 666666 consecutive unit pairs below 2000000 coprime
+C3 ok: 623750 case-K cycles (n <= 3000); control: n=0 mod 6 lacks units in all 98 cases
+C4 ok: restriction counts for 99993 values n in [12,200000] with n mod 6 in {3,4,5}
+C5 ok: 3000 random case-R reductions (18 landed in case K at n')
+C6 ok: 270 case-K and 270 case-R (n,A,m) end-to-end, n in [12,41]
+C7 ok: 19105 swaps x -> y with rad(y) | x preserve the cycle
+ALL CHECKS PASSED

@@ -1,0 +1,7 @@
+rho<=0.7: units 114137 T 57060  vs x*B = 1501974.5  (ratio units/xB = 0.076)
+rho<=0.6: units 3063 T 1595  vs x*B = 61804.9  (ratio units/xB = 0.0496)
+rho<=0.55: units 136 T 38  vs x*B = 2737.7  (ratio units/xB = 0.0497)
+rho<=0.53: units 12 T 8  vs x*B = 470.6  (ratio units/xB = 0.0255)
+h_{>31}<1-0.03: units 101749 T 48908  vs x*B = 2418862.1
+h_{>31}<1-0.05: units 8090 T 4413  vs x*B = 244043.6
+h_{>31}<1-0.07: units 360 T 48  vs x*B = 12646.3

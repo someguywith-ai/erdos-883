@@ -1,0 +1,99 @@
+F3 STATEMENTS — instance → lower-bound lists (Link*), namespace Erdos883.Link       2026-11-23
+=====================================================================================================
+All proved, no sorry / native_decide / new axioms; #print axioms = [propext, Classical.choice, Quot.sound]
+for every theorem below. Files (1590 lines): lean/Erdos883/Link{Pool,Defect,Rank,Box,List,Strat,Mid}.lean
+Import order: LinkPool ← LinkDefect ← LinkRank ← LinkBox ← LinkList ← {LinkStrat, LinkMid (imports MidSpec)}.
+Notation: q = n/6 : ℚ; k = kA A; r = Rr n A; D = Dd n A (= |evens ∖ A| = D_E + D_S); D_E = #(ens n \ A).
+
+-- POOL LEMMA (manuscript lem:pool + the two displays after it) ---------------------- LinkPool
+conn_pool : a,b ≠ 0 odd, 0 ≤ ra ≤ ρ5 a, 0 ≤ rb ≤ ρ5 b, ω5(ab) ≤ W →
+  (n/3)·ra·rb − D_E − (2/3)·2^W ≤ #(A.filter fun x => IsE x ∧ Coprime a x ∧ Coprime x b)
+link_pool : a,b ≠ 0 coprime to 6, same hyps, any blk →
+  max 0 ((n/2)ra rb − D − 2^W/2) + max 0 ((n/6)ra rb − r − |blk| − 2^W/2)
+    ≤ #(A.filter fun x => IsLink blk x ∧ Coprime a x ∧ Coprime x b)
+connLB dE P := 2P − dE ;  linkLB dE dS rh t P := max 0 (3P − dE − dS) + max 0 (P − rh − t)  (both Monotone in P)
+conn_box : … , D_E ≤ δ·q → q·connLB (min δ 2) (ra·rb) − 2^W ≤ #E-candidates      (S2 remark dE = min(d,2))
+link_box : … , D ≤ (dE+dS)q, r ≤ rh q, |blk| ≤ t q + s, 0 ≤ s →
+  q·linkLB dE dS rh t (ra·rb) − 2^W − s ≤ #link-candidates                           (s = 1 TU, 0 UU)
+
+-- PROP 9.2 (defect partner), explicit constants ------------------------------------ LinkDefect
+tu_partner_count : u ≠ 0, Coprime u 6, rs ≤ ρ5 u, ω5 u ≤ W →
+  q·rs − 2^W/2 − #{τ∈tts n | ρ5 τ < x} − r ≤ #(A.filter fun τ => IsT τ ∧ Coprime u τ ∧ x ≤ ρ5 τ)
+tu_partner_box : + #{τ∈T | ρ<x} ≤ q·FT, r ≤ rh q → q(rs − FT − rh) − 2^W/2 ≤ (same count)
+uu_partner_count : A ⊆ [1,n], u ≠ 0, rs ≤ ρ5 u, ω5 u ≤ W →
+  (n/3)rs − (2/3)2^W − #{v∈uns n | ρ5 v < y} − (|uns n| − k) − 1
+    ≤ #(A.filter fun v => IsU v ∧ v ≠ u ∧ Coprime u v ∧ y ≤ ρ5 v)
+uu_partner_box : + #{v∈U | ρ<y} ≤ q·FU, kl q ≤ k →
+  q(kl − FU − 2(1 − rs)) − (2/3)·2^W − 5/3 ≤ (same count)          [loss (2/3)2^ω + 5/3; uses |U| ≤ 2q+2/3]
+tu_partner_exists / uu_partner_exists : surplus > THR and THR·q ≥ loss → ∃ partner (with the properties above)
+omega5_le_four : n < 85085, 1 ≤ u ≤ n → ω5 u ≤ 4
+thr34_ok : 0 < N1 ≤ n, W ≤ 5 → 2^W/2 ≤ 34·(6/N1)·q ∧ (2/3)2^W + 5/3 ≤ 34·(6/N1)·q
+card_uns_le : |uns n| ≤ n/3 + 2/3
+
+-- DOMINATION (Thm 9.1) at vertex level: ranks → positions, Lemma X ------------------- LinkRank
+RK, key x := ⟨ρ5 x, x⟩ (lexicographic linear order);  rkρ V x := Dom.rk (V.map keyE) (key x)
+rkρ_eq : rkρ V x = #(V.filter fun y => key y ≤ key x)
+QValid V q Q := ∀ x ∈ V, ∀ s, s·q ≤ rkρ V x → Q s ≤ ρ5 x                      (M1 lem:valid(a), rank form)
+topEl S h (largest key);  topEl_mem, key_le_topEl, rho_le_topEl
+topEl_rk    : S ⊆ V → |S| ≤ rkρ V (topEl S h)                                  (rank(u*) ≥ k)
+topEl_value : S ⊆ V, QValid V q Q, kl·q ≤ |S| → Q kl ≤ ρ5 (topEl S h)          (ρ(u*) ≥ Q_U(κ_lo) = rs)
+win S K := top K of S in ascending key order (List ℕ);  length_win, win_mem, win_nodup, win_props
+win_sorted  : i ≤ j < K → ρ5 (win S K)[i] ≤ ρ5 (win S K)[j]
+win_rank    : S ⊆ V, K ≤ |S|, c ≤ |S| → c − K + i + 1 ≤ rkρ V (win S K)[i]          (R1 (i)-(ii))
+win_rank_forced (LEMMA X): S ⊆ V, K ≤ |S∖F| → (|S| − |F| − K + i + 1 : ℚ) ≤ rkρ V (win (S∖F) K)[i]
+win_H1 : S ⊆ V, K ≤ |S∖F|, QValid V q Q, 0<q, (lo + l)·q ≤ |S| − |F| →
+  ∀ r < K, Q (lo + (l − ((K−1−r : ℕ):ℚ)/q)) ≤ ρ5 (win (S∖F) K)[r]
+zwin S K r := ρ5 ((win S K).getD r 0)        (the real window x : ℕ → ℚ of WindowHyp / F2's CellLemma)
+zwin_sorted : K ≤ |S| → ∀ i j, i ≤ j → j < K → zwin S K i ≤ zwin S K j
+zwin_H1 : (hyps of win_H1) → ∀ r < K, (fun s => Q (lo + s)) (l − ((K−1−r:ℕ):ℚ)/q) ≤ zwin (S∖F) K r
+card_TA : |tts n ∩ A| + r = |tts n|
+
+-- BOX COVER M1–M5 + window bookkeeping ---------------------------------------------- LinkBox
+Dd_eq : A ⊆ [1,n], |A| = f n + 1 → D + r + 1 = k
+card_T_ge/le : q − 1/3 ≤ |tts n| ≤ q + 1/2 ;  card_evs_le : |evs n| ≤ 3q ;  r_le : r ≤ q + 1/2
+BoxReal n A m kl kh rl rh muh := kl q ≤ k ≤ kh q ∧ rl q ≤ r ≤ rh q ∧ m ≤ muh q
+boxReal_of_inBox : InBox n A m ia ib ic → BoxReal … (ia/20) ((ia+1)/20) (ib/20) ((ib+1)/20) ((ic+1)/20) ∧ (ic/20) q < m
+D_le (M3)   : D ≤ (kh − rl) q − 1 ;  DE_le : D_E ≤ (kh − rl) q
+D_le_dEdS   : D ≤ d q → D ≤ (min d 2 + min (d − min d 2) 1) q          (dE + dS, uses D ≤ |evens| ≤ 3q)
+card_TA_ge  : |T_A| ≥ (1 − rh) q − 1/3
+k_le_two_u1 : 0 < N1 ≤ n → k ≤ (2 + 6/N1) q                            (M1 boundary lemma)
+slack_identity : |T_A| + k − (m+1) = |T| + D − m   (ℤ)
+SH_q        : 0 < N1 ≤ n → 4 ≤ (4·(6/N1))·q
+pos_bridge  : BoxReal, |F| ≤ SH q → (kl − SH) q ≤ |A.filter IsU| − |F|        (input of win_H1, bridges)
+pos_T       : BoxReal, |F| + 1/3 ≤ SH q → (1 − rh − SH) q ≤ |T_A| − |F|      (input of win_H1, T block)
+exists_nat_floor : 0 ≤ x → ∃ N:ℕ, N ≤ x < N+1
+split_TU : T0 ≤ tq < T0+1, j+t = muh, m ≤ muh q, T0+1 ≤ m →
+  (m+1−(T0+1)−1 : ℕ) < j q ∧ (T0+1 : ℕ) ≤ t q + 1       (non-u* bridges < jq; |block| ≤ tq+1; block∖τdef = T0 ≤ tq)
+split_UU : tq < T0+1, … → (m+1−T0−2 : ℕ) < j q
+
+-- REAL HALL LIST (instance → lower-bound list) ---------------------------------------- LinkList
+realLB n W δ dE dS rh t s b tE d :=
+  if d < tE then q·connLB (min δ 2) (ρ5(b d)·ρ5(b (d+1))) − 2^W else q·linkLB dE dS rh t (ρ5(b d)·ρ5(b (d+1))) − 2^W − s
+demand_lb : A ⊆ [1,n], OmegaPair n W, D_E ≤ δq, D ≤ (dE+dS)q, r ≤ rh q, |blk| ≤ tq + s, 0 ≤ s,
+  b d, b (d+1) ∈ A odd (T or U), units if tE ≤ d → realLB … d ≤ #(demand A b tE blk d)
+TUStrategy.demand_lb (S) : …, S.t ≤ tm q + s → ∀ d < m, realLB … tm s (bTU S.t S.τ S.w) S.t d ≤ #(S.demands d)
+UUStrategy.demand_lb (S) : …                → ∀ d < m, realLB … (bUU S.t S.u' S.τ S.w) (uuE S.t) d ≤ #(S.demands d)
+
+-- REAL STRATEGIES FROM WINDOWS ------------------------------------------------------- LinkStrat
+tuStrat hne τd t j orient (1≤t) (1≤j) (t+j=m+1) (τd∈A) (IsT τd) (Coprime u* τd)
+        (j−1 ≤ |U_A∖{u*}|) (t−1 ≤ |T_A∖{τd}|) : TUStrategy A m          (u* = topEl (A.filter IsU) hne)
+  w (j−1) = u*, w 0 = wget BW (j−1) (j−2) [top], w i = wget BW (j−1) (ilIdx (j−2) (j−2−i)) (tu_w_last/zero/mid)
+  τ 0 = τd, τ i = wget TB (t−1) (ilIdx (t−1) (ori orient (t−1) (i−1)))                  (tu_τ_zero/pos)
+uuStrat hne u' t j orient (2≤j) (t+j=m+1) (u'∈A) (IsU u') (u'≠u*) (Coprime u* u') (j−2 ≤ |U_A∖{u*,u'}|) (t ≤ |T_A|)
+  : UUStrategy A m ;  τ i = wget (A.filter IsT) t (ilIdx t (ori orient t i)), w = same layout with j−1
+card_UA_erase : |U_A∖{u*}| = k − 1 ;  card_UA_erase2 : |U_A∖{u*,u'}| = k − 2 ;  filterT_eq : A.filter IsT = tts n ∩ A
+wget S K k := (win S K).getD k 0 ;  zwin_eq_wget : zwin S K k = ρ5 (wget S K k)
+
+-- ADAPTER TO F1's MidSpec --------------------------------------------------------------- LinkMid
+qvalid_of_count : (∀ s, #{x∈[1,n] | P x ∧ ρ5 x < Q s} < max 1 (s·q)) → QValid {x∈[1,n] | P x} q Q
+qvalid_U / qvalid_T : ModelValid I mdl → InIv I n → QValid (uns n | tts n) (n/6) (mdl.QU | mdl.QT)
+mass_U / mass_T     : ModelValid → InIv → #((uns n).filter (ρ5 · < y)) ≤ q·mdl.FU y   (resp. T, FT)
+omega_of_iv, pow_omega_le_e : IvConstsOK I → InIv I n → ω5 a ≤ I.W, 2^ω5(ab) ≤ I.e  (a,b ∈ [1,n])
+realLBe n e … (same as realLB with e in place of 2^W);  demand_lb_e : IvConstsOK, InIv, … → realLBe n I.e … d ≤ #(demand …)
+box_facts : InIv I n, 0<N1, Inst n A m, 6r ≤ n, InBox n A m ia ib ic, ia ≤ 39 →
+  with kh := (if ia/20 + H < 2 then ia/20 + H else 2 + u1), bp := boxBp I ia ib ic = (kl,rh',dE,dS,muh,_,_):
+  kl q ≤ k ∧ k ≤ kh q ∧ r ≤ rh' q ∧ D_E ≤ (kh − ib/20) q ∧ D ≤ (dE+dS) q ∧ dE = min (kh − ib/20) 2
+  ∧ m ≤ muh q ∧ (1 − rh') q − 1/3 ≤ |T_A|            (rh' = min (min rh kh) 1: needs r < k and 6r ≤ n)
+partner_TU : IvConstsOK, W ≤ 5, 0<N1, ModelValid, InIv, u ∈ A unit, rs ≤ ρ5 u, r ≤ rh q,
+  I.THR < rs − FT x − rh → ∃ τ ∈ A, IsT τ ∧ Coprime u τ ∧ x ≤ ρ5 τ
+partner_UU : …, kl q ≤ k, I.THR < kl − FU y − 2(1 − rs) → ∃ v ∈ A, IsU v ∧ v ≠ u ∧ Coprime u v ∧ y ≤ ρ5 v

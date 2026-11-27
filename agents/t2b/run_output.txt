@@ -1,0 +1,19 @@
+tail P0=31 eta=0.10 alpha=171.1348  eps_tail <= 5.406655e-06
+tail P0=31 eta=0.10 alpha=190.1498  eps_tail <= 4.632266e-06
+tail P0=31 eta=0.10 alpha=209.1648  eps_tail <= 5.383800e-06
+tail P0=43 eta=0.08 alpha=228.4796  eps_tail <= 1.794507e-06
+tail P0=43 eta=0.08 alpha=253.8662  eps_tail <= 1.494950e-06
+tail P0=43 eta=0.08 alpha=279.2528  eps_tail <= 1.793345e-06
+f(1/2) alpha=65.1625  <= 1.476989e-06
+f(1/2) alpha=68.5921  <= 1.451279e-06
+f(1/2) alpha=72.0217  <= 1.475924e-06
+sup_{delta<=1/2} f-bound/delta with fixed alpha=40: <= 1.249534e-05 (need <=0.1)
+sup_{delta<=1/2} f-bound/delta with fixed alpha=70: <= 2.910910e-06 (need <=0.1)
+sup_{delta<=1/2} f-bound/delta with fixed alpha=100: <= 9.805463e-06 (need <=0.1)
+delta=0.8000 alpha=7 bound<= 6.174308e-01
+delta=0.7000 alpha=14 bound<= 1.502795e-01
+delta=0.6000 alpha=29 bound<= 6.180570e-03
+delta=0.5500 alpha=45 bound<= 2.751583e-04
+delta=0.5000 alpha=70 bound<= 1.455455e-06
+delta=0.4000 alpha=228 bound<= 2.051915e-19
+delta=0.3333 alpha=684 bound<= 4.941599e-52

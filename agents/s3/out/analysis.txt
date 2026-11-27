@@ -1,0 +1,23 @@
+n evaluated: 124814 min 15503 max 140316
+missing in [15503,max]: 0 []
+contiguous exhaustive range [15503,140316]
+coverage of [15503,140316]: 124814 / 124814 = 1.0000
+max gap between evaluated n: 1
+n with failures: 0 []
+lowest 15 slack/q: [(0.4915, 135942, 11136), (0.4915, 135954, 11137), (0.4915, 135966, 11138), (0.4915, 135978, 11139), (0.4915, 135990, 11140), (0.4915, 136002, 11141), (0.4915, 136026, 11143), (0.4915, 136050, 11145), (0.4915, 135756, 11121), (0.4915, 135768, 11122), (0.4915, 135780, 11123), (0.4915, 135792, 11124), (0.4915, 135793, 11124), (0.4915, 135804, 11125), (0.4915, 135805, 11125)]
+slack/q range overall 0.49150372953171206 0.5124695863746959
+range [15503,20000): n=4497 min slack/q=0.5045 (n=15876) max=0.5125 mean=0.5082; min abs slack 1308
+range [20000,30000): n=10000 min slack/q=0.5048 (n=26886) max=0.5123 mean=0.5087; min abs slack 1694
+range [30000,50000): n=20000 min slack/q=0.4968 (n=42588) max=0.5071 mean=0.4997; min abs slack 2524
+range [50000,80000): n=30000 min slack/q=0.4971 (n=50004) max=0.4982 mean=0.4977; min abs slack 4143
+range [80000,110000): n=30000 min slack/q=0.4980 (n=80004) max=0.4985 mean=0.4983; min abs slack 6640
+range [110000,140317): n=30317 min slack/q=0.4915 (n=135942) max=0.4986 mean=0.4954; min abs slack 9137
+nks dist [(54, 172), (55, 2182), (56, 9694), (57, 60224), (58, 52542)]
+argmin r dist [('0', 124814)]
+argmin m==q: Counter({True: 124814})
+max |slack(n+1)-slack(n)|: (6, 133854) mean 0.625271406023411
+max |d slack/q| per step: (0.0011650485436893732, 30904)
+min signed step (-6, 30904) max (5, 105625)
+WM samples: 2506
+WM min slack/q (0.4967832167832168, 42900, 3552, 3552)
+WM >= pipe slack for all: True

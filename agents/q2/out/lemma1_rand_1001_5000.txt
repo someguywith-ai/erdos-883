@@ -1,0 +1,4 @@
+E-pool(evens): pairs=80000000 viol=0 max (main-count)/err=0.5000 min(count-bound)=0.5000 at n=1001 (1,1)
+T-pool: pairs=80000000 viol=0 max (main-count)/err=0.3503 min(count-bound)=1.0000 at n=1001 (1,1)
+two-T vs E: pairs=80000000 viol=0 max (main-count)/err=0.2385 min(count-bound)=2.0000 at n=1001 (243,729)
+incl-excl vs brute gcd cross-checks: 119772, mismatches 0

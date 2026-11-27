@@ -1,0 +1,21 @@
+3119 nks 53 recnk 53 fails 0 rec 0 ok
+4257 nks 53 recnk 53 fails 0 rec 0 ok
+4394 nks 52 recnk 52 fails 0 rec 0 ok
+4866 nks 53 recnk 53 fails 0 rec 0 ok
+5317 nks 53 recnk 53 fails 0 rec 0 ok
+5416 nks 54 recnk 54 fails 0 rec 0 ok
+6516 nks 53 recnk 53 fails 0 rec 0 ok
+8044 nks 56 recnk 56 fails 0 rec 0 ok
+8657 nks 56 recnk 56 fails 0 rec 0 ok
+8992 nks 56 recnk 56 fails 0 rec 0 ok
+10151 nks 56 recnk 56 fails 0 rec 0 ok
+10489 nks 55 recnk 55 fails 0 rec 0 ok
+12494 nks 55 recnk 55 fails 0 rec 0 ok
+12698 nks 55 recnk 55 fails 0 rec 0 ok
+13905 nks 56 recnk 56 fails 0 rec 0 ok
+14690 nks 55 recnk 55 fails 0 rec 0 ok
+14822 nks 55 recnk 55 fails 0 rec 0 ok
+14934 nks 55 recnk 55 fails 0 rec 0 ok
+15105 nks 56 recnk 56 fails 0 rec 0 ok
+15422 nks 55 recnk 55 fails 0 rec 0 ok
+mismatches 0

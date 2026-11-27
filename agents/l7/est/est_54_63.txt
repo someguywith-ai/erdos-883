@@ -1,0 +1,15 @@
+n=54 m=2 bud=17: none nodes=11 packleaves=0 time=.009302687
+n=54 m=3 bud=17: none nodes=19 packleaves=0 time=.033585373
+n=54 m=4 bud=17: none nodes=41 packleaves=0 time=.261854049
+n=54 m=5 bud=17: none nodes=67 packleaves=0 time=.542537232
+n=54 m=6 bud=17: none nodes=113 packleaves=0 time=.691061669
+n=54 m=7 bud=17: none nodes=201 packleaves=0 time=1.351694680
+n=54 m=8 bud=17: none nodes=318 packleaves=0 time=7.140253320
+n=54 m=9 bud=17: none nodes=580 packleaves=0 time=109.530106654
+n=55 m=2 bud=18: none nodes=16 packleaves=0 time=.007780736
+n=55 m=3 bud=18: none nodes=36 packleaves=0 time=.101714870
+n=55 m=4 bud=18: none nodes=53 packleaves=0 time=.375595789
+n=55 m=5 bud=18: none nodes=100 packleaves=0 time=.758040855
+n=55 m=6 bud=18: none nodes=150 packleaves=0 time=.983738737
+n=55 m=7 bud=18: none nodes=247 packleaves=0 time=1.597211978
+n=55 m=8 bud=18: none nodes=419 packleaves=0 time=4.995269346

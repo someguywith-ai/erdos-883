@@ -1,0 +1,5 @@
+W2 >= 8 first n = 33649  (W(n)= 4 )
+W2 >= 9 first n = 187891  (W(n)= 5 )
+W2 >= 10 first n = 1113959  (W(n)= 5 )
+W2 >= 11 first n = 7159295  (W(n)= 6 )
+W first n with W>=5: 85085  W>=6: 1616615

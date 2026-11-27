@@ -1,0 +1,6 @@
+E_6_3000 wall=129s
+segment1 P_3001_108000 [3001,45832] wall~780s (12:04:20-12:17:30, stopped and resumed)
+segment1 P_108001_140316 [108001,112447] wall~780s (stopped and resumed)
+segment2 P [45833,108000] wall=6124s
+segment2 P [112448,140316] wall=6552s
+ALLDONE

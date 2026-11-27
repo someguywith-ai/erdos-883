@@ -1,0 +1,31 @@
+== Erdos883.CnCheck2
+OK Erdos883.CnCheck2: 142 constants replayed in 103 ms
+[exit=0 peakRSS=10045MB peakAnon=564MB]
+== Erdos883.CnTab2
+OK Erdos883.CnTab2: 129 constants replayed in 287 ms
+[exit=0 peakRSS=12547MB peakAnon=739MB]
+== Erdos883.CnTab3
+OK Erdos883.CnTab3: 11 constants replayed in 4 ms
+[exit=0 peakRSS=12552MB peakAnon=739MB]
+== Erdos883.CnCheck3
+OK Erdos883.CnCheck3: 113 constants replayed in 482 ms
+[exit=0 peakRSS=12560MB peakAnon=684MB]
+== Erdos883.CnPRho
+OK Erdos883.CnPRho: 83 constants replayed in 130 ms
+[exit=0 peakRSS=12435MB peakAnon=648MB]
+== Erdos883.CnPCheck
+OK Erdos883.CnPCheck: 184 constants replayed in 1321 ms
+[exit=0 peakRSS=18985MB peakAnon=1210MB]
+== Erdos883.CnPGroup
+OK Erdos883.CnPGroup: 174 constants replayed in 1162 ms
+[exit=0 peakRSS=19007MB peakAnon=1214MB]
+== Erdos883.Main
+OK Erdos883.Main: 6 constants replayed in 1 ms
+[exit=0 peakRSS=20028MB peakAnon=1939MB]
+== Erdos883.CnMain
+OK Erdos883.CnMain: 187 constants replayed in 8117 ms
+[exit=0 peakRSS=28307MB peakAnon=2553MB]
+== Erdos883.CnPMain
+OK Erdos883.CnPMain: 2 constants replayed in 47 ms
+[exit=0 peakRSS=20202MB peakAnon=1979MB]
+DONE

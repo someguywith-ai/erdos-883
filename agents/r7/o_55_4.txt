@@ -1,0 +1,2 @@
+n=55 N=19 bud=18 m=4: none nodes=637085
+wall_seconds=.255772909

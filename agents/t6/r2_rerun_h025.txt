@@ -1,0 +1,2 @@
+[full] P0=31 eta=0.1 M=300 h=0.025: 96760 boxes; feasible-grid worst margin 0.1072 at (np.float64(0.55), np.float64(0.0), np.float64(0.975), 'UU', 0.156); failing 0; winner kinds {'TU': 9728, 'UU': 86993}
+  strip pointwise: worst margin 0.3568 at (np.float64(0.222), 'TU')   (39 strip boxes)

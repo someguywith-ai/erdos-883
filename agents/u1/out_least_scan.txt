@@ -1,0 +1,9 @@
+n=46400 e=256 W=4 W2=8 Ddisc=906 M_s=2039/9625 (0.211844) at i=51 off=0g; slack1=-1.0079 demands (-0.00013 q); slack2=0.4052 q; OK=False
+n=46438 e=256 W=4 W2=8 Ddisc=906 M_s=2039/9625 (0.211844) at i=51 off=0g; slack1=-0.0464 demands (-0.00001 q); slack2=0.4052 q; OK=False
+n=46441 e=256 W=4 W2=8 Ddisc=906 M_s=2039/9625 (0.211844) at i=51 off=0g; slack1=0.0295 demands (0.00000 q); slack2=0.4052 q; OK=True
+n=46500 e=256 W=4 W2=8 Ddisc=906 M_s=2039/9625 (0.211844) at i=51 off=0g; slack1=1.5223 demands (0.00020 q); slack2=0.4053 q; OK=True
+n=60000 e=256 W=4 W2=8 Ddisc=906 M_s=1485261/6040100 (0.245900) at i=49 off=2g; slack1=683.6524 demands (0.06837 q); slack2=0.4131 q; OK=True
+46439 total coincidences over all windows: 0 max per window: 0
+46441 total coincidences over all windows: 0 max per window: 0
+60000 total coincidences over all windows: 0 max per window: 0
+140317 total coincidences over all windows: 0 max per window: 0

@@ -1,0 +1,504 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\linespread{1.15}
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\Ub}{\mathcal U}
+\newcommand{\Tb}{\mathcal T}
+\newcommand{\Eb}{\mathcal E}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{The boundary regime of the asymptotic certificate\\(Erd\H{o}s \#883) --- agent M3}
+\author{M3}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The asymptotic argument for $n\ge n_0=81{,}578$ leaves out the instances that lie in no box of the grid:
+those with $\kappa>2$ (all units present) and those with $\rho_T>1$ (all of $\Tb$ deleted, $|\Tb|>q$).
+In the Lean specification this is the hypothesis \code{RegimeBoundary}.
+We prove:
+
+(K) every instance with $\kappa>2$ contains $C_{2m+1}$, by an explicit cycle, for every $n$, with no hypothesis at all;
+
+(R) every instance with $\rho_T>1$ and $\kappa\le2$ at $n$ contains an instance at $n'=6\lfloor n/6\rfloor+2<n$ with the same $m$ that is either of type (K) or lies inside the box region ($\kappa\le2$, $\rho_T\le1$).
+
+Hence \code{RegimeBoundary} follows from \code{RegimeSmallKappa}, \code{RegimeStrip} and \code{RegimeBox}, and the hypothesis can be dropped from \code{asymTop\_of\_remaining}.
+Case (K) is a standalone proof.
+Case (R) is not: it reduces to the other regimes at the smaller value $n'$.
+This replaces the unaudited perturbation sketch (U1 F3 / O6).
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+\section{Setting and statement}
+%=====================================================================
+
+The definitions below are those of \code{lean/Erdos883/AsymSpec.lean}, \code{CnBasic.lean}, \code{Defs.lean} and \code{LengthIdentity.lean}.
+For $n\ge1$ the integers in $[1,n]$ fall into three classes:
+\[
+\Eb(n)=\{x\le n:\ 2\mid x\},
+\]
+\[
+\Tb(n)=\{x\le n:\ x\equiv3\pmod 6\}\qquad(\text{Lean: }\code{tts n}),
+\]
+\[
+\Ub(n)=\{x\le n:\ x\equiv1,5\pmod 6\}\qquad(\text{the units; Lean: }\code{IsU}).
+\]
+We write
+\[
+f(n)=\lfloor n/2\rfloor+\lfloor n/3\rfloor-\lfloor n/6\rfloor=|\Eb(n)|+|\Tb(n)| ,
+\]
+and $q=n/6$.
+
+\begin{definition}[Instance]
+An \emph{instance} $(n,A,m)$ (Lean: \code{Inst n A m}) consists of $A\subseteq[1,n]$ with
+\[
+|A|=f(n)+1
+\]
+and an integer $m$ with
+\[
+2\le m\le\lfloor n/6\rfloor .
+\]
+Its parameters are
+\[
+k=k(A)=|A\cap\Ub(n)|\qquad(\code{kA A}),
+\]
+\[
+r=r_n(A)=|\Tb(n)\setminus A|\qquad(\code{Rr n A}),
+\]
+\[
+D=|\Eb(n)\setminus A|\qquad(\code{Dd n A}),
+\]
+and $\kappa=k/q$, $\rho_T=r/q$, $\mu=m/q$.
+\end{definition}
+
+\begin{definition}[Boundary and non-boundary instances]
+An instance is a \emph{boundary instance} if
+\[
+n<3k\qquad\text{or}\qquad n<6r ,
+\]
+i.e.\ $\kappa>2$ or $\rho_T>1$.
+Otherwise ($3k\le n$ and $6r\le n$) it is a \emph{non-boundary instance}.
+We write $\mathrm{NB}(n)$ for the statement
+\[
+\mathrm{NB}(n):\quad\text{every non-boundary instance }(n,A,m)\text{ has }C_{2m+1}\subseteq G(A).
+\]
+\end{definition}
+
+The Lean target is
+\begin{verbatim}
+def RegimeBoundary : Prop :=
+  forall n, n0 <= n -> forall A m, Inst n A m -> (n < 3 * kA A \/ n < 6 * Rr n A) ->
+    HasCycle A (2 * m + 1)
+\end{verbatim}
+In \code{AsymReduce.lean}, the theorem \code{exists\_box} together with the case split in \code{asymReduction\_holds} shows that \code{RegimeSmallKappa}, \code{RegimeStrip} and \code{RegimeBox} imply $\mathrm{NB}(n)$ for every $n\ge n_0$.
+This is the only way in which the other regimes enter below.
+
+\begin{theorem}[Main theorem]
+\label{thm:main}
+Let $(n,A,m)$ be a boundary instance.
+\begin{enumerate}[label=(\alph*)]
+\item If $3k>n$, then $G(A)$ contains $C_{2m+1}$. No hypothesis is used.
+\item If $3k\le n<6r$, put $n'=6\lfloor n/6\rfloor+2$. Then $n-3\le n'<n$, and $\mathrm{NB}(n')$ implies that $G(A)$ contains $C_{2m+1}$.
+\end{enumerate}
+Consequently \code{RegimeSmallKappa} $\wedge$ \code{RegimeStrip} $\wedge$ \code{RegimeBox} $\Rightarrow$ \code{RegimeBoundary}.
+\end{theorem}
+
+The proof is in Sections~\ref{sec:counts}--\ref{sec:lean}.
+
+%=====================================================================
+\section{Counting lemmas}
+\label{sec:counts}
+%=====================================================================
+
+Throughout, write $n=6a+b$ with $0\le b\le5$.
+
+\begin{lemma}[Class sizes]
+\label{lem:sizes}
+\[
+|\Ub(n)|=2a+[b\ge1]+[b\ge5],
+\]
+\[
+|\Tb(n)|=a+[b\ge3]=\lfloor (n+3)/6\rfloor ,
+\]
+\[
+|\Ub(n)|=n-f(n).
+\]
+\end{lemma}
+
+\begin{proof}
+Each block $\{6j+1,\dots,6j+6\}$ contains exactly two units ($6j+1$, $6j+5$) and one element of $\Tb$ ($6j+3$).
+The partial block $\{6a+1,\dots,6a+b\}$ contains the unit $6a+1$ iff $b\ge1$, the unit $6a+5$ iff $b\ge5$, and $6a+3\in\Tb$ iff $b\ge3$.
+The last identity holds because $[1,n]$ is the disjoint union of the three classes and $f(n)=|\Eb(n)|+|\Tb(n)|$ (Lean: \code{f\_eq}).
+\end{proof}
+
+\begin{lemma}[Key count]
+\label{lem:key}
+For an instance,
+\[
+k=1+D+r .
+\]
+In particular $r<k$.
+\end{lemma}
+
+\begin{proof}
+$A$ is the disjoint union of $A\cap\Eb$, $A\cap\Tb$ and $A\cap\Ub$, so
+\[
+f(n)+1=|A|=(|\Eb|-D)+(|\Tb|-r)+k=f(n)-D-r+k .
+\]
+(Lean: \code{key\_count} gives the inequality $D+r+1\le k$ under $|A|>f(n)$, which is all that is used.)
+\end{proof}
+
+\begin{lemma}[Boundary residues]
+\label{lem:residues}
+For every $n\ge1$:
+\begin{enumerate}[label=(\roman*)]
+\item $3(|\Ub(n)|-1)\le n$ and $6(|\Tb(n)|-1)\le n$;
+\item $3|\Ub(n)|>n$ iff $b\in\{1,2,5\}$, and $6|\Tb(n)|>n$ iff $b\in\{3,4,5\}$;
+\item if $A\subseteq[1,n]$ and $3k>n$, then $\Ub(n)\subseteq A$ and $b\in\{1,2,5\}$;
+\item if $A\subseteq[1,n]$ and $6r>n$, then $\Tb(n)\cap A=\emptyset$ and $b\in\{3,4,5\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (ii) are a check of the six residues using Lemma~\ref{lem:sizes}:
+\[
+3|\Ub(n)|-n=3(2a+[b\ge1]+[b\ge5])-6a-b\in\{0,\,2,\,1,\,0,\,-1,\,1\}\quad(b=0,\dots,5),
+\]
+\[
+6|\Tb(n)|-n=6[b\ge3]-b\in\{0,\,-1,\,-2,\,3,\,2,\,1\}\quad(b=0,\dots,5).
+\]
+Subtracting $3$, resp.\ $6$, gives (i).
+(iii): $k\le|\Ub(n)|$, and $k\le|\Ub(n)|-1$ would give $3k\le n$ by (i); hence $k=|\Ub(n)|$, i.e.\ $\Ub(n)\subseteq A$, and $3|\Ub(n)|>n$ gives $b\in\{1,2,5\}$ by (ii).
+(iv) is the same argument with $r\le|\Tb(n)|$.
+\end{proof}
+
+%=====================================================================
+\section{Case K: \texorpdfstring{$\kappa>2$}{kappa>2} (all units present)}
+\label{sec:K}
+%=====================================================================
+
+\begin{lemma}[Consecutive units are coprime]
+\label{lem:consec}
+For $i\ge0$ put
+\[
+c_i=3i+1+(i\bmod 2).
+\]
+Then $c_0=1$, $c_1=5$, $c_2=7$, $c_3=11,\dots$ is the increasing enumeration of the units, and
+\[
+\gcd(c_i,c_{i+1})=1\qquad\text{for all }i\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+$c_{2j}=6j+1$ and $c_{2j+1}=6j+5$, so $(c_i)$ lists the units in increasing order.
+The difference $c_{i+1}-c_i$ is $4$ ($i$ even) or $2$ ($i$ odd).
+A common divisor $g$ of $c_i$ and $c_{i+1}$ divides this difference, so $g\in\{1,2,4\}$; since $c_i$ is odd, $g=1$.
+\end{proof}
+
+\begin{theorem}[Case K, unconditional]
+\label{thm:K}
+Let $n\ge1$, $m\ge1$, and let $A\subseteq[1,n]$ satisfy
+\[
+6m+1\le n
+\]
+and
+\[
+\{c_0,c_1,\dots,c_{2m}\}=\{1,5,7,11,\dots,6m+1\}\subseteq A .
+\]
+Then
+\[
+(c_0,c_1,\dots,c_{2m})
+\]
+is a cycle $C_{2m+1}$ in $G(A)$.
+In particular, every instance $(n,A,m)$ with $3k>n$ contains $C_{2m+1}$ (and so does every $A\subseteq[1,n]$ with $\Ub(n)\subseteq A$, $n\not\equiv0\pmod6$, $1\le m\le\lfloor n/6\rfloor$).
+\end{theorem}
+
+\begin{proof}
+The $c_i$ are strictly increasing, hence distinct, and $c_{2m}=6m+1\le n$, so they are $2m+1$ distinct elements of $A$.
+The edges $c_ic_{i+1}$ ($0\le i<2m$) are coprime by Lemma~\ref{lem:consec}.
+The closing edge $c_{2m}c_0$ is coprime because $c_0=1$.
+
+For the second statement: by Lemma~\ref{lem:residues}(iii), $3k>n$ gives $\Ub(n)\subseteq A$ and $b\in\{1,2,5\}$; in particular $b\ge1$.
+From $m\le\lfloor n/6\rfloor=a$ we get
+\[
+6m+1\le 6a+1\le 6a+b=n ,
+\]
+and every $c_i$ with $i\le 2m$ is a unit $\le n$, hence in $A$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:K} uses neither $|A|=f(n)+1$ nor $m\ge2$ nor $n\ge n_0$; it holds for all $n$.
+The hypothesis $n\not\equiv0\pmod 6$ cannot be dropped from the parenthetical form: for $n=6a$ and $m=a$ there are only $2a<2m+1$ units.
+This does not matter, because $\kappa>2$ never happens when $6\mid n$.
+\end{remark}
+
+%=====================================================================
+\section{Case R: \texorpdfstring{$\rho_T>1$}{rho\_T>1} (all of \texorpdfstring{$\Tb$}{T} deleted)}
+\label{sec:R}
+%=====================================================================
+
+\begin{lemma}[Monotonicity]
+\label{lem:mono}
+If $A''\subseteq A$ and $G(A'')$ contains $C_L$, then so does $G(A)$.
+Every finite set $S$ with $|S|\ge s$ has a subset of size exactly $s$.
+\end{lemma}
+
+\begin{proof}
+A cycle is an injective map into $A''\subseteq A$ (Lean: \code{hasCycle\_mono'}; \code{exists\_subset\_card\_eq}).
+\end{proof}
+
+\begin{lemma}[Restriction]
+\label{lem:restrict}
+Let $(n,A,m)$ be an instance with $6r>n$, and write $n=6a+b$.
+Put
+\[
+n'=6a+2 .
+\]
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item $b\in\{3,4,5\}$, $\Tb(n)\cap A=\emptyset$, and $n-3\le n'<n$;
+\item $\lfloor n'/6\rfloor=a=\lfloor n/6\rfloor$, so $2\le m\le\lfloor n'/6\rfloor$;
+\item $|A\cap[1,n']|\ge f(n')+1$; more precisely
+\[
+|A\cap[1,n']|-\bigl(f(n')+1\bigr)\ \ge\ [b\in\{3,4\}] ;
+\]
+\item every $A''\subseteq A\cap[1,n']$ with $|A''|=f(n')+1$ gives an instance $(n',A'',m)$ with
+\[
+r_{n'}(A'')=|\Tb(n')|=a ,
+\]
+\[
+6\,r_{n'}(A'')=6a\le n' .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is Lemma~\ref{lem:residues}(iv), and $n-n'=b-2\in\{1,2,3\}$.
+
+(ii) $n'=6a+2$.
+
+(iii) The elements of $(n',n]$ are $6a+3,\dots,6a+b$.
+The element $6a+3$ lies in $\Tb(n)$, hence not in $A$.
+So
+\[
+|A\cap(n',n]|\le b-3 .
+\]
+On the other hand $f(n)-f(n')$ is the number of non-units in $(n',n]$:
+\[
+f(n)-f(n')=\begin{cases}1,& b=3\ (\text{the element }6a+3),\\ 2,& b=4\ (6a+3,\,6a+4),\\ 2,& b=5\ (6a+3,\,6a+4;\ 6a+5\text{ is a unit}).\end{cases}
+\]
+Therefore
+\[
+|A\cap[1,n']|\ \ge\ f(n)+1-(b-3)\ =\ f(n')+1+\bigl(f(n)-f(n')-(b-3)\bigr),
+\]
+and the bracket equals $1,1,0$ for $b=3,4,5$.
+
+(iv) $A''\subseteq[1,n']$ and $|A''|=f(n')+1$, and $m$ is admissible by (ii), so $(n',A'',m)$ is an instance.
+Since $A''\subseteq A$ and $A\cap\Tb(n)=\emptyset$, also $A''\cap\Tb(n')=\emptyset$, so $r_{n'}(A'')=|\Tb(n')|$.
+By Lemma~\ref{lem:sizes} with $n'=6a+2$ this is $a$, and $6a\le 6a+2=n'$.
+\end{proof}
+
+\begin{theorem}[Case R, reduction]
+\label{thm:R}
+Let $(n,A,m)$ be an instance with $6r>n$, and let $n'=6\lfloor n/6\rfloor+2$.
+If $\mathrm{NB}(n')$ holds, then $G(A)$ contains $C_{2m+1}$.
+(The hypothesis $3k\le n$ is not needed; when $3k>n$, Theorem~\ref{thm:K} applies directly anyway.)
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:restrict}(iii) and Lemma~\ref{lem:mono} choose $A''\subseteq A\cap[1,n']$ with $|A''|=f(n')+1$.
+By Lemma~\ref{lem:restrict}(iv), $(n',A'',m)$ is an instance with $6r_{n'}(A'')\le n'$.
+There are two cases.
+
+If $3k(A'')\le n'$, the instance $(n',A'',m)$ is non-boundary, so $\mathrm{NB}(n')$ gives $C_{2m+1}\subseteq G(A'')$.
+
+If $3k(A'')>n'$, Theorem~\ref{thm:K} at $n'$ gives $C_{2m+1}\subseteq G(A'')$.
+This case does occur, because $n'\equiv2\pmod6$ is a residue where $\kappa>2$ is possible.
+
+In both cases Lemma~\ref{lem:mono} transfers the cycle to $G(A)$.
+\end{proof}
+
+\begin{remark}[What kind of instance $A''$ is]
+In the first case $\rho_T(A'')=6a/(6a+2)$ lies just below $1$, so $(n',A'',m)$ sits in a box with $ib=19$ (or in a strip box), and $\kappa(A'')\ge\rho_T(A'')$ by Lemma~\ref{lem:key}.
+So Case R is genuinely handled by the box and strip certificates at $n'$.
+It is \emph{not} a standalone argument; see Section~\ref{sec:gaps}.
+\end{remark}
+
+%=====================================================================
+\section{The regime statement and its formalisation}
+\label{sec:lean}
+%=====================================================================
+
+\begin{corollary}
+\label{cor:regime}
+\[
+\code{RegimeSmallKappa}\ \wedge\ \code{RegimeStrip}\ \wedge\ \code{RegimeBox}\ \Longrightarrow\ \code{RegimeBoundary}.
+\]
+Hence
+\[
+\code{RegimeSmallKappa}\wedge\code{RegimeStrip}\wedge\code{BoxCertificates}\wedge\code{BoxSound}\Longrightarrow\code{AsymTop}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $n\ge n_0$ and let $(n,A,m)$ be a boundary instance.
+
+If $3k>n$, apply Theorem~\ref{thm:K}.
+
+Otherwise $6r>n$.
+Write $n=6a+b$; by Lemma~\ref{lem:restrict}(i), $b\in\{3,4,5\}$.
+Since
+\[
+n_0=81{,}578=6\cdot13{,}596+2 ,
+\]
+$n\ge n_0$ and $b\ge3$ force $a\ge13{,}596$ (otherwise $n\le6\cdot13{,}595+5=81{,}575<n_0$).
+Hence
+\[
+n'=6a+2\ge n_0 .
+\]
+For every $N\ge n_0$, the three regimes give $\mathrm{NB}(N)$.
+This is exactly the argument of \code{asymReduction\_holds}: if $120k<N$, use \code{RegimeSmallKappa}; otherwise \code{exists\_box} (which needs $N\le120k$, $3k\le N$, $6r\le N$) gives a grid box, and \code{RegimeStrip} or \code{RegimeBox} applies.
+Now Theorem~\ref{thm:R} with $\mathrm{NB}(n')$ finishes the proof.
+The second statement follows by substituting into \code{asymTop\_of\_remaining}.
+\end{proof}
+
+\subsection*{Lean-ready statements (suggested; no Lean file was edited)}
+
+\begin{verbatim}
+-- Case K (unconditional, all n)
+theorem hasCycle_of_units_prefix {A : Finset Nat} {m : Nat}
+    (h : forall i <= 2 * m, 3 * i + 1 + i % 2 in A) :
+    HasCycle A (2 * m + 1)
+  -- c i := 3 * i + 1 + i % 2; injective (strictly monotone);
+  -- gcd (c i) (c (i+1)) divides 2 or 4 and c i is odd; c 0 = 1.
+
+theorem caseK {n A m} (hI : Inst n A m) (h : n < 3 * kA A) :
+    HasCycle A (2 * m + 1)
+  -- kA A <= (uns n).card; 3 * ((uns n).card - 1) <= n (six residues, omega);
+  -- so A.filter IsU = uns n, n % 6 in {1,2,5}, 6 * m + 1 <= n.
+
+-- Case R (reduction)
+theorem caseR {n A m} (hI : Inst n A m) (h : n < 6 * Rr n A)
+    (hNB : forall A'', Inst (6 * (n / 6) + 2) A'' m ->
+             3 * kA A'' <= 6 * (n / 6) + 2 ->
+             6 * Rr (6 * (n / 6) + 2) A'' <= 6 * (n / 6) + 2 ->
+             HasCycle A'' (2 * m + 1)) :
+    HasCycle A (2 * m + 1)
+  -- Rr n A = (tts n).card = (n+3)/6 (card_tts), so tts n inter A = empty;
+  -- A.filter (* <= n') has card >= f n' + 1 (elements above n' lie in {6a+4, 6a+5});
+  -- exists_subset_card_eq; Rr n' A'' = (tts n').card = n / 6; caseK at n'.
+
+theorem regimeBoundary_of (hS : RegimeSmallKappa) (hSt : RegimeStrip)
+    (hB : RegimeBox) : RegimeBoundary
+  -- n0 % 6 = 2, so n0 <= n /\ n % 6 >= 3 -> n0 <= 6 * (n / 6) + 2;
+  -- NB(n') from hS / exists_box / hSt / hB as in asymReduction_holds.
+\end{verbatim}
+
+All ingredients already exist in Lean: \code{card\_tts}, \code{f\_eq}, \code{key\_count}, \code{card\_split}, \code{exists\_box}, \code{hasCycle\_mono'}, \code{exists\_subset\_card\_eq}.
+The remaining facts are residue arithmetic (\code{omega}) and the coprimality of $c_i, c_{i+1}$.
+No analytic lemma is needed: not Lemma G, Lemma X, Lemma D, Theorem P, the Shift Lemma or Domination.
+
+%=====================================================================
+\section{Remarks}
+\label{sec:remarks}
+%=====================================================================
+
+\subsection{A same-\texorpdfstring{$n$}{n} alternative for Case R: the swap lemma}
+
+\begin{lemma}[Swap]
+\label{lem:swap}
+Let $y\in A$ and $x\notin A$ with every prime factor of $y$ dividing $x$ (e.g.\ $y=1$, or $y\mid x$).
+Put
+\[
+B=(A\setminus\{y\})\cup\{x\} .
+\]
+If $G(B)$ contains $C_L$, so does $G(A)$.
+\end{lemma}
+
+\begin{proof}
+Take a cycle in $G(B)$.
+If it avoids $x$, it lies in $A\setminus\{y\}$.
+Otherwise replace $x$ by $y$.
+The result is still injective, since $y\notin B$.
+Each neighbour $z$ of $x$ on the cycle has $\gcd(z,x)=1$, so $z$ shares no prime with $y$, and $\gcd(z,y)=1$.
+(Lean: \code{cyc\_swap} in \code{TreeCert2.lean} is this lemma with $y\mid x^6$, stated for lists.)
+\end{proof}
+
+If a Case R instance contains a unit $y\le n/3$, take $x=3y\in\Tb(n)\setminus A$.
+Then $B$ is an instance at the same $n$ with $k(B)=k-1$ and $r(B)=|\Tb(n)|-1$.
+By Lemma~\ref{lem:residues}(i), $6r(B)\le n$ and $3k(B)\le n$, so $B$ is non-boundary.
+This needs only $\mathrm{NB}(n)$.
+It fails when every unit of $A$ exceeds $n/3$, which is compatible with $k\ge|\Tb|+1$, because there are about $4q/3>q+1$ units in $(n/3,n]$.
+The restriction argument of Theorem~\ref{thm:R} covers all cases, so we use it.
+
+\subsection{Relation to the earlier sketch (U1 F3 / O6)}
+
+O6's sketch moves the coordinate back by less than one vertex and charges at most one demand per threshold against the $5.056$-demand gap.
+That argument is not needed.
+Case K is now a three-line explicit cycle.
+Case R is reduced to genuine (non-perturbed) instances at $n'$, with no claim about how ranks or gaps behave.
+
+\subsection{If \texorpdfstring{$n_0$}{n0} is lowered (agent M1)}
+
+Corollary~\ref{cor:regime} uses $n_0\equiv2\pmod 6$ only to ensure $n'\ge n_0$.
+For a general threshold $N_0$, Case R at $n\ge N_0$ needs $\mathrm{NB}(n')$ for some $n'\ge N_0-3$.
+Such $n'$ lie below $140{,}316$, so the finite-range criterion $C(n)$ covers them anyway.
+Alternatively, state \code{RegimeBoundary} for $n\ge N_0+3$, or use the same-$n$ swap where it applies.
+Case K is unaffected.
+
+%=====================================================================
+\section{Numerical sanity checks}
+\label{sec:checks}
+%=====================================================================
+
+Script \code{agents/m3/m3\_checks.py} (run \code{nice python3 -I m3\_checks.py}, about 90\,s, under 100\,MB); output in \code{agents/m3/out\_checks.txt}.
+All checks pass.
+
+\begin{description}[leftmargin=2.2em]
+\item[C1] Lemmas~\ref{lem:sizes} and \ref{lem:residues}(i),(ii): incremental counts against the formulas, for every $n\le200{,}000$.
+\item[C2] Lemma~\ref{lem:consec}: all $666{,}666$ consecutive unit pairs below $2\cdot10^6$ are coprime.
+\item[C3] Theorem~\ref{thm:K}: the cycle $(c_0,\dots,c_{2m})$ is checked to be a valid $C_{2m+1}$ (formula $c_i=3i+1+(i\bmod2)$, $c_{2m}=6m+1\le n$), for every $n\le3000$ with $6\nmid n$ and every $1\le m\le n/6$, in the worst case $A=\Ub(n)$. That is $623{,}750$ cycles. A negative control confirms that $n\equiv0$, $m=n/6$ lacks units.
+\item[C4] Lemma~\ref{lem:restrict}(iii),(iv) and $n'\ge n_0$ for $n\ge n_0$: worst-case slack exactly $[b\in\{3,4\}]$, for all $99{,}993$ values $n\in[12,200{,}000]$ with $b\in\{3,4,5\}$.
+\item[C5] Theorem~\ref{thm:R}: 3{,}000 random Case R instances ($n\le3000$) with $A''$ built explicitly, checking the instance properties and $r_{n'}(A'')=a$. In 18 of them $A''$ fell into Case K at $n'$, and there all units were present.
+\item[C6] End to end, $n\in[12,41]$: 270 Case K and 270 Case R triples $(n,A,m)$. For Case R the cycle was found by exhaustive search in $A''$ (or by Theorem~\ref{thm:K} at $n'$) and checked to be a cycle in $A$.
+\item[C7] Lemma~\ref{lem:swap}: 19{,}105 random swaps preserve the cycle.
+\end{description}
+
+%=====================================================================
+\section{Dependencies and gaps}
+\label{sec:gaps}
+%=====================================================================
+
+\begin{itemize}
+\item \textbf{Case K ($\kappa>2$):} fully proved, for all $n$, by an explicit cycle.
+It uses only that consecutive units differ by $2$ or $4$.
+It depends on no other lemma of the project.
+\item \textbf{Case R ($\rho_T>1$, $\kappa\le2$):} proved \emph{relative to} $\mathrm{NB}(n')$ with $n'=6\lfloor n/6\rfloor+2\in[n-3,n)$.
+For $n\ge n_0$, $\mathrm{NB}(n')$ is supplied by \code{RegimeSmallKappa}, \code{RegimeStrip} and \code{RegimeBox}.
+The reduced instance $A''$ has $\rho_T$ just below $1$ and $\kappa\in(1,2]$, so in substance it relies on the $ib=19$ boxes and possibly the strip.
+I found no standalone argument for Case R: it is essentially the general problem restricted to $A\subseteq\Eb\cup\Ub$.
+\item \textbf{Effect on the Lean specification:} \code{RegimeBoundary} is no longer an independent hypothesis.
+It follows from the other three regimes by elementary counting (Corollary~\ref{cor:regime}), so \code{asymTop\_of\_remaining} can drop \code{hBd}.
+No new analytic or computational assumption is introduced.
+\item \textbf{Not done:} the Lean formalisation itself.
+The estimate is about 150--250 lines, using only existing lemmas and \code{omega}.
+\end{itemize}
+
+\end{document}

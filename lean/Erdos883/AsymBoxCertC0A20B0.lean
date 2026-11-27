@@ -1,0 +1,135 @@
+import Erdos883.AsymBoxCertP0
+import Erdos883.AsymBoxCertS
+
+/-! BoxCertificates (G5, `agents/g5/gen/gencert.py`): plateau 0 (`nref = 81578`), column
+`ia = 20`, rows `ib = 0..4`. Hints `(M, kind, jj, orientation)` from the compiled
+evaluation of the checker (`agents/g5/eval/keval kmin`). -/
+
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+namespace Erdos883.AsymBoxCert.C0
+
+open Erdos883.Asym Erdos883.Asym.Box Erdos883.AsymBoxCert
+
+theorem s20_00_0 : segOK KP0 81578 256 34 TU0 TT0 20 0 0
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_00_1 : segOK KP0 81578 256 34 TU0 TT0 20 0 5
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_00_2 : segOK KP0 81578 256 34 TU0 TT0 20 0 10
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_00_3 : segOK KP0 81578 256 34 TU0 TT0 20 0 15
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 11, true)] = true := by
+  decide +kernel
+
+theorem r20_00 : ∀ ic, ic ≤ 19 → BoxP KP0 81578 256 34 (gbox 20 0 ic) := by
+  intro ic hic
+  rcases (show (0 ≤ ic ∧ ic < 5) ∨ (5 ≤ ic ∧ ic < 10) ∨ (10 ≤ ic ∧ ic < 15) ∨ (15 ≤ ic ∧ ic < 20) by omega) with h | h | h | h
+  · exact segOK_sound rfl rfl plat0_ok s20_00_0 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_00_1 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_00_2 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_00_3 (n := 5) rfl ic h.1 (by omega)
+
+theorem s20_01_0 : segOK KP0 81578 256 34 TU0 TT0 20 1 0
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_01_1 : segOK KP0 81578 256 34 TU0 TT0 20 1 5
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_01_2 : segOK KP0 81578 256 34 TU0 TT0 20 1 10
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_01_3 : segOK KP0 81578 256 34 TU0 TT0 20 1 15
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 11, true)] = true := by
+  decide +kernel
+
+theorem r20_01 : ∀ ic, ic ≤ 19 → BoxP KP0 81578 256 34 (gbox 20 1 ic) := by
+  intro ic hic
+  rcases (show (0 ≤ ic ∧ ic < 5) ∨ (5 ≤ ic ∧ ic < 10) ∨ (10 ≤ ic ∧ ic < 15) ∨ (15 ≤ ic ∧ ic < 20) by omega) with h | h | h | h
+  · exact segOK_sound rfl rfl plat0_ok s20_01_0 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_01_1 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_01_2 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_01_3 (n := 5) rfl ic h.1 (by omega)
+
+theorem s20_02_0 : segOK KP0 81578 256 34 TU0 TT0 20 2 0
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_02_1 : segOK KP0 81578 256 34 TU0 TT0 20 2 5
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_02_2 : segOK KP0 81578 256 34 TU0 TT0 20 2 10
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_02_3 : segOK KP0 81578 256 34 TU0 TT0 20 2 15
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 11, true)] = true := by
+  decide +kernel
+
+theorem r20_02 : ∀ ic, ic ≤ 19 → BoxP KP0 81578 256 34 (gbox 20 2 ic) := by
+  intro ic hic
+  rcases (show (0 ≤ ic ∧ ic < 5) ∨ (5 ≤ ic ∧ ic < 10) ∨ (10 ≤ ic ∧ ic < 15) ∨ (15 ≤ ic ∧ ic < 20) by omega) with h | h | h | h
+  · exact segOK_sound rfl rfl plat0_ok s20_02_0 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_02_1 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_02_2 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_02_3 (n := 5) rfl ic h.1 (by omega)
+
+theorem s20_03_0 : segOK KP0 81578 256 34 TU0 TT0 20 3 0
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_03_1 : segOK KP0 81578 256 34 TU0 TT0 20 3 5
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_03_2 : segOK KP0 81578 256 34 TU0 TT0 20 3 10
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_03_3 : segOK KP0 81578 256 34 TU0 TT0 20 3 15
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 11, true)] = true := by
+  decide +kernel
+
+theorem r20_03 : ∀ ic, ic ≤ 19 → BoxP KP0 81578 256 34 (gbox 20 3 ic) := by
+  intro ic hic
+  rcases (show (0 ≤ ic ∧ ic < 5) ∨ (5 ≤ ic ∧ ic < 10) ∨ (10 ≤ ic ∧ ic < 15) ∨ (15 ≤ ic ∧ ic < 20) by omega) with h | h | h | h
+  · exact segOK_sound rfl rfl plat0_ok s20_03_0 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_03_1 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_03_2 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_03_3 (n := 5) rfl ic h.1 (by omega)
+
+theorem s20_04_0 : segOK KP0 81578 256 34 TU0 TT0 20 4 0
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_04_1 : segOK KP0 81578 256 34 TU0 TT0 20 4 5
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_04_2 : segOK KP0 81578 256 34 TU0 TT0 20 4 10
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true)] = true := by
+  decide +kernel
+
+theorem s20_04_3 : segOK KP0 81578 256 34 TU0 TT0 20 4 15
+    [(50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 12, true), (50, Kind.UU, 11, true)] = true := by
+  decide +kernel
+
+theorem r20_04 : ∀ ic, ic ≤ 19 → BoxP KP0 81578 256 34 (gbox 20 4 ic) := by
+  intro ic hic
+  rcases (show (0 ≤ ic ∧ ic < 5) ∨ (5 ≤ ic ∧ ic < 10) ∨ (10 ≤ ic ∧ ic < 15) ∨ (15 ≤ ic ∧ ic < 20) by omega) with h | h | h | h
+  · exact segOK_sound rfl rfl plat0_ok s20_04_0 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_04_1 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_04_2 (n := 5) rfl ic h.1 (by omega)
+  · exact segOK_sound rfl rfl plat0_ok s20_04_3 (n := 5) rfl ic h.1 (by omega)
+
+end Erdos883.AsymBoxCert.C0

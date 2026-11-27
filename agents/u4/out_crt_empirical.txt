@@ -1,0 +1,4 @@
+ALL n<= 2000000, all 513 families: units max|dev| = 42.0001 (family size 506, n=1737526), range [-42.000,38.986]  bound (2/3)C = 532.667
+                                  T     max|dev| = 32.9620 (family size 506, n=868215), range [-29.150,32.962]  bound C = 799 (sharp form C/2 = 399.5)
+exact identity count-model = sum_T c_T theta_T(n) verified at family 506 for 50 sample n (incl. 81578, 140317, 2000000)
+cert-family hypothesis #{units: cert<=y} <= q F_U(y) (atom 533): min slack over 50 n x 452 y = 498.660 at (1999999, 0.7765904324378308)

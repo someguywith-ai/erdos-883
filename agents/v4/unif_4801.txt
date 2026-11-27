@@ -1,0 +1,7 @@
+interval evals 4346
+n=4801: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=4802: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=4806: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=5555: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=6543: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=6544: lost options 0, G decreases 0, side-cond lost 0 [] []

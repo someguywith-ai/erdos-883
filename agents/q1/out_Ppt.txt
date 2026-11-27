@@ -1,0 +1,5 @@
+Ppt n=500 N=167 NT=83 q=83 W=3 W2=5 points=2578 fails=0
+Ppt n=2000 N=667 NT=333 q=333 W=3 W2=6 points=2534 fails=0
+Ppt n=10000 N=3333 NT=1667 q=1666 W=4 W2=7 points=2558 fails=0
+Ppt n=50000 N=16667 NT=8333 q=8333 W=4 W2=8 points=2557 fails=0
+Ppt n=140316 N=46772 NT=23386 q=23386 W=5 W2=8 points=2552 fails=0

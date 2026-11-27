@@ -1,0 +1,1 @@
+[float n=84590] boxes 12180; explicit worst 0.020518854 at [0.6, 0.0, 0.95]; bulk worst 0.021598214 at [0.6, 0.0, 0.95]; strip worst 0.2811; nstripboxes 19; noopt 0

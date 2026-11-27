@@ -1,0 +1,7 @@
+n=44 N=15 bud=14 m=1: none nodes=680
+n=44 N=15 bud=14 m=2: none nodes=1796
+n=44 N=15 bud=14 m=3: none nodes=7942
+n=44 N=15 bud=14 m=4: none nodes=35537
+n=44 N=15 bud=14 m=5: none nodes=135596
+n=44 N=15 bud=14 m=6: none nodes=479084
+n=44 N=15 bud=14 m=7: none nodes=1468233

@@ -1,0 +1,15 @@
+== EPS=61/10000000 TAIL=35e-6 n=81578 M=400 crit1000
+ explicit: boxes 18 no-option 0; worst G_pv gap 5.0562 demands (= 12134933/2400000) at 3/5,0,19/20 RUNS 8 opt ('UU', 3, 1); S2-form gap of that option 3.0562; #gap<0: 0; #gap<5: 0
+ ALL BOXES PASS (G_pv >= 0, exact): True ; min gap over both models: 5.056222083333333
+== EPS=6107812/1000000000000 TAIL=35e-6 n=81578 M=400 crit1000
+ explicit: boxes 18 no-option 0; worst G_pv gap 5.0562 demands (= 12134933/2400000) at 3/5,0,19/20 RUNS 8 opt ('UU', 3, 1); S2-form gap of that option 3.0562; #gap<0: 0; #gap<5: 0
+ ALL BOXES PASS (G_pv >= 0, exact): True ; min gap over both models: 5.056222083333333
+== EPS=6108593/1000000000000 TAIL=35e-6 n=81578 M=400 crit1000
+ explicit: boxes 18 no-option 0; worst G_pv gap -7.6903 demands (= -18456817/2400000) at 3/5,0,19/20 RUNS 8 opt ('UU', 3, 1); S2-form gap of that option -9.6903; #gap<0: 1; #gap<5: 1
+ ALL BOXES PASS (G_pv >= 0, exact): False ; min gap over both models: -7.6903404166666665
+== EPS=62/10000000 TAIL=35e-6 n=81578 M=400 crit1000
+ explicit: boxes 18 no-option 0; worst G_pv gap -7.6903 demands (= -18456817/2400000) at 3/5,0,19/20 RUNS 8 opt ('UU', 3, 1); S2-form gap of that option -9.6903; #gap<0: 1; #gap<5: 1
+ ALL BOXES PASS (G_pv >= 0, exact): False ; min gap over both models: -7.6903404166666665
+== EPS=0 TAIL=35e-6 n=81578 M=400 crit1000
+ explicit: boxes 18 no-option 0; worst G_pv gap 5.0562 demands (= 12134933/2400000) at 3/5,0,19/20 RUNS 8 opt ('UU', 3, 1); S2-form gap of that option 3.0562; #gap<0: 0; #gap<5: 0
+ ALL BOXES PASS (G_pv >= 0, exact): True ; min gap over both models: 5.056222083333333

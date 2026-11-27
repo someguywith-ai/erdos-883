@@ -1,0 +1,6 @@
+interval evals 6458
+n=50000: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=50001: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=65432: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=81577: lost options 0, G decreases 0, side-cond lost 0 [] []
+n=81578: lost options 0, G decreases 0, side-cond lost 0 [] []

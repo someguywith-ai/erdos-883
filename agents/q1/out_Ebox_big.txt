@@ -1,0 +1,4 @@
+Ebox n=600 boxes=271 (famA=63 famB=115 famC=93 UU0=98) points=12219 claimfail=0 nooption=0
+Ebox n=1000 boxes=270 (famA=48 famB=76 famC=146 UU0=59) points=12419 claimfail=0 nooption=0
+Ebox n=1999 boxes=500 (famA=79 famB=106 famC=315 UU0=85) points=23238 claimfail=0 nooption=0
+Ebox n=3000 boxes=738 (famA=107 famB=148 famC=483 UU0=124) points=34731 claimfail=0 nooption=0

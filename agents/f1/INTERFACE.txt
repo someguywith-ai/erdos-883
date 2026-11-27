@@ -1,0 +1,113 @@
+F1 INTERFACE NOTES (mid range n in [4801, 81578))            -- first version, 2026-11-23
+=====================================================================================
+
+Files (F1 owns): lean/Erdos883/MidBox.lean   computable evaluator (transcription of agents/m1/m1core.py)
+                 lean/Erdos883/MidSpec.lean  definitions + open Props (NO proofs)
+                 lean/Erdos883/MidMain.lean  proved reductions (MainConjecture from the open Props)
+                 lean/Erdos883/MidFast.lean, MidModel*.lean, MidCerts/   certificate side (kernel checks)
+Namespace: Erdos883.Mid.  Reuses Erdos883.Asym.{StatementAt, Inst, kA, InBox, GridBox, StripBox, n0}
+and Erdos883.Asym.Box.{Built, Item, Kind, runsAt, massBelow, slackPv}, Erdos883.Assembly.Supplies.
+
+INTERVALS  (structure Iv := (N1 N2 e thrc : ℕ); e = 2^W2(N2), thrc = 2^max(5,W(N2))+2 = 34)
+  ivs = [(4801,6544,64,34),(6545,10000,128,34),(10000,16000,128,34),(16000,25000,128,34),
+         (25000,33648,128,34),(33649,50000,256,34),(50000,81578,256,34)]
+  IvConstsOK I (proved by F1): ∀ a b ∈ [1,N2], 2^ω5(ab) ≤ e  and  ∀ a ∈ [1,N2], ω5(a) ≤ 4.
+
+MODEL INTERFACE (the ONLY thing the soundness proofs may assume about the socket-value model)
+  structure Model where QU QT FU FT : ℚ → ℚ      -- U = units (x%6∈{1,5}), T = x%6=3
+     Q·(s) : model quantile at position s (q-units),  F·(y) : model mass (q-units) of values < y.
+  ModelValid I mdl : Prop :=
+     (∀ s, 0 ≤ QU s) ∧ Monotone QU ∧ (∀ s, 0 ≤ QT s) ∧ Monotone QT ∧
+     ∀ n, N1 ≤ n → n ≤ N2 →
+       (∀ s, #{x ∈ Icc 1 n | Uc x ∧ rho5 x < QU s} < max 1 (s * (n/6)))   -- "rank R ≥ s q ⇒ ρ ≥ Q(s)"
+     ∧ (same for T with QT)
+     ∧ (∀ y, #{x ∈ Icc 1 n | Uc x ∧ rho5 x < y} ≤ (n/6) * FU y)          -- mass upper bound
+     ∧ (same for T with FT)
+  (count form of M1's Lemma "validity of the interval model" (a),(b); the s≤0 / vacuous cases are
+   built in.)  F1 will construct the concrete two-sided model from kernel-checked sorted ρ tables and
+   prove ModelValid for it -- F3 does NOT need to do Lemma twosided/valid.
+
+EVALUATOR (MidBox.lean; mirrors m1core.py line by line, exact ℚ):
+  Ctx (mdl, u := 6/N1, M, THR := thrc*u);  boxparGen; buildExplicit (= build_explicit),
+  buildWindows (= build_windows), buildTOnly (= build_tonly), slack = Asym.Box.slackPv K0 with
+  K0 = {C0 := 6, RES := 16, tail := 0}, sideOK (tight-option side condition of m1run.side_ok).
+  BoxPasses I mdl ia ib ic   : ∃ M ∈ [400,200,100,50,25,12], ∃ opt ∈ Box.options, the option builds
+                               and slackPv ≥ 0 and sideOK      (last κ-box has κ_hi = 2 + u1)
+  StripPasses I mdl ia : Prop  := ∀ sb ∈ stripSubs ia, ∃ M ∈ Ms, stripSubG (slackI I) I mdl M sb... = true  (Ms = [400,200,100,50,25,12])
+                               (CHANGED 20:10: M is now a free parameter, admissible iff M ≥ 2 and
+                                (M+2)u1 ≤ window length for BOTH windows (ctxForM); M1's choice
+                                min(400,⌊ℓq1⌋−2) is one instance. Needed to make the kernel check cheap.)
+  smallkPasses I mdl : Bool    (10 sub-boxes, conditions (i),(ii),(iii) of m1smallk)
+
+OPEN PROPS FOR F2/F3 (stated in MidSpec.lean; they are the targets):
+  MidBoxSound : ∀ I ∈ ivs, ∀ mdl, ModelValid I mdl → ∀ ia ib ic, GridBox ia ib ic → ¬ StripBox ia ib ic →
+     BoxPasses I mdl ia ib ic → ∀ n, N1 ≤ n → n ≤ N2 → ∀ A m, Inst n A m → 3*kA A ≤ n → 6*Rr n A ≤ n →
+     InBox n A m ia ib ic → Supplies A m
+  MidStripSound : same shape, StripBox ia ib ic, StripPasses I mdl ia.
+  MidSmallKSound : ∀ I ∈ ivs, ∀ mdl, ModelValid I mdl → smallkPasses I mdl = true →
+     ∀ n ∈ [N1,N2], ∀ A m, Inst n A m → 120 * kA A < n → Supplies A m
+  (Boundary points κ>2, ρ_T>1 are NOT in these: MidMain handles them via AsymBoundary.caseK/caseR.)
+  Internally these are Domination + Lemma X/Prop 9.2 + pool lemma + M1–M5 + Cell Lemma (+Step 0)
+  + Shift Lemma + Uniform Lemma (u ≤ u1, e(n) ≤ e, THR) -- F2: Cell*/Shift*, F3: Link*.
+  Please name your intermediate Props/theorems and tell me (agents/f2/NOTES, agents/f3/NOTES); I will
+  align MidSpec if a statement needs to change (e.g. if you need an extra field in ModelValid,
+  ask -- e.g. "QU s ≤ 1" can be added and checked by the certificate).
+
+CERTIFICATE PROPS (F1):
+  MidBoxCerts   : ∀ I ∈ ivs, ∃ mdl, ModelValid I mdl ∧ ∀ nonstrip grid box, BoxPasses I mdl ia ib ic
+  MidStripCerts : ∀ I ∈ ivs, ∃ mdl, ModelValid I mdl ∧ ∀ ia ∈ [1,19], StripPasses I mdl ia
+  MidSmallKCerts: ∀ I ∈ ivs, ∃ mdl, ModelValid I mdl ∧ smallkPasses I mdl = true
+
+TOP (MidMain.lean, proved, no sorry):
+  Mid.mainConjecture_of_open (hlow : MainConjectureUpTo 4800)
+     (asym: Asym.RegimeSmallKappa, Asym.RegimeStrip, Asym.BoxCertificates, Asym.BoxSound)
+     (mid: MidBoxCerts, MidBoxSound, MidStripCerts, MidStripSound, MidSmallKCerts, MidSmallKSound)
+     : MainConjecture
+
+UPDATE 20:15
+  * All three Sound Props now also take `IvConstsOK I` as hypothesis (proved: Mid.ivConsts_ok).
+  * The evaluator checks are generic in the slack function (boxCheckG / stripSubG / smallkSubG sl);
+    the spec instance is sl = slackI I = Box.slackPv K0 · I.u1 I.e. MidFast.lean proves a fast
+    O(L log L) evaluator conservative (fastSlack_le) -- soundness provers only see slackPv.
+  * MidMain.lean is fully proved: Mid.mainConjecture_of_open (see file header).
+  * Box certificates will use the SMALLEST passing M (agents/f1/minM.py): on [4801,6544] 11,491 boxes
+    pass with M = 12 and 670 with M = 25 (all 12,161). So the soundness proof must handle small M
+    (M ≥ 12 for boxes; window condition (M+2)u1 ≤ ℓ is enforced by NMIN in buildExplicit).
+
+UPDATE 20:55  StripPasses changed again (final): ∀ sb ∈ stripSubs ia, ∃ Mb Mt : ℕ,
+  stripSubG (slackI I) I mdl Mb Mt sb... = true, separate cell numbers for the bridge window (Mb) and the
+  block window (Mt); ctxForM requires 2 ≤ M ≤ 400 exactly as M1 (M1 itself uses M = 10, and M = 2 for the T-window of the corner sub-box κ,ρ_T ∈ [199/200,1] of strip box 19; F2: the Cell Lemma is needed for M = 2 there, as in U3 WindowHyp 2 ≤ M) and (M+2) u1 ≤ window length (else the check fails).
+  (A single M for both windows fails 6 sub-boxes of strip box ia = 19 on [4801,6544].)
+  Box certificates: M ∈ Ms = [400,200,100,50,25,12] (so M ≥ 12 everywhere).
+
+UPDATE 20:45  small-κ also takes a free admissible M (same reason: kernel memory at M = 400 > 2.5 GB):
+  smallkSubG sl I mdl M rl rh   (ctxForM: 2 ≤ M ≤ 400, (M+2)u1 ≤ window length)
+  SmallkPasses I mdl : Prop := ∀ i < 10, ∃ M, smallkSubG (slackI I) I mdl M (i/200) (min (i/200+1/200) H) = true
+  MidSmallKCerts : ∀ I ∈ ivs, ∃ mdl, ModelValid I mdl ∧ SmallkPasses I mdl
+  MidSmallKSound : ∀ I ∈ ivs, IvConstsOK I → ∀ mdl, ModelValid I mdl → SmallkPasses I mdl → ∀ n ∈ I, ...
+  On [4801,6544] all ten sub-boxes pass with M = 12.
+STATUS 20:45 (all built, standard axioms):
+  MidSpec / MidBox / MidMain (mainConjecture_of_open) / MidFast (fastSlack_le) / MidModel (twoSided_valid)
+  / MidCertLib / MidFinal (Erdos883.erdos883_of_open: MainConjecture from 4 asym + 6 mid open Props).
+  Certificates for [4801,6544]: lean/Erdos883/MidCerts/I04801*.lean, building in background
+  (agents/f1/drive_I04801.sh, log agents/f1/build_log.txt), ~1.4 s/box, ~3.3 s/strip sub-box.
+
+UPDATE 2026-11-24 09:35 (after restart)
+  * NEW lean/Erdos883/MidChains.lean (proved, std axioms): F2's requested evaluator glue.
+      chainL_eq        : chainL b ch = (insertionSort (chainPairs (b.items.zip b.tags) ch)).map snd  (= runsAt's chain)
+      chain_interior   : L items tagged (f,(i-1)%2,(i-1)/2) for 1 ≤ i ≤ L-2 (bitems / non-reversed form)
+                         ⇒ sorted chain (f,c) = (range ((L-1-c)/2)).map (fun a => LB(item 2a+c+1))
+      chain_bulk       : n items tagged (f, i%2, i/2) (buildTOnly) ⇒ (range ((n+1-c)/2)).map (LB(item 2a+c))
+      chain_bulk_rev   : n items tagged (f,(n-1-i)%2,(n-1-i)/2) (reversed T-block) ⇒ (range ((n+1-c)/2)).map (LB(item n-1-(2a+c)))
+      also insertionSort_of_inc / insertionSort_of_dec, chainPairs_reverse.
+    Still to glue by the consumer: Built.items.zip Built.tags = all (zip_map), filterMap over
+    bitems ++ titems, family filter (bridge f=0 vs T f=1), titems' tag test `i = 0 ∨ i = Lt-1`.
+  * Hints now require a cushion of ≥ 2 demands (minM.py arg 5): with lower-bound 2^-32 tables and the
+    conservative sweep, box (14,0,17) of [4801,6544] (exact gap 0.26 demands) failed in the kernel.
+  * MidFast.runsAt_eq : runsAt b v = chains.foldl (· + runsChain v (chainL b ch) none) 0  (rfl).
+
+UPDATE 2026-11-24 12:45  [4801,6544] FULLY KERNEL-CHECKED: Erdos883.MidCerts.I04801.{boxCert,stripCert,smallkCert}
+  (std axioms). 12,161 boxes + 1,045 strip sub-boxes + 10 small-κ sub-boxes, ~4.5 h CPU, peak anon ≤ 1.75 GB.
+  Hints (cushion 2) exist and pass for all 7 intervals; agents/f1/drive_rest.sh builds the other six
+  (~4-6 h each) and then Erdos883.MidCertsAll (midBoxCerts, midStripCerts, midSmallKCerts,
+  Erdos883.erdos883_of_sound : 4 asym Props + MidBoxSound + MidStripSound + MidSmallKSound → MainConjecture).

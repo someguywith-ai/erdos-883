@@ -1,0 +1,7 @@
+incremental: max_t sum_T|c_T| = 799 at family size 506 (threshold rho=0.934372)
+direct submask enumeration agrees at 9 family sizes
+max over families with threshold >= 5/9 (the ones cert<=y, y>=1/2 can produce): 799; min rho_31 = 0.45856
+units: units([1,M]) - M/3 over M mod 6: [Fraction(-1, 3), Fraction(0, 1), Fraction(1, 3), Fraction(2, 3)]  => with frac(n/P_T)/3 in [0,1/3): theta_U in (-2/3, 2/3]
+T    : #T([1,M])  - M/6 over M mod 6: [Fraction(-1, 3), Fraction(-1, 6), Fraction(0, 1), Fraction(1, 6), Fraction(1, 3), Fraction(1, 2)]  => with frac/6 in [0,1/6): theta_T in (-1/2, 1/2]
+so |error| <= (2/3)*C = 532.667 (units), (1/2)*C = 399.5 (T); manuscript uses c_U=533, c_T=799 (conservative)
+main-term identity sum_T c_T/P_T == sum_{S in F} d(S): True

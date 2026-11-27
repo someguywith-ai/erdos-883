@@ -1,0 +1,18 @@
+import Erdos883.AsymBoxCertC3A15B0
+import Erdos883.AsymBoxCertC3A15B1
+import Erdos883.AsymBoxCertC3A15B2
+import Erdos883.AsymBoxCertC3A15B3
+
+/-! BoxCertificates (G5): plateau 3, column `ia = 15`. -/
+
+namespace Erdos883.AsymBoxCert.C3
+
+open Erdos883.Asym Erdos883.Asym.Box Erdos883.AsymBoxCert
+
+theorem col15 : ∀ ib ic, ib ≤ 15 → ib ≤ 19 → ic ≤ 19 →
+    BoxP KP3 1616615 1024 66 (gbox 15 ib ic) := by
+  intro ib ic h1 h2 h3
+  interval_cases ib
+  exacts [r15_00 ic h3, r15_01 ic h3, r15_02 ic h3, r15_03 ic h3, r15_04 ic h3, r15_05 ic h3, r15_06 ic h3, r15_07 ic h3, r15_08 ic h3, r15_09 ic h3, r15_10 ic h3, r15_11 ic h3, r15_12 ic h3, r15_13 ic h3, r15_14 ic h3, r15_15 ic h3]
+
+end Erdos883.AsymBoxCert.C3

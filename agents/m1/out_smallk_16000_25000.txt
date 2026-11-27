@@ -1,0 +1,3 @@
+[M1 small-kappa] N1=16000 N2=25000 h=1/20 g=1/200 e=128 W=4 v_min=576/1001=0.57542 RES=16 FAIL=0 time=0s
+ min slack of (i) (demands): 1249.196 at rl=0 (M=400); (ii) slack 1489.3 demands; (iii) slack 1504.3
+ SMALL-KAPPA PASSES: True

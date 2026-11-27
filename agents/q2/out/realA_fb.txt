@@ -1,0 +1,102 @@
+20 {'cfg': 40, 'posviol': 0, 'hallviol': 0, 'cycleok': 40, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 21, 'm1viol': 0}
+21 {'cfg': 80, 'posviol': 0, 'hallviol': 0, 'cycleok': 80, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 45, 'm1viol': 0}
+22 {'cfg': 120, 'posviol': 0, 'hallviol': 0, 'cycleok': 120, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 69, 'm1viol': 0}
+23 {'cfg': 160, 'posviol': 0, 'hallviol': 0, 'cycleok': 160, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 98, 'm1viol': 0}
+24 {'cfg': 200, 'posviol': 0, 'hallviol': 0, 'cycleok': 200, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 156, 'm1viol': 0}
+25 {'cfg': 240, 'posviol': 0, 'hallviol': 0, 'cycleok': 240, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 224, 'm1viol': 0}
+26 {'cfg': 280, 'posviol': 0, 'hallviol': 0, 'cycleok': 280, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 292, 'm1viol': 0}
+27 {'cfg': 320, 'posviol': 0, 'hallviol': 0, 'cycleok': 320, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 368, 'm1viol': 0}
+28 {'cfg': 360, 'posviol': 0, 'hallviol': 0, 'cycleok': 360, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 444, 'm1viol': 0}
+29 {'cfg': 400, 'posviol': 0, 'hallviol': 0, 'cycleok': 400, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 532, 'm1viol': 0}
+30 {'cfg': 440, 'posviol': 0, 'hallviol': 0, 'cycleok': 440, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 664, 'm1viol': 0}
+31 {'cfg': 480, 'posviol': 0, 'hallviol': 0, 'cycleok': 480, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 814, 'm1viol': 0}
+32 {'cfg': 520, 'posviol': 0, 'hallviol': 0, 'cycleok': 520, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 964, 'm1viol': 0}
+33 {'cfg': 560, 'posviol': 0, 'hallviol': 0, 'cycleok': 560, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 1129, 'm1viol': 0}
+34 {'cfg': 600, 'posviol': 0, 'hallviol': 0, 'cycleok': 600, 'nocycle': 0, 'badcycle': 0, 'modelfail': 0, 'm1chk': 1294, 'm1viol': 0}
+35 {'cfg': 640, 'posviol': 0, 'hallviol': 0, 'cycleok': 639, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 1480, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+36 {'cfg': 680, 'posviol': 0, 'hallviol': 0, 'cycleok': 679, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 1728, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+37 {'cfg': 720, 'posviol': 0, 'hallviol': 0, 'cycleok': 719, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 2004, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+38 {'cfg': 760, 'posviol': 0, 'hallviol': 0, 'cycleok': 759, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 2280, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+39 {'cfg': 800, 'posviol': 0, 'hallviol': 0, 'cycleok': 799, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 2580, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+40 {'cfg': 840, 'posviol': 0, 'hallviol': 0, 'cycleok': 839, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 2880, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+41 {'cfg': 880, 'posviol': 0, 'hallviol': 0, 'cycleok': 879, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 3212, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+42 {'cfg': 920, 'posviol': 0, 'hallviol': 0, 'cycleok': 919, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 3627, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+43 {'cfg': 960, 'posviol': 0, 'hallviol': 0, 'cycleok': 959, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 4082, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+44 {'cfg': 1000, 'posviol': 0, 'hallviol': 0, 'cycleok': 999, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 4537, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+45 {'cfg': 1040, 'posviol': 0, 'hallviol': 0, 'cycleok': 1039, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 5027, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+46 {'cfg': 1080, 'posviol': 0, 'hallviol': 0, 'cycleok': 1079, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 5517, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+47 {'cfg': 1120, 'posviol': 0, 'hallviol': 0, 'cycleok': 1119, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 6052, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+48 {'cfg': 1160, 'posviol': 0, 'hallviol': 0, 'cycleok': 1159, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 6694, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+49 {'cfg': 1200, 'posviol': 0, 'hallviol': 0, 'cycleok': 1199, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 7390, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+50 {'cfg': 1240, 'posviol': 0, 'hallviol': 0, 'cycleok': 1239, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 8086, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+51 {'cfg': 1280, 'posviol': 0, 'hallviol': 0, 'cycleok': 1279, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 8830, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+52 {'cfg': 1320, 'posviol': 0, 'hallviol': 0, 'cycleok': 1319, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 9574, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+53 {'cfg': 1360, 'posviol': 0, 'hallviol': 0, 'cycleok': 1359, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 10378, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+54 {'cfg': 1400, 'posviol': 0, 'hallviol': 0, 'cycleok': 1399, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 11316, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+55 {'cfg': 1440, 'posviol': 0, 'hallviol': 0, 'cycleok': 1439, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 12324, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+56 {'cfg': 1480, 'posviol': 0, 'hallviol': 0, 'cycleok': 1479, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 13332, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+57 {'cfg': 1520, 'posviol': 0, 'hallviol': 0, 'cycleok': 1519, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 14403, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+58 {'cfg': 1560, 'posviol': 0, 'hallviol': 0, 'cycleok': 1559, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 15474, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+59 {'cfg': 1600, 'posviol': 0, 'hallviol': 0, 'cycleok': 1599, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 16622, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+60 {'cfg': 1640, 'posviol': 0, 'hallviol': 0, 'cycleok': 1639, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 17934, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+61 {'cfg': 1680, 'posviol': 0, 'hallviol': 0, 'cycleok': 1679, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 19334, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+62 {'cfg': 1720, 'posviol': 0, 'hallviol': 0, 'cycleok': 1719, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 20734, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+63 {'cfg': 1760, 'posviol': 0, 'hallviol': 0, 'cycleok': 1759, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 22214, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+64 {'cfg': 1800, 'posviol': 0, 'hallviol': 0, 'cycleok': 1799, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 23694, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+65 {'cfg': 1840, 'posviol': 0, 'hallviol': 0, 'cycleok': 1839, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 25270, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+66 {'cfg': 1880, 'posviol': 0, 'hallviol': 0, 'cycleok': 1879, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 27043, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+67 {'cfg': 1920, 'posviol': 0, 'hallviol': 0, 'cycleok': 1919, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 28924, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+68 {'cfg': 1960, 'posviol': 0, 'hallviol': 0, 'cycleok': 1959, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 30805, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+69 {'cfg': 2000, 'posviol': 0, 'hallviol': 0, 'cycleok': 1999, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 32785, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+70 {'cfg': 2040, 'posviol': 0, 'hallviol': 0, 'cycleok': 2039, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 34765, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+71 {'cfg': 2080, 'posviol': 0, 'hallviol': 0, 'cycleok': 2079, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 36862, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+72 {'cfg': 2120, 'posviol': 0, 'hallviol': 0, 'cycleok': 2119, 'nocycle': 1, 'badcycle': 0, 'modelfail': 0, 'm1chk': 39192, 'm1viol': 0, 'nocycle_t0': 1, 't0_has_t1_alternative': 1}
+73 {'cfg': 2160, 'posviol': 0, 'hallviol': 0, 'cycleok': 2158, 'nocycle': 2, 'badcycle': 0, 'modelfail': 0, 'm1chk': 41652, 'm1viol': 0, 'nocycle_t0': 2, 't0_has_t1_alternative': 2}
+74 {'cfg': 2200, 'posviol': 0, 'hallviol': 0, 'cycleok': 2198, 'nocycle': 2, 'badcycle': 0, 'modelfail': 0, 'm1chk': 44112, 'm1viol': 0, 'nocycle_t0': 2, 't0_has_t1_alternative': 2}
+75 {'cfg': 2240, 'posviol': 0, 'hallviol': 0, 'cycleok': 2238, 'nocycle': 2, 'badcycle': 0, 'modelfail': 0, 'm1chk': 46692, 'm1viol': 0, 'nocycle_t0': 2, 't0_has_t1_alternative': 2}
+76 {'cfg': 2280, 'posviol': 0, 'hallviol': 0, 'cycleok': 2278, 'nocycle': 2, 'badcycle': 0, 'modelfail': 0, 'm1chk': 49272, 'm1viol': 0, 'nocycle_t0': 2, 't0_has_t1_alternative': 2}
+77 {'cfg': 2320, 'posviol': 0, 'hallviol': 0, 'cycleok': 2318, 'nocycle': 2, 'badcycle': 0, 'modelfail': 0, 'm1chk': 51992, 'm1viol': 0, 'nocycle_t0': 2, 't0_has_t1_alternative': 2}
+78 {'cfg': 2360, 'posviol': 0, 'hallviol': 0, 'cycleok': 2358, 'nocycle': 2, 'badcycle': 0, 'modelfail': 0, 'm1chk': 54984, 'm1viol': 0, 'nocycle_t0': 2, 't0_has_t1_alternative': 2}
+79 {'cfg': 2400, 'posviol': 0, 'hallviol': 0, 'cycleok': 2398, 'nocycle': 2, 'badcycle': 0, 'modelfail': 0, 'm1chk': 58130, 'm1viol': 0, 'nocycle_t0': 2, 't0_has_t1_alternative': 2}
+80 {'cfg': 2440, 'posviol': 0, 'hallviol': 0, 'cycleok': 2437, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 61276, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+81 {'cfg': 2480, 'posviol': 0, 'hallviol': 0, 'cycleok': 2477, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 64565, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+82 {'cfg': 2520, 'posviol': 0, 'hallviol': 0, 'cycleok': 2517, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 67854, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+83 {'cfg': 2560, 'posviol': 0, 'hallviol': 0, 'cycleok': 2557, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 71308, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+84 {'cfg': 2600, 'posviol': 0, 'hallviol': 0, 'cycleok': 2597, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 75076, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+85 {'cfg': 2640, 'posviol': 0, 'hallviol': 0, 'cycleok': 2637, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 79024, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+86 {'cfg': 2680, 'posviol': 0, 'hallviol': 0, 'cycleok': 2677, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 82972, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+87 {'cfg': 2720, 'posviol': 0, 'hallviol': 0, 'cycleok': 2717, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 87088, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+88 {'cfg': 2760, 'posviol': 0, 'hallviol': 0, 'cycleok': 2757, 'nocycle': 3, 'badcycle': 0, 'modelfail': 0, 'm1chk': 91204, 'm1viol': 0, 'nocycle_t0': 3, 't0_has_t1_alternative': 3}
+89 {'cfg': 2800, 'posviol': 0, 'hallviol': 0, 'cycleok': 2796, 'nocycle': 4, 'badcycle': 0, 'modelfail': 0, 'm1chk': 95512, 'm1viol': 0, 'nocycle_t0': 4, 't0_has_t1_alternative': 4}
+90 {'cfg': 2840, 'posviol': 0, 'hallviol': 0, 'cycleok': 2836, 'nocycle': 4, 'badcycle': 0, 'modelfail': 0, 'm1chk': 100179, 'm1viol': 0, 'nocycle_t0': 4, 't0_has_t1_alternative': 4}
+91 {'cfg': 2880, 'posviol': 0, 'hallviol': 0, 'cycleok': 2875, 'nocycle': 5, 'badcycle': 0, 'modelfail': 0, 'm1chk': 105054, 'm1viol': 0, 'nocycle_t0': 5, 't0_has_t1_alternative': 5}
+92 {'cfg': 2920, 'posviol': 0, 'hallviol': 0, 'cycleok': 2915, 'nocycle': 5, 'badcycle': 0, 'modelfail': 0, 'm1chk': 109929, 'm1viol': 0, 'nocycle_t0': 5, 't0_has_t1_alternative': 5}
+93 {'cfg': 2960, 'posviol': 0, 'hallviol': 0, 'cycleok': 2955, 'nocycle': 5, 'badcycle': 0, 'modelfail': 0, 'm1chk': 114999, 'm1viol': 0, 'nocycle_t0': 5, 't0_has_t1_alternative': 5}
+94 {'cfg': 3000, 'posviol': 0, 'hallviol': 0, 'cycleok': 2995, 'nocycle': 5, 'badcycle': 0, 'modelfail': 0, 'm1chk': 120069, 'm1viol': 0, 'nocycle_t0': 5, 't0_has_t1_alternative': 5}
+95 {'cfg': 3040, 'posviol': 0, 'hallviol': 0, 'cycleok': 3033, 'nocycle': 7, 'badcycle': 0, 'modelfail': 0, 'm1chk': 125360, 'm1viol': 0, 'nocycle_t0': 7, 't0_has_t1_alternative': 7}
+96 {'cfg': 3080, 'posviol': 0, 'hallviol': 0, 'cycleok': 3073, 'nocycle': 7, 'badcycle': 0, 'modelfail': 0, 'm1chk': 131058, 'm1viol': 0, 'nocycle_t0': 7, 't0_has_t1_alternative': 7}
+97 {'cfg': 3120, 'posviol': 0, 'hallviol': 0, 'cycleok': 3112, 'nocycle': 8, 'badcycle': 0, 'modelfail': 0, 'm1chk': 136994, 'm1viol': 0, 'nocycle_t0': 8, 't0_has_t1_alternative': 8}
+98 {'cfg': 3160, 'posviol': 0, 'hallviol': 0, 'cycleok': 3151, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 142930, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+99 {'cfg': 3200, 'posviol': 0, 'hallviol': 0, 'cycleok': 3191, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 149090, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+100 {'cfg': 3240, 'posviol': 0, 'hallviol': 0, 'cycleok': 3231, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 155250, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+101 {'cfg': 3280, 'posviol': 0, 'hallviol': 0, 'cycleok': 3271, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 161662, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+102 {'cfg': 3320, 'posviol': 0, 'hallviol': 0, 'cycleok': 3311, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 168532, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+103 {'cfg': 3360, 'posviol': 0, 'hallviol': 0, 'cycleok': 3351, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 175672, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+104 {'cfg': 3400, 'posviol': 0, 'hallviol': 0, 'cycleok': 3391, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 182812, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+105 {'cfg': 3440, 'posviol': 0, 'hallviol': 0, 'cycleok': 3431, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 190207, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+106 {'cfg': 3480, 'posviol': 0, 'hallviol': 0, 'cycleok': 3471, 'nocycle': 9, 'badcycle': 0, 'modelfail': 0, 'm1chk': 197602, 'm1viol': 0, 'nocycle_t0': 9, 't0_has_t1_alternative': 9}
+107 {'cfg': 3520, 'posviol': 0, 'hallviol': 0, 'cycleok': 3510, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 205282, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+108 {'cfg': 3560, 'posviol': 0, 'hallviol': 0, 'cycleok': 3550, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 213474, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+109 {'cfg': 3600, 'posviol': 0, 'hallviol': 0, 'cycleok': 3590, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 221970, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+110 {'cfg': 3640, 'posviol': 0, 'hallviol': 0, 'cycleok': 3630, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 230466, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+111 {'cfg': 3680, 'posviol': 0, 'hallviol': 0, 'cycleok': 3670, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 239250, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+112 {'cfg': 3720, 'posviol': 0, 'hallviol': 0, 'cycleok': 3710, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 248034, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+113 {'cfg': 3760, 'posviol': 0, 'hallviol': 0, 'cycleok': 3750, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 257138, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+114 {'cfg': 3800, 'posviol': 0, 'hallviol': 0, 'cycleok': 3790, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 266811, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+115 {'cfg': 3840, 'posviol': 0, 'hallviol': 0, 'cycleok': 3830, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 276824, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+116 {'cfg': 3880, 'posviol': 0, 'hallviol': 0, 'cycleok': 3870, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 286837, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+117 {'cfg': 3920, 'posviol': 0, 'hallviol': 0, 'cycleok': 3910, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 297173, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+118 {'cfg': 3960, 'posviol': 0, 'hallviol': 0, 'cycleok': 3950, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 307509, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+119 {'cfg': 4000, 'posviol': 0, 'hallviol': 0, 'cycleok': 3990, 'nocycle': 10, 'badcycle': 0, 'modelfail': 0, 'm1chk': 318202, 'm1viol': 0, 'nocycle_t0': 10, 't0_has_t1_alternative': 10}
+120 {'cfg': 4040, 'posviol': 0, 'hallviol': 0, 'cycleok': 4028, 'nocycle': 12, 'badcycle': 0, 'modelfail': 0, 'm1chk': 329524, 'm1viol': 0, 'nocycle_t0': 12, 't0_has_t1_alternative': 12}
+TOTAL {'cfg': 4040, 'posviol': 0, 'hallviol': 0, 'cycleok': 4028, 'nocycle': 12, 'badcycle': 0, 'modelfail': 0, 'm1chk': 329524, 'm1viol': 0, 'nocycle_t0': 12, 't0_has_t1_alternative': 12}

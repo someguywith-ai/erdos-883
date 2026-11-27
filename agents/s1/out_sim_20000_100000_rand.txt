@@ -1,0 +1,1 @@
+n in [20000,100000] bridges=rand instances=100 stats={'minslack': 3108, 'ok': 100} failures=[]

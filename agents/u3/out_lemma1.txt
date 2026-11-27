@@ -1,0 +1,3 @@
+B max need -1.0 (claimed E = 0 ) at M,q,N,ell*q = 2 39 12 11.0
+K max need -1.0 (claimed E = 1 ) at M,q,N,ell*q = 2 53/3 12 11.0
+L max need -1.6666666666666667 (claimed E = 1 ) at M,q,N,ell*q = 2 27 9 8.666666666666666

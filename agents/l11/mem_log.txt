@@ -1,0 +1,222 @@
+08:13:00 pid=1734 anon=2031 rss=3714 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:02 pid=1734 anon=2229 rss=3912 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:04 pid=1734 anon=2387 rss=4070 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:06 pid=1734 anon=2629 rss=4313 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:08 pid=1734 anon=2895 rss=4579 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:10 pid=530 anon=2101 rss=3757 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:10 pid=1734 anon=3119 rss=4803 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:12 pid=1734 anon=3373 rss=5057 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:14 pid=530 anon=2045 rss=3701 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:14 pid=1734 anon=3571 rss=5254 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:16 pid=530 anon=2266 rss=3922 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:16 pid=1734 anon=3791 rss=5474 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:18 pid=1734 anon=4011 rss=5694 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:20 pid=530 anon=2136 rss=3792 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:20 pid=1734 anon=4231 rss=5914 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:22 pid=530 anon=2399 rss=4055 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:22 pid=1734 anon=4359 rss=6042 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:24 pid=530 anon=2516 rss=4172 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:24 pid=1734 anon=4359 rss=6042 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:26 pid=1734 anon=4359 rss=6042 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:28 pid=530 anon=2221 rss=3877 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:28 pid=1734 anon=4359 rss=6042 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/b1.lean 
+08:13:30 pid=530 anon=2471 rss=4126 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:32 pid=530 anon=2713 rss=4369 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:34 pid=530 anon=2967 rss=4623 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:13:36 pid=530 anon=2956 rss=4611 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/CnCerts2/N1703.lean -o /home/user/e
+08:15:07 pid=3486 anon=2021 rss=2429 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:15:09 pid=3486 anon=2037 rss=2445 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:16:54 pid=2510 anon=2035 rss=3694 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/A1705.lean 
+08:16:56 pid=2510 anon=2256 rss=3915 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/A1705.lean 
+08:16:58 pid=2510 anon=2559 rss=4219 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/A1705.lean 
+08:17:00 pid=2510 anon=2840 rss=4498 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/A1705.lean 
+08:17:02 pid=2510 anon=2867 rss=4525 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/A1705.lean 
+08:17:04 pid=2510 anon=2832 rss=4490 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/A1705.lean 
+08:19:36 pid=5168 anon=2096 rss=3760 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:40 pid=5168 anon=2129 rss=3794 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:42 pid=5168 anon=2260 rss=3924 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:46 pid=5168 anon=2166 rss=3830 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:48 pid=5168 anon=2382 rss=4047 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:50 pid=5168 anon=2524 rss=4188 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:54 pid=5168 anon=2095 rss=3760 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:56 pid=5168 anon=2312 rss=3977 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:19:58 pid=5168 anon=2498 rss=4162 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:01 pid=5168 anon=2725 rss=4391 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:03 pid=5168 anon=2978 rss=4642 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:05 pid=5168 anon=2960 rss=4624 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:07 pid=5168 anon=2028 rss=3692 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:09 pid=5168 anon=2224 rss=3888 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:11 pid=5168 anon=2477 rss=4144 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:13 pid=5168 anon=2662 rss=4326 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:15 pid=5168 anon=2808 rss=4473 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:17 pid=5168 anon=2935 rss=4602 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:19 pid=5168 anon=3121 rss=4785 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:21 pid=5168 anon=3331 rss=4997 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:23 pid=5168 anon=3623 rss=5287 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:25 pid=5168 anon=3861 rss=5528 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:27 pid=5168 anon=4051 rss=5715 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:29 pid=5168 anon=4245 rss=5909 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:32 pid=5168 anon=4260 rss=5924 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:34 pid=5168 anon=4260 rss=5924 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/B1705.lean 
+08:20:34 pid=8806 anon=2131 rss=3842 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:36 pid=8806 anon=2485 rss=4196 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:38 pid=8806 anon=2831 rss=4544 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:40 pid=8806 anon=3111 rss=4824 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:42 pid=8806 anon=3409 rss=5122 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:44 pid=8806 anon=3709 rss=5422 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:46 pid=8806 anon=3970 rss=5681 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:48 pid=8806 anon=4120 rss=5833 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:50 pid=8806 anon=4352 rss=6065 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:52 pid=8806 anon=4604 rss=6315 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:54 pid=8806 anon=4858 rss=6571 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:56 pid=8806 anon=5174 rss=6885 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:20:58 pid=8806 anon=5436 rss=7149 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:00 pid=8806 anon=5712 rss=7425 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:02 pid=8806 anon=5968 rss=7679 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:04 pid=8806 anon=6226 rss=7939 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:06 pid=8806 anon=6494 rss=8205 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:09 pid=8806 anon=6754 rss=8465 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:11 pid=8806 anon=7006 rss=8717 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:13 pid=8806 anon=7258 rss=8971 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:15 pid=8806 anon=7483 rss=9196 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:17 pid=8806 anon=7727 rss=9439 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:19 pid=8806 anon=8023 rss=9735 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:21 pid=8806 anon=8071 rss=9783 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:23 pid=8806 anon=8071 rss=9783 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:25 pid=8806 anon=8071 rss=9783 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:27 pid=8806 anon=8071 rss=9783 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:29 pid=8806 anon=8071 rss=9783 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:31 pid=8806 anon=8071 rss=9783 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:33 pid=8806 anon=8045 rss=9756 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:35 pid=8806 anon=2700 rss=4412 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:52 pid=8806 anon=2146 rss=3858 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:54 pid=8806 anon=2402 rss=4114 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:56 pid=8806 anon=2638 rss=4352 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:21:58 pid=8806 anon=2917 rss=4628 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:00 pid=8806 anon=3186 rss=4898 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:02 pid=8806 anon=3449 rss=5160 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:04 pid=8806 anon=3722 rss=5434 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:06 pid=8806 anon=3973 rss=5684 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:08 pid=8806 anon=4100 rss=5811 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:10 pid=8806 anon=4354 rss=6065 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:12 pid=8806 anon=4624 rss=6336 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:14 pid=8806 anon=4862 rss=6573 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:16 pid=8806 anon=5096 rss=6807 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:18 pid=8806 anon=5346 rss=7058 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:20 pid=8806 anon=5634 rss=7345 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:22 pid=8806 anon=5890 rss=7602 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:24 pid=8806 anon=6155 rss=7867 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:26 pid=8806 anon=6408 rss=8119 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:28 pid=8806 anon=6657 rss=8368 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:30 pid=8806 anon=6897 rss=8608 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:32 pid=8806 anon=7146 rss=8858 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:34 pid=8806 anon=7361 rss=9073 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:36 pid=8806 anon=7605 rss=9316 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:38 pid=8806 anon=8020 rss=9732 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:40 pid=8806 anon=8020 rss=9732 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:42 pid=8806 anon=8079 rss=9790 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:44 pid=8806 anon=8079 rss=9790 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:46 pid=8806 anon=8079 rss=9790 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:48 pid=8806 anon=8079 rss=9790 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:50 pid=8806 anon=8079 rss=9790 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:52 pid=8806 anon=8079 rss=9790 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:54 pid=8806 anon=8054 rss=9765 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:22:56 pid=8806 anon=6286 rss=7700 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:13 pid=8806 anon=2145 rss=3680 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:15 pid=8806 anon=2425 rss=3959 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:15 pid=9734 anon=2040 rss=3532 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:17 pid=8806 anon=2664 rss=4199 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:19 pid=8806 anon=2970 rss=4503 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:19 pid=9734 anon=2131 rss=3623 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:21 pid=8806 anon=3232 rss=4766 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:21 pid=9734 anon=2165 rss=3657 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:23 pid=8806 anon=3497 rss=5032 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:23 pid=9734 anon=2027 rss=3519 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:25 pid=8806 anon=3699 rss=5233 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:25 pid=9734 anon=2264 rss=3756 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:27 pid=8806 anon=3978 rss=5512 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:27 pid=9734 anon=2327 rss=3819 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:29 pid=8806 anon=4119 rss=5653 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:29 pid=9734 anon=2069 rss=3561 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:31 pid=8806 anon=4390 rss=5925 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:31 pid=9734 anon=2300 rss=3792 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:33 pid=8806 anon=4645 rss=6179 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:33 pid=9734 anon=2506 rss=3998 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:35 pid=8806 anon=4886 rss=6420 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:36 pid=9734 anon=2585 rss=4077 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:38 pid=8806 anon=5158 rss=6692 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:38 pid=9734 anon=2008 rss=3501 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:40 pid=8806 anon=5443 rss=6977 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:40 pid=9734 anon=2253 rss=3746 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:42 pid=8806 anon=5682 rss=7215 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:42 pid=9734 anon=2483 rss=3975 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:44 pid=8806 anon=5953 rss=7486 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:44 pid=9734 anon=2696 rss=4188 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:46 pid=8806 anon=6189 rss=7723 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:46 pid=9734 anon=2979 rss=4471 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:48 pid=8806 anon=6408 rss=7881 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:48 pid=9734 anon=3035 rss=4467 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:50 pid=8806 anon=6654 rss=7800 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:50 pid=9734 anon=2101 rss=3228 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:52 pid=8806 anon=6865 rss=8010 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:52 pid=9734 anon=2168 rss=3293 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:54 pid=8806 anon=7082 rss=8097 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:54 pid=9734 anon=2402 rss=3400 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:56 pid=8806 anon=7317 rss=8044 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:56 pid=9734 anon=2621 rss=3326 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:23:58 pid=8806 anon=7545 rss=7909 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:23:58 pid=9734 anon=2842 rss=3185 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:00 pid=8806 anon=7797 rss=8159 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:24:00 pid=9734 anon=3056 rss=3400 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:02 pid=8806 anon=8014 rss=8178 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:24:02 pid=9734 anon=3303 rss=3456 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:05 pid=8806 anon=8045 rss=8049 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:24:05 pid=9734 anon=3496 rss=3499 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:07 pid=8806 anon=8053 rss=8056 /root/lean-dl/lean-4.36.0-linux/bin/lean /home/user/erdos883/lean/Erdos883/AsymCRT.lean -o /home/user/erdos883
+08:24:07 pid=9734 anon=3488 rss=3490 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:10 pid=9734 anon=3488 rss=3494 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:12 pid=9734 anon=3738 rss=3747 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:14 pid=9734 anon=3962 rss=3972 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:16 pid=9734 anon=4178 rss=4188 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:18 pid=9734 anon=4190 rss=4200 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:24:20 pid=9734 anon=4190 rss=4201 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:25:29 pid=14742 anon=2271 rss=2679 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:31 pid=14742 anon=2615 rss=3025 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:33 pid=14742 anon=2953 rss=3361 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:35 pid=14742 anon=3269 rss=3677 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:37 pid=14742 anon=3613 rss=4023 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:40 pid=14742 anon=3967 rss=4375 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:42 pid=14742 anon=4011 rss=4419 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:44 pid=14742 anon=4011 rss=4419 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:46 pid=14742 anon=4011 rss=4419 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:25:48 pid=14742 anon=3997 rss=4406 lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratchpad/crt_test.lean 
+08:27:28 pid=13783 anon=2119 rss=3761 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:27:30 pid=13783 anon=2361 rss=4003 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:27:32 pid=13783 anon=2563 rss=4206 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:27:34 pid=13783 anon=2773 rss=4415 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:27:36 pid=13783 anon=2867 rss=4509 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:27:38 pid=13783 anon=2867 rss=4509 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:30 pid=18768 anon=2003 rss=3663 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:32 pid=18768 anon=2044 rss=3703 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:46 pid=18768 anon=2196 rss=3855 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:48 pid=18768 anon=2448 rss=4107 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:50 pid=18768 anon=2666 rss=4325 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:52 pid=18768 anon=2896 rss=4556 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:54 pid=18768 anon=3102 rss=4761 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:56 pid=18768 anon=3331 rss=4990 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:32:58 pid=18768 anon=3401 rss=5060 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:33:00 pid=18768 anon=3534 rss=5193 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:33:02 pid=18768 anon=3534 rss=5193 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:33:05 pid=18768 anon=3525 rss=5185 /root/lean-dl/lean-4.36.0-linux/bin/lean /tmp/claude-0/-home-user/077f5d16-8b2a-5a67-b0e8-659c705f245b/scratch
+08:34:23 pid=22746 anon=2016 rss=3732 lean Erdos883/CnCheck4.lean 
+08:34:25 pid=22746 anon=2079 rss=3797 lean Erdos883/CnCheck4.lean 
+08:34:27 pid=22746 anon=2110 rss=3826 lean Erdos883/CnCheck4.lean 
+08:34:29 pid=22746 anon=2078 rss=3796 lean Erdos883/CnCheck4.lean 
+08:36:32 pid=24207 anon=2011 rss=3727 lean Erdos883/CnCheck4.lean 
+08:36:34 pid=24207 anon=2040 rss=3757 lean Erdos883/CnCheck4.lean 
+08:36:36 pid=24207 anon=2056 rss=3772 lean Erdos883/CnCheck4.lean 
+08:36:38 pid=24207 anon=2021 rss=3738 lean Erdos883/CnCheck4.lean 
+08:36:40 pid=24207 anon=2021 rss=3738 lean Erdos883/CnCheck4.lean 
+08:39:39 pid=26588 anon=2014 rss=3732 lean Erdos883/CnCheck4.lean 
+08:39:41 pid=26588 anon=2042 rss=3760 lean Erdos883/CnCheck4.lean 
+08:39:43 pid=26588 anon=2064 rss=3782 lean Erdos883/CnCheck4.lean 

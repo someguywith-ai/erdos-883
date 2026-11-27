@@ -1,0 +1,83 @@
+import Erdos883.MidCerts.I06545A19P1
+
+/-! Box rows `ib ∈ [16, 19]` of column `ia = 19` on `[6545, 10000]` (F1, agents/f1/gen_mid.py).
+Hints: the smallest passing cell number `M` and an option, from agents/f1/minM.py. -/
+
+set_option maxRecDepth 100000
+set_option Elab.async false
+
+namespace Erdos883.MidCerts.I06545
+
+open Erdos883.Mid Erdos883.Asym Erdos883.Asym.Box
+
+theorem r19_16_0 : boxSegOK I mdl 19 16 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_16_1 : boxSegOK I mdl 19 16 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_16_2 : boxSegOK I mdl 19 16 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_16_3 : boxSegOK I mdl 19 16 15
+    [(25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (50, Kind.UU, 3, false)] = true := by
+  decide +kernel
+
+theorem r19_17_0 : boxSegOK I mdl 19 17 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_17_1 : boxSegOK I mdl 19 17 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_17_2 : boxSegOK I mdl 19 17 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_17_3 : boxSegOK I mdl 19 17 15
+    [(25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (50, Kind.UU, 7, false)] = true := by
+  decide +kernel
+
+theorem r19_18_0 : boxSegOK I mdl 19 18 0
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_18_1 : boxSegOK I mdl 19 18 5
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_18_2 : boxSegOK I mdl 19 18 10
+    [(12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (12, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false)] = true := by
+  decide +kernel
+
+theorem r19_18_3 : boxSegOK I mdl 19 18 15
+    [(25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (25, Kind.UU, 12, false), (50, Kind.UU, 0, false)] = true := by
+  decide +kernel
+
+theorem r19_19_0 : boxSegOK I mdl 19 19 0
+    [(12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (12, Kind.UU, 0, false)] = true := by
+  decide +kernel
+
+theorem r19_19_1 : boxSegOK I mdl 19 19 5
+    [(12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (12, Kind.UU, 0, false)] = true := by
+  decide +kernel
+
+theorem r19_19_2 : boxSegOK I mdl 19 19 10
+    [(12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (12, Kind.UU, 0, false), (25, Kind.UU, 0, false), (25, Kind.UU, 0, false)] = true := by
+  decide +kernel
+
+theorem r19_19_3 : boxSegOK I mdl 19 19 15
+    [(25, Kind.UU, 0, false), (25, Kind.UU, 0, false), (25, Kind.UU, 0, false), (25, Kind.UU, 0, false), (12, Kind.UU, 0, false)] = true := by
+  decide +kernel
+
+theorem col19 : ∀ ib, ib ≤ 19 → ib ≤ 19 → ∀ ic, ic ≤ 19 → ¬ StripBox 19 ib ic →
+    BoxPasses I mdl 19 ib ic := by
+  intro ib h1 h2
+  interval_cases ib
+  exacts [boxRow_of_segs (boxSeg_sound r19_00_0) (boxSeg_sound r19_00_1) (boxSeg_sound r19_00_2) (boxSeg_sound r19_00_3), boxRow_of_segs (boxSeg_sound r19_01_0) (boxSeg_sound r19_01_1) (boxSeg_sound r19_01_2) (boxSeg_sound r19_01_3), boxRow_of_segs (boxSeg_sound r19_02_0) (boxSeg_sound r19_02_1) (boxSeg_sound r19_02_2) (boxSeg_sound r19_02_3), boxRow_of_segs (boxSeg_sound r19_03_0) (boxSeg_sound r19_03_1) (boxSeg_sound r19_03_2) (boxSeg_sound r19_03_3), boxRow_of_segs (boxSeg_sound r19_04_0) (boxSeg_sound r19_04_1) (boxSeg_sound r19_04_2) (boxSeg_sound r19_04_3), boxRow_of_segs (boxSeg_sound r19_05_0) (boxSeg_sound r19_05_1) (boxSeg_sound r19_05_2) (boxSeg_sound r19_05_3), boxRow_of_segs (boxSeg_sound r19_06_0) (boxSeg_sound r19_06_1) (boxSeg_sound r19_06_2) (boxSeg_sound r19_06_3), boxRow_of_segs (boxSeg_sound r19_07_0) (boxSeg_sound r19_07_1) (boxSeg_sound r19_07_2) (boxSeg_sound r19_07_3), boxRow_of_segs (boxSeg_sound r19_08_0) (boxSeg_sound r19_08_1) (boxSeg_sound r19_08_2) (boxSeg_sound r19_08_3), boxRow_of_segs (boxSeg_sound r19_09_0) (boxSeg_sound r19_09_1) (boxSeg_sound r19_09_2) (boxSeg_sound r19_09_3), boxRow_of_segs (boxSeg_sound r19_10_0) (boxSeg_sound r19_10_1) (boxSeg_sound r19_10_2) (boxSeg_sound r19_10_3), boxRow_of_segs (boxSeg_sound r19_11_0) (boxSeg_sound r19_11_1) (boxSeg_sound r19_11_2) (boxSeg_sound r19_11_3), boxRow_of_segs (boxSeg_sound r19_12_0) (boxSeg_sound r19_12_1) (boxSeg_sound r19_12_2) (boxSeg_sound r19_12_3), boxRow_of_segs (boxSeg_sound r19_13_0) (boxSeg_sound r19_13_1) (boxSeg_sound r19_13_2) (boxSeg_sound r19_13_3), boxRow_of_segs (boxSeg_sound r19_14_0) (boxSeg_sound r19_14_1) (boxSeg_sound r19_14_2) (boxSeg_sound r19_14_3), boxRow_of_segs (boxSeg_sound r19_15_0) (boxSeg_sound r19_15_1) (boxSeg_sound r19_15_2) (boxSeg_sound r19_15_3), boxRow_of_segs (boxSeg_sound r19_16_0) (boxSeg_sound r19_16_1) (boxSeg_sound r19_16_2) (boxSeg_sound r19_16_3), boxRow_of_segs (boxSeg_sound r19_17_0) (boxSeg_sound r19_17_1) (boxSeg_sound r19_17_2) (boxSeg_sound r19_17_3), boxRow_of_segs (boxSeg_sound r19_18_0) (boxSeg_sound r19_18_1) (boxSeg_sound r19_18_2) (boxSeg_sound r19_18_3), boxRow_of_segs (boxSeg_sound r19_19_0) (boxSeg_sound r19_19_1) (boxSeg_sound r19_19_2) (boxSeg_sound r19_19_3)]
+
+end Erdos883.MidCerts.I06545

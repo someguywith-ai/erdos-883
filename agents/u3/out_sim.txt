@@ -1,0 +1,3 @@
+rows 6366 skipped options 10
+E max violation (need-E): -3.0 ('3/5,3/5,1/4', 200, 100000, ('E', 'UU', 12, 1), 'ext', 0) | max need: -2.0 | max need w/o D: 321.75 | max need w/o RUNS: 0.0 | hyp failures (real): 0
+B max violation (need-E): -4.0 ('3/5,3/5,1/4', 200, 100000, ('B', 12), 'ext', 0) | max need: -2.0 | max need w/o D: 162.33333333333334 | max need w/o RUNS: 0.0 | hyp failures (real): 0

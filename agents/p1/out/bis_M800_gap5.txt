@@ -1,0 +1,18 @@
+  n=78000: worst gap -72.7407 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -78.74071428571429)
+  n=82558: worst gap 44.0268 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 42.02683354166667)
+  n=80279: worst gap -27.8015 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -29.801471622023808)
+  n=81418: worst gap 1.3050 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -0.6950209226190476)
+  n=81988: worst gap 22.5323 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 20.53231255952381)
+  n=81703: worst gap 15.0768 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 13.076770818452381)
+  n=81560: worst gap 8.1779 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 6.17793869047619)
+  n=81489: worst gap 7.9218 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 5.921849508928571)
+  n=81453: worst gap 1.4285 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -0.5715141517857143)
+  n=81471: worst gap 1.4920 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -0.5079963839285714)
+  n=81480: worst gap 7.8894 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 5.8893875)
+  n=81475: worst gap 1.5061 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -0.4938813244047619)
+  n=81477: worst gap 1.5132 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -0.48682379464285713)
+  n=81478: worst gap 1.5167 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form -0.48329502976190475)
+  n=81479: worst gap 7.8858 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 5.885780610119047)
+[FORM=pv M=800 RES=16 GAP>=5] least passing n on crit set (bisection) = 81479
+  n=81479: worst gap 7.8858 demands (E box ['3/5', '0', '19/20'] opt ('TU', 3, 0); S2-form 5.885780610119047)
+ scan every n in [81379,81478]: passing n = []

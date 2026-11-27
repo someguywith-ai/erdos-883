@@ -1,0 +1,4 @@
+n 84590 need 0.019328060645466365 = 32699213/1691800000
+[EXACT n=84590 cU=533 cT=799 eps=61/10000000] explicit worst margin 9719863/473704000 = 0.02051885 at ['3/5', '0', '19/20']; bulk worst 2419/112000 = 0.02159821 at ['3/5', '0', '19/20']; strip worst 0.281144 at k=49/200; boxes without option: explicit 0 bulk 0
+level0 (H=1/20): boxes 12161 failing 0 worst passing 0.020518853545674093
+RESULT n=84590: unresolved boxes 0, leaves 12161, worst leaf margin 9719863/473704000 = 0.02051885, need 0.01932806 -> ALL EXACT OK

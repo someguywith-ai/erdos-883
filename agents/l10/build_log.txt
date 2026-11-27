@@ -1,0 +1,17 @@
+605 107 chunks rc=0 time=99.7s peakRSS=2819MB 
+605-607 114 chunks; [605,607] N=203 NT=101 W=3 W2=5 q=101 PASS fails=0 leaves=1623 evals=356607; rc=0 time=110.2s peakRSS=2906MB 
+611-613 115 chunks; [611,613] N=205 NT=102 W=3 W2=5 q=102 PASS fails=0 leaves=1632 evals=361495; rc=0 time=113.9s peakRSS=2926MB 
+617-619 118 chunks; [617,619] N=207 NT=103 W=3 W2=5 q=103 PASS fails=0 leaves=1657 evals=373259; rc=0 time=117.8s peakRSS=2858MB 
+623-625 122 chunks; [623,625] N=209 NT=104 W=3 W2=5 q=104 PASS fails=0 leaves=1753 evals=403847; rc=0 time=130.1s peakRSS=2877MB 
+629-631 122 chunks; [629,631] N=211 NT=105 W=3 W2=5 q=105 PASS fails=0 leaves=1687 evals=388727; rc=0 time=124.3s peakRSS=2953MB 
+635-637 124 chunks; [635,637] N=213 NT=106 W=3 W2=5 q=106 PASS fails=0 leaves=1707 evals=397941; rc=0 time=125.9s peakRSS=2940MB 
+641-643 125 chunks; [641,643] N=215 NT=107 W=3 W2=5 q=107 PASS fails=0 leaves=1715 evals=403593; rc=0 time=131.8s peakRSS=2946MB 
+647-649 128 chunks; [647,649] N=217 NT=108 W=3 W2=5 q=108 PASS fails=0 leaves=1774 evals=425062; rc=0 time=149.0s peakRSS=2946MB 
+653-655 129 chunks; [653,655] N=219 NT=109 W=3 W2=5 q=109 PASS fails=0 leaves=1749 evals=418490; rc=0 time=139.4s peakRSS=2976MB 
+659-661 131 chunks; [659,661] N=221 NT=110 W=3 W2=5 q=110 PASS fails=0 leaves=1744 evals=420314; rc=0 time=142.9s peakRSS=3010MB 
+665-667 132 chunks; [665,667] N=223 NT=111 W=3 W2=5 q=111 PASS fails=0 leaves=1772 evals=432920; rc=0 time=145.8s peakRSS=3030MB 
+671-673 134 chunks; [671,673] N=225 NT=112 W=3 W2=5 q=112 PASS fails=0 leaves=1855 evals=461091; rc=0 time=149.9s peakRSS=3036MB 
+677-679 135 chunks; [677,679] N=227 NT=113 W=3 W2=5 q=113 PASS fails=0 leaves=1799 evals=446430; rc=0 time=143.2s peakRSS=3062MB 
+683-685 136 chunks; [683,685] N=229 NT=114 W=3 W2=5 q=114 PASS fails=0 leaves=1809 evals=452912; rc=0 time=158.0s peakRSS=3078MB 
+689-691 138 chunks; [689,691] N=231 NT=115 W=3 W2=5 q=115 PASS fails=0 leaves=1822 evals=460227; rc=0 time=158.5s peakRSS=3103MB 
+695-697 139 chunks; [695,697] N=233 NT=116 W=3 W2=5 q=116 PASS fails=0 leaves=1893 evals=487498; rc=0 time=172.6s peakRSS=3075MB 

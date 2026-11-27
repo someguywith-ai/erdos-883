@@ -1,0 +1,9 @@
+OK Erdos883.CnMain: 19 constants replayed in 8087 ms
+[Erdos883.CnMain exit=0 peakRSS=7276MB]
+OK Erdos883.CnCerts.N0600: 25 constants replayed in 40157 ms
+[Erdos883.CnCerts.N0600 exit=0 peakRSS=7356MB]
+OK Erdos883.CnCerts.N0504: 25 constants replayed in 27494 ms
+[Erdos883.CnCerts.N0504 exit=0 peakRSS=6854MB]
+OK Erdos883.SmallN: 51 constants replayed in 64522 ms
+[Erdos883.SmallN exit=0 peakRSS=10082MB]
+DONE

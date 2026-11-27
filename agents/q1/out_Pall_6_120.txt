@@ -1,0 +1,887 @@
+  FAIL n=6 D=0 r=0 m=1 k=1
+  FAIL n=6 D=0 r=1 m=1 k=2
+  FAIL n=6 D=1 r=0 m=1 k=2
+6 N=2 NT=1 q=1 points=3 fails=3
+  FAIL n=7 D=0 r=0 m=1 k=1
+  FAIL n=7 D=0 r=1 m=1 k=2
+  FAIL n=7 D=1 r=0 m=1 k=2
+  FAIL n=7 D=1 r=1 m=1 k=3
+  FAIL n=7 D=2 r=0 m=1 k=3
+7 N=3 NT=1 q=1 points=5 fails=5
+  FAIL n=8 D=0 r=0 m=1 k=1
+  FAIL n=8 D=0 r=1 m=1 k=2
+  FAIL n=8 D=1 r=0 m=1 k=2
+  FAIL n=8 D=1 r=1 m=1 k=3
+  FAIL n=8 D=2 r=0 m=1 k=3
+8 N=3 NT=1 q=1 points=5 fails=5
+  FAIL n=9 D=0 r=0 m=1 k=1
+  FAIL n=9 D=0 r=1 m=1 k=2
+  FAIL n=9 D=0 r=2 m=1 k=3
+  FAIL n=9 D=1 r=0 m=1 k=2
+  FAIL n=9 D=1 r=1 m=1 k=3
+  FAIL n=9 D=2 r=0 m=1 k=3
+9 N=3 NT=2 q=1 points=6 fails=6
+  FAIL n=10 D=0 r=0 m=1 k=1
+  FAIL n=10 D=0 r=1 m=1 k=2
+  FAIL n=10 D=1 r=0 m=1 k=2
+  FAIL n=10 D=2 r=0 m=1 k=3
+10 N=3 NT=2 q=1 points=6 fails=4
+  FAIL n=11 D=0 r=1 m=1 k=2
+  FAIL n=11 D=0 r=2 m=1 k=3
+  FAIL n=11 D=1 r=0 m=1 k=2
+  FAIL n=11 D=1 r=1 m=1 k=3
+  FAIL n=11 D=2 r=0 m=1 k=3
+  FAIL n=11 D=3 r=0 m=1 k=4
+11 N=4 NT=2 q=1 points=9 fails=6
+  FAIL n=12 D=0 r=1 m=1 k=2
+  FAIL n=12 D=0 r=1 m=2 k=2
+  FAIL n=12 D=0 r=2 m=1 k=3
+  FAIL n=12 D=0 r=2 m=2 k=3
+  FAIL n=12 D=1 r=0 m=1 k=2
+  FAIL n=12 D=1 r=0 m=2 k=2
+  FAIL n=12 D=1 r=1 m=1 k=3
+  FAIL n=12 D=1 r=1 m=2 k=3
+  FAIL n=12 D=2 r=0 m=1 k=3
+  FAIL n=12 D=2 r=0 m=2 k=3
+  FAIL n=12 D=3 r=0 m=1 k=4
+  FAIL n=12 D=3 r=0 m=2 k=4
+12 N=4 NT=2 q=2 points=18 fails=12
+  FAIL n=13 D=0 r=1 m=1 k=2
+  FAIL n=13 D=0 r=1 m=2 k=2
+  FAIL n=13 D=0 r=2 m=1 k=3
+  FAIL n=13 D=0 r=2 m=2 k=3
+  FAIL n=13 D=1 r=0 m=2 k=2
+  FAIL n=13 D=1 r=1 m=1 k=3
+  FAIL n=13 D=1 r=1 m=2 k=3
+  FAIL n=13 D=1 r=2 m=1 k=4
+  FAIL n=13 D=1 r=2 m=2 k=4
+  FAIL n=13 D=2 r=0 m=1 k=3
+  FAIL n=13 D=2 r=0 m=2 k=3
+  FAIL n=13 D=2 r=1 m=1 k=4
+  FAIL n=13 D=2 r=1 m=2 k=4
+  FAIL n=13 D=3 r=0 m=1 k=4
+  FAIL n=13 D=3 r=0 m=2 k=4
+  FAIL n=13 D=3 r=1 m=2 k=5
+  FAIL n=13 D=4 r=0 m=1 k=5
+  FAIL n=13 D=4 r=0 m=2 k=5
+13 N=5 NT=2 q=2 points=24 fails=18
+  FAIL n=14 D=0 r=1 m=1 k=2
+  FAIL n=14 D=0 r=1 m=2 k=2
+  FAIL n=14 D=0 r=2 m=1 k=3
+  FAIL n=14 D=0 r=2 m=2 k=3
+  FAIL n=14 D=2 r=0 m=1 k=3
+  FAIL n=14 D=2 r=0 m=2 k=3
+  FAIL n=14 D=3 r=0 m=2 k=4
+  FAIL n=14 D=4 r=0 m=1 k=5
+  FAIL n=14 D=4 r=0 m=2 k=5
+14 N=5 NT=2 q=2 points=24 fails=9
+  FAIL n=15 D=0 r=2 m=1 k=3
+  FAIL n=15 D=0 r=2 m=2 k=3
+  FAIL n=15 D=1 r=1 m=1 k=3
+  FAIL n=15 D=1 r=1 m=2 k=3
+  FAIL n=15 D=2 r=0 m=1 k=3
+  FAIL n=15 D=2 r=0 m=2 k=3
+  FAIL n=15 D=3 r=0 m=2 k=4
+  FAIL n=15 D=4 r=0 m=2 k=5
+15 N=5 NT=3 q=2 points=28 fails=8
+  FAIL n=16 D=0 r=2 m=1 k=3
+  FAIL n=16 D=0 r=2 m=2 k=3
+  FAIL n=16 D=1 r=1 m=2 k=3
+  FAIL n=16 D=2 r=0 m=2 k=3
+16 N=5 NT=3 q=2 points=28 fails=4
+  FAIL n=17 D=0 r=2 m=1 k=3
+  FAIL n=17 D=0 r=2 m=2 k=3
+17 N=6 NT=3 q=2 points=36 fails=2
+  FAIL n=18 D=0 r=2 m=1 k=3
+  FAIL n=18 D=0 r=2 m=2 k=3
+  FAIL n=18 D=0 r=2 m=3 k=3
+18 N=6 NT=3 q=3 points=54 fails=3
+  FAIL n=19 D=0 r=2 m=1 k=3
+  FAIL n=19 D=0 r=2 m=2 k=3
+  FAIL n=19 D=0 r=2 m=3 k=3
+  FAIL n=19 D=0 r=3 m=1 k=4
+  FAIL n=19 D=0 r=3 m=2 k=4
+  FAIL n=19 D=0 r=3 m=3 k=4
+  FAIL n=19 D=1 r=2 m=1 k=4
+  FAIL n=19 D=1 r=2 m=2 k=4
+  FAIL n=19 D=1 r=2 m=3 k=4
+  FAIL n=19 D=2 r=1 m=2 k=4
+  FAIL n=19 D=2 r=1 m=3 k=4
+  FAIL n=19 D=5 r=1 m=3 k=7
+  FAIL n=19 D=6 r=0 m=3 k=7
+19 N=7 NT=3 q=3 points=66 fails=13
+20 N=7 NT=3 q=3 points=66 fails=0
+21 N=7 NT=4 q=3 points=75 fails=0
+22 N=7 NT=4 q=3 points=75 fails=0
+23 N=8 NT=4 q=3 points=90 fails=0
+24 N=8 NT=4 q=4 points=120 fails=0
+  FAIL n=25 D=0 r=3 m=1 k=4
+  FAIL n=25 D=0 r=3 m=2 k=4
+  FAIL n=25 D=0 r=3 m=3 k=4
+  FAIL n=25 D=0 r=3 m=4 k=4
+25 N=9 NT=4 q=4 points=140 fails=4
+  FAIL n=26 D=0 r=3 m=1 k=4
+  FAIL n=26 D=0 r=3 m=2 k=4
+  FAIL n=26 D=0 r=3 m=3 k=4
+  FAIL n=26 D=0 r=3 m=4 k=4
+26 N=9 NT=4 q=4 points=140 fails=4
+27 N=9 NT=5 q=4 points=156 fails=0
+28 N=9 NT=5 q=4 points=156 fails=0
+29 N=10 NT=5 q=4 points=180 fails=0
+30 N=10 NT=5 q=5 points=225 fails=0
+31 N=11 NT=5 q=5 points=255 fails=0
+32 N=11 NT=5 q=5 points=255 fails=0
+33 N=11 NT=6 q=5 points=280 fails=0
+34 N=11 NT=6 q=5 points=280 fails=0
+  FAIL n=35 D=0 r=3 m=1 k=4
+  FAIL n=35 D=0 r=3 m=2 k=4
+  FAIL n=35 D=0 r=3 m=3 k=4
+  FAIL n=35 D=0 r=3 m=4 k=4
+  FAIL n=35 D=0 r=3 m=5 k=4
+  FAIL n=35 D=0 r=4 m=1 k=5
+  FAIL n=35 D=0 r=4 m=2 k=5
+  FAIL n=35 D=0 r=4 m=3 k=5
+  FAIL n=35 D=0 r=4 m=4 k=5
+  FAIL n=35 D=0 r=4 m=5 k=5
+  FAIL n=35 D=0 r=5 m=1 k=6
+  FAIL n=35 D=0 r=5 m=2 k=6
+  FAIL n=35 D=0 r=5 m=3 k=6
+  FAIL n=35 D=0 r=5 m=4 k=6
+  FAIL n=35 D=0 r=5 m=5 k=6
+  FAIL n=35 D=1 r=4 m=1 k=6
+  FAIL n=35 D=1 r=4 m=2 k=6
+  FAIL n=35 D=1 r=4 m=3 k=6
+  FAIL n=35 D=1 r=4 m=4 k=6
+  FAIL n=35 D=1 r=4 m=5 k=6
+  FAIL n=35 D=5 r=0 m=5 k=6
+  FAIL n=35 D=6 r=1 m=5 k=8
+  FAIL n=35 D=7 r=0 m=5 k=8
+  FAIL n=35 D=7 r=1 m=5 k=9
+  FAIL n=35 D=8 r=0 m=5 k=9
+  FAIL n=35 D=8 r=2 m=5 k=11
+  FAIL n=35 D=9 r=1 m=5 k=11
+  FAIL n=35 D=9 r=2 m=5 k=12
+  FAIL n=35 D=10 r=0 m=5 k=11
+  FAIL n=35 D=10 r=1 m=5 k=12
+  FAIL n=35 D=11 r=0 m=5 k=12
+35 N=12 NT=6 q=5 points=315 fails=31
+  FAIL n=36 D=0 r=4 m=1 k=5
+  FAIL n=36 D=0 r=4 m=2 k=5
+  FAIL n=36 D=0 r=4 m=3 k=5
+  FAIL n=36 D=0 r=4 m=4 k=5
+  FAIL n=36 D=0 r=4 m=5 k=5
+  FAIL n=36 D=0 r=4 m=6 k=5
+  FAIL n=36 D=1 r=0 m=6 k=2
+  FAIL n=36 D=1 r=1 m=6 k=3
+  FAIL n=36 D=2 r=0 m=6 k=3
+  FAIL n=36 D=5 r=0 m=5 k=6
+  FAIL n=36 D=5 r=0 m=6 k=6
+  FAIL n=36 D=5 r=1 m=6 k=7
+  FAIL n=36 D=6 r=0 m=6 k=7
+  FAIL n=36 D=6 r=1 m=6 k=8
+  FAIL n=36 D=7 r=0 m=6 k=8
+  FAIL n=36 D=7 r=1 m=6 k=9
+  FAIL n=36 D=7 r=2 m=6 k=10
+  FAIL n=36 D=8 r=0 m=6 k=9
+  FAIL n=36 D=8 r=1 m=6 k=10
+  FAIL n=36 D=8 r=2 m=6 k=11
+  FAIL n=36 D=8 r=3 m=6 k=12
+  FAIL n=36 D=9 r=0 m=6 k=10
+  FAIL n=36 D=9 r=1 m=6 k=11
+  FAIL n=36 D=9 r=2 m=5 k=12
+  FAIL n=36 D=9 r=2 m=6 k=12
+  FAIL n=36 D=10 r=0 m=6 k=11
+  FAIL n=36 D=10 r=1 m=5 k=12
+  FAIL n=36 D=10 r=1 m=6 k=12
+  FAIL n=36 D=11 r=0 m=5 k=12
+  FAIL n=36 D=11 r=0 m=6 k=12
+36 N=12 NT=6 q=6 points=378 fails=30
+  FAIL n=37 D=0 r=4 m=1 k=5
+  FAIL n=37 D=0 r=4 m=2 k=5
+  FAIL n=37 D=0 r=4 m=3 k=5
+  FAIL n=37 D=0 r=4 m=4 k=5
+  FAIL n=37 D=0 r=4 m=5 k=5
+  FAIL n=37 D=0 r=4 m=6 k=5
+  FAIL n=37 D=0 r=5 m=1 k=6
+  FAIL n=37 D=0 r=5 m=2 k=6
+  FAIL n=37 D=0 r=5 m=3 k=6
+  FAIL n=37 D=0 r=5 m=4 k=6
+  FAIL n=37 D=0 r=5 m=5 k=6
+  FAIL n=37 D=0 r=5 m=6 k=6
+  FAIL n=37 D=1 r=4 m=1 k=6
+  FAIL n=37 D=1 r=4 m=2 k=6
+  FAIL n=37 D=1 r=4 m=3 k=6
+  FAIL n=37 D=1 r=4 m=4 k=6
+  FAIL n=37 D=1 r=4 m=5 k=6
+  FAIL n=37 D=1 r=4 m=6 k=6
+  FAIL n=37 D=2 r=0 m=6 k=3
+  FAIL n=37 D=5 r=0 m=6 k=6
+  FAIL n=37 D=5 r=1 m=6 k=7
+  FAIL n=37 D=6 r=0 m=6 k=7
+  FAIL n=37 D=6 r=1 m=6 k=8
+  FAIL n=37 D=7 r=0 m=6 k=8
+  FAIL n=37 D=7 r=1 m=6 k=9
+  FAIL n=37 D=8 r=0 m=6 k=9
+  FAIL n=37 D=8 r=2 m=6 k=11
+  FAIL n=37 D=8 r=3 m=6 k=12
+  FAIL n=37 D=9 r=1 m=6 k=11
+  FAIL n=37 D=9 r=2 m=5 k=12
+  FAIL n=37 D=9 r=2 m=6 k=12
+  FAIL n=37 D=9 r=3 m=6 k=13
+  FAIL n=37 D=10 r=0 m=6 k=11
+  FAIL n=37 D=10 r=1 m=5 k=12
+  FAIL n=37 D=10 r=1 m=6 k=12
+  FAIL n=37 D=10 r=2 m=5 k=13
+  FAIL n=37 D=10 r=2 m=6 k=13
+  FAIL n=37 D=11 r=0 m=5 k=12
+  FAIL n=37 D=11 r=0 m=6 k=12
+  FAIL n=37 D=11 r=1 m=5 k=13
+  FAIL n=37 D=11 r=1 m=6 k=13
+  FAIL n=37 D=12 r=0 m=5 k=13
+  FAIL n=37 D=12 r=0 m=6 k=13
+37 N=13 NT=6 q=6 points=420 fails=43
+  FAIL n=38 D=0 r=4 m=1 k=5
+  FAIL n=38 D=0 r=4 m=2 k=5
+  FAIL n=38 D=0 r=4 m=3 k=5
+  FAIL n=38 D=0 r=4 m=4 k=5
+  FAIL n=38 D=0 r=4 m=5 k=5
+  FAIL n=38 D=0 r=4 m=6 k=5
+  FAIL n=38 D=0 r=5 m=1 k=6
+  FAIL n=38 D=0 r=5 m=2 k=6
+  FAIL n=38 D=0 r=5 m=3 k=6
+  FAIL n=38 D=0 r=5 m=4 k=6
+  FAIL n=38 D=0 r=5 m=5 k=6
+  FAIL n=38 D=0 r=5 m=6 k=6
+  FAIL n=38 D=1 r=4 m=1 k=6
+  FAIL n=38 D=1 r=4 m=2 k=6
+  FAIL n=38 D=1 r=4 m=3 k=6
+  FAIL n=38 D=1 r=4 m=4 k=6
+  FAIL n=38 D=1 r=4 m=5 k=6
+  FAIL n=38 D=1 r=4 m=6 k=6
+  FAIL n=38 D=6 r=1 m=6 k=8
+  FAIL n=38 D=7 r=0 m=6 k=8
+  FAIL n=38 D=8 r=2 m=6 k=11
+  FAIL n=38 D=9 r=1 m=6 k=11
+  FAIL n=38 D=9 r=2 m=6 k=12
+  FAIL n=38 D=9 r=3 m=6 k=13
+  FAIL n=38 D=10 r=0 m=6 k=11
+  FAIL n=38 D=10 r=1 m=6 k=12
+  FAIL n=38 D=10 r=2 m=5 k=13
+  FAIL n=38 D=10 r=2 m=6 k=13
+  FAIL n=38 D=11 r=0 m=6 k=12
+  FAIL n=38 D=11 r=1 m=5 k=13
+  FAIL n=38 D=11 r=1 m=6 k=13
+  FAIL n=38 D=12 r=0 m=5 k=13
+  FAIL n=38 D=12 r=0 m=6 k=13
+38 N=13 NT=6 q=6 points=420 fails=33
+  FAIL n=39 D=0 r=4 m=1 k=5
+  FAIL n=39 D=0 r=4 m=2 k=5
+  FAIL n=39 D=0 r=4 m=3 k=5
+  FAIL n=39 D=0 r=4 m=4 k=5
+  FAIL n=39 D=0 r=4 m=5 k=5
+  FAIL n=39 D=0 r=4 m=6 k=5
+  FAIL n=39 D=0 r=5 m=1 k=6
+  FAIL n=39 D=0 r=5 m=2 k=6
+  FAIL n=39 D=0 r=5 m=3 k=6
+  FAIL n=39 D=0 r=5 m=4 k=6
+  FAIL n=39 D=0 r=5 m=5 k=6
+  FAIL n=39 D=0 r=5 m=6 k=6
+  FAIL n=39 D=1 r=4 m=1 k=6
+  FAIL n=39 D=1 r=4 m=2 k=6
+  FAIL n=39 D=1 r=4 m=3 k=6
+  FAIL n=39 D=1 r=4 m=4 k=6
+  FAIL n=39 D=1 r=4 m=5 k=6
+  FAIL n=39 D=1 r=4 m=6 k=6
+  FAIL n=39 D=9 r=2 m=6 k=12
+  FAIL n=39 D=10 r=1 m=6 k=12
+  FAIL n=39 D=11 r=0 m=6 k=12
+39 N=13 NT=7 q=6 points=456 fails=21
+40 N=13 NT=7 q=6 points=456 fails=0
+  FAIL n=41 D=0 r=5 m=1 k=6
+  FAIL n=41 D=0 r=5 m=2 k=6
+  FAIL n=41 D=0 r=5 m=3 k=6
+  FAIL n=41 D=0 r=5 m=4 k=6
+  FAIL n=41 D=0 r=5 m=5 k=6
+  FAIL n=41 D=0 r=5 m=6 k=6
+41 N=14 NT=7 q=6 points=504 fails=6
+  FAIL n=42 D=0 r=5 m=1 k=6
+  FAIL n=42 D=0 r=5 m=2 k=6
+  FAIL n=42 D=0 r=5 m=3 k=6
+  FAIL n=42 D=0 r=5 m=4 k=6
+  FAIL n=42 D=0 r=5 m=5 k=6
+  FAIL n=42 D=0 r=5 m=6 k=6
+  FAIL n=42 D=0 r=5 m=7 k=6
+  FAIL n=42 D=10 r=3 m=7 k=14
+  FAIL n=42 D=11 r=2 m=7 k=14
+  FAIL n=42 D=12 r=1 m=7 k=14
+  FAIL n=42 D=13 r=0 m=7 k=14
+42 N=14 NT=7 q=7 points=588 fails=11
+  FAIL n=43 D=0 r=5 m=1 k=6
+  FAIL n=43 D=0 r=5 m=2 k=6
+  FAIL n=43 D=0 r=5 m=3 k=6
+  FAIL n=43 D=0 r=5 m=4 k=6
+  FAIL n=43 D=0 r=5 m=5 k=6
+  FAIL n=43 D=0 r=5 m=6 k=6
+  FAIL n=43 D=0 r=5 m=7 k=6
+  FAIL n=43 D=10 r=3 m=7 k=14
+  FAIL n=43 D=11 r=2 m=7 k=14
+  FAIL n=43 D=11 r=3 m=7 k=15
+  FAIL n=43 D=12 r=1 m=7 k=14
+  FAIL n=43 D=12 r=2 m=7 k=15
+  FAIL n=43 D=13 r=0 m=7 k=14
+  FAIL n=43 D=13 r=1 m=7 k=15
+  FAIL n=43 D=14 r=0 m=7 k=15
+43 N=15 NT=7 q=7 points=644 fails=15
+  FAIL n=44 D=0 r=5 m=1 k=6
+  FAIL n=44 D=0 r=5 m=2 k=6
+  FAIL n=44 D=0 r=5 m=3 k=6
+  FAIL n=44 D=0 r=5 m=4 k=6
+  FAIL n=44 D=0 r=5 m=5 k=6
+  FAIL n=44 D=0 r=5 m=6 k=6
+  FAIL n=44 D=0 r=5 m=7 k=6
+  FAIL n=44 D=11 r=3 m=7 k=15
+  FAIL n=44 D=12 r=2 m=7 k=15
+  FAIL n=44 D=13 r=1 m=7 k=15
+  FAIL n=44 D=14 r=0 m=7 k=15
+44 N=15 NT=7 q=7 points=644 fails=11
+  FAIL n=45 D=0 r=5 m=1 k=6
+  FAIL n=45 D=0 r=5 m=2 k=6
+  FAIL n=45 D=0 r=5 m=3 k=6
+  FAIL n=45 D=0 r=5 m=4 k=6
+  FAIL n=45 D=0 r=5 m=5 k=6
+  FAIL n=45 D=0 r=5 m=6 k=6
+  FAIL n=45 D=0 r=5 m=7 k=6
+45 N=15 NT=8 q=7 points=693 fails=7
+46 N=15 NT=8 q=7 points=693 fails=0
+47 N=16 NT=8 q=7 points=756 fails=0
+48 N=16 NT=8 q=8 points=864 fails=0
+49 N=17 NT=8 q=8 points=936 fails=0
+50 N=17 NT=8 q=8 points=936 fails=0
+51 N=17 NT=9 q=8 points=1000 fails=0
+52 N=17 NT=9 q=8 points=1000 fails=0
+53 N=18 NT=9 q=8 points=1080 fails=0
+54 N=18 NT=9 q=9 points=1215 fails=0
+55 N=19 NT=9 q=9 points=1305 fails=0
+56 N=19 NT=9 q=9 points=1305 fails=0
+57 N=19 NT=10 q=9 points=1386 fails=0
+58 N=19 NT=10 q=9 points=1386 fails=0
+59 N=20 NT=10 q=9 points=1485 fails=0
+60 N=20 NT=10 q=10 points=1650 fails=0
+61 N=21 NT=10 q=10 points=1760 fails=0
+62 N=21 NT=10 q=10 points=1760 fails=0
+63 N=21 NT=11 q=10 points=1860 fails=0
+64 N=21 NT=11 q=10 points=1860 fails=0
+65 N=22 NT=11 q=10 points=1980 fails=0
+66 N=22 NT=11 q=11 points=2178 fails=0
+67 N=23 NT=11 q=11 points=2310 fails=0
+68 N=23 NT=11 q=11 points=2310 fails=0
+69 N=23 NT=12 q=11 points=2431 fails=0
+70 N=23 NT=12 q=11 points=2431 fails=0
+71 N=24 NT=12 q=11 points=2574 fails=0
+72 N=24 NT=12 q=12 points=2808 fails=0
+73 N=25 NT=12 q=12 points=2964 fails=0
+74 N=25 NT=12 q=12 points=2964 fails=0
+75 N=25 NT=13 q=12 points=3108 fails=0
+76 N=25 NT=13 q=12 points=3108 fails=0
+  FAIL n=77 D=3 r=0 m=12 k=4
+  FAIL n=77 D=4 r=0 m=12 k=5
+  FAIL n=77 D=5 r=0 m=12 k=6
+  FAIL n=77 D=6 r=0 m=12 k=7
+  FAIL n=77 D=7 r=0 m=12 k=8
+  FAIL n=77 D=8 r=0 m=12 k=9
+  FAIL n=77 D=9 r=0 m=12 k=10
+  FAIL n=77 D=10 r=0 m=12 k=11
+  FAIL n=77 D=11 r=0 m=12 k=12
+  FAIL n=77 D=11 r=1 m=12 k=13
+  FAIL n=77 D=12 r=0 m=12 k=13
+  FAIL n=77 D=12 r=2 m=12 k=15
+  FAIL n=77 D=13 r=0 m=12 k=14
+  FAIL n=77 D=13 r=1 m=12 k=15
+  FAIL n=77 D=14 r=0 m=12 k=15
+  FAIL n=77 D=18 r=5 m=12 k=24
+  FAIL n=77 D=18 r=6 m=12 k=25
+  FAIL n=77 D=19 r=4 m=12 k=24
+  FAIL n=77 D=19 r=5 m=11 k=25
+  FAIL n=77 D=19 r=5 m=12 k=25
+  FAIL n=77 D=19 r=6 m=12 k=26
+  FAIL n=77 D=20 r=3 m=12 k=24
+  FAIL n=77 D=20 r=4 m=11 k=25
+  FAIL n=77 D=20 r=4 m=12 k=25
+  FAIL n=77 D=20 r=5 m=11 k=26
+  FAIL n=77 D=20 r=5 m=12 k=26
+  FAIL n=77 D=21 r=2 m=12 k=24
+  FAIL n=77 D=21 r=3 m=11 k=25
+  FAIL n=77 D=21 r=3 m=12 k=25
+  FAIL n=77 D=21 r=4 m=11 k=26
+  FAIL n=77 D=21 r=4 m=12 k=26
+  FAIL n=77 D=22 r=1 m=12 k=24
+  FAIL n=77 D=22 r=2 m=11 k=25
+  FAIL n=77 D=22 r=2 m=12 k=25
+  FAIL n=77 D=22 r=3 m=11 k=26
+  FAIL n=77 D=22 r=3 m=12 k=26
+  FAIL n=77 D=23 r=0 m=12 k=24
+  FAIL n=77 D=23 r=1 m=11 k=25
+  FAIL n=77 D=23 r=1 m=12 k=25
+  FAIL n=77 D=23 r=2 m=11 k=26
+  FAIL n=77 D=23 r=2 m=12 k=26
+  FAIL n=77 D=24 r=0 m=11 k=25
+  FAIL n=77 D=24 r=0 m=12 k=25
+  FAIL n=77 D=24 r=1 m=11 k=26
+  FAIL n=77 D=24 r=1 m=12 k=26
+  FAIL n=77 D=25 r=0 m=11 k=26
+  FAIL n=77 D=25 r=0 m=12 k=26
+77 N=26 NT=13 q=12 points=3276 fails=47
+  FAIL n=78 D=0 r=2 m=13 k=3
+  FAIL n=78 D=1 r=0 m=13 k=2
+  FAIL n=78 D=1 r=1 m=13 k=3
+  FAIL n=78 D=1 r=2 m=13 k=4
+  FAIL n=78 D=2 r=0 m=13 k=3
+  FAIL n=78 D=3 r=0 m=13 k=4
+  FAIL n=78 D=3 r=1 m=13 k=5
+  FAIL n=78 D=4 r=0 m=13 k=5
+  FAIL n=78 D=4 r=1 m=13 k=6
+  FAIL n=78 D=5 r=0 m=13 k=6
+  FAIL n=78 D=5 r=1 m=13 k=7
+  FAIL n=78 D=6 r=0 m=12 k=7
+  FAIL n=78 D=6 r=0 m=13 k=7
+  FAIL n=78 D=6 r=1 m=13 k=8
+  FAIL n=78 D=7 r=0 m=13 k=8
+  FAIL n=78 D=7 r=1 m=13 k=9
+  FAIL n=78 D=8 r=0 m=13 k=9
+  FAIL n=78 D=8 r=1 m=13 k=10
+  FAIL n=78 D=9 r=0 m=13 k=10
+  FAIL n=78 D=9 r=1 m=13 k=11
+  FAIL n=78 D=9 r=2 m=13 k=12
+  FAIL n=78 D=10 r=0 m=12 k=11
+  FAIL n=78 D=10 r=0 m=13 k=11
+  FAIL n=78 D=11 r=0 m=13 k=12
+  FAIL n=78 D=11 r=1 m=13 k=13
+  FAIL n=78 D=11 r=2 m=13 k=14
+  FAIL n=78 D=12 r=0 m=13 k=13
+  FAIL n=78 D=12 r=1 m=13 k=14
+  FAIL n=78 D=12 r=2 m=13 k=15
+  FAIL n=78 D=13 r=0 m=12 k=14
+  FAIL n=78 D=13 r=0 m=13 k=14
+  FAIL n=78 D=13 r=1 m=13 k=15
+  FAIL n=78 D=14 r=0 m=13 k=15
+  FAIL n=78 D=18 r=5 m=13 k=24
+  FAIL n=78 D=18 r=6 m=13 k=25
+  FAIL n=78 D=18 r=7 m=13 k=26
+  FAIL n=78 D=19 r=4 m=13 k=24
+  FAIL n=78 D=19 r=5 m=12 k=25
+  FAIL n=78 D=19 r=5 m=13 k=25
+  FAIL n=78 D=19 r=6 m=12 k=26
+  FAIL n=78 D=19 r=6 m=13 k=26
+  FAIL n=78 D=20 r=3 m=13 k=24
+  FAIL n=78 D=20 r=4 m=12 k=25
+  FAIL n=78 D=20 r=4 m=13 k=25
+  FAIL n=78 D=20 r=5 m=11 k=26
+  FAIL n=78 D=20 r=5 m=12 k=26
+  FAIL n=78 D=20 r=5 m=13 k=26
+  FAIL n=78 D=21 r=2 m=13 k=24
+  FAIL n=78 D=21 r=3 m=12 k=25
+  FAIL n=78 D=21 r=3 m=13 k=25
+  FAIL n=78 D=21 r=4 m=11 k=26
+  FAIL n=78 D=21 r=4 m=12 k=26
+  FAIL n=78 D=21 r=4 m=13 k=26
+  FAIL n=78 D=22 r=1 m=13 k=24
+  FAIL n=78 D=22 r=2 m=12 k=25
+  FAIL n=78 D=22 r=2 m=13 k=25
+  FAIL n=78 D=22 r=3 m=11 k=26
+  FAIL n=78 D=22 r=3 m=12 k=26
+  FAIL n=78 D=22 r=3 m=13 k=26
+  FAIL n=78 D=23 r=0 m=13 k=24
+  FAIL n=78 D=23 r=1 m=12 k=25
+  FAIL n=78 D=23 r=1 m=13 k=25
+  FAIL n=78 D=23 r=2 m=11 k=26
+  FAIL n=78 D=23 r=2 m=12 k=26
+  FAIL n=78 D=23 r=2 m=13 k=26
+  FAIL n=78 D=24 r=0 m=12 k=25
+  FAIL n=78 D=24 r=0 m=13 k=25
+  FAIL n=78 D=24 r=1 m=11 k=26
+  FAIL n=78 D=24 r=1 m=12 k=26
+  FAIL n=78 D=24 r=1 m=13 k=26
+  FAIL n=78 D=25 r=0 m=11 k=26
+  FAIL n=78 D=25 r=0 m=12 k=26
+  FAIL n=78 D=25 r=0 m=13 k=26
+78 N=26 NT=13 q=13 points=3549 fails=73
+  FAIL n=79 D=1 r=0 m=13 k=2
+  FAIL n=79 D=2 r=0 m=13 k=3
+  FAIL n=79 D=3 r=0 m=13 k=4
+  FAIL n=79 D=3 r=1 m=13 k=5
+  FAIL n=79 D=4 r=0 m=13 k=5
+  FAIL n=79 D=4 r=1 m=13 k=6
+  FAIL n=79 D=5 r=0 m=13 k=6
+  FAIL n=79 D=6 r=0 m=13 k=7
+  FAIL n=79 D=7 r=0 m=13 k=8
+  FAIL n=79 D=8 r=0 m=13 k=9
+  FAIL n=79 D=9 r=0 m=13 k=10
+  FAIL n=79 D=10 r=0 m=13 k=11
+  FAIL n=79 D=11 r=0 m=13 k=12
+  FAIL n=79 D=11 r=1 m=13 k=13
+  FAIL n=79 D=12 r=0 m=13 k=13
+  FAIL n=79 D=12 r=1 m=13 k=14
+  FAIL n=79 D=13 r=0 m=13 k=14
+  FAIL n=79 D=14 r=0 m=13 k=15
+  FAIL n=79 D=18 r=5 m=13 k=24
+  FAIL n=79 D=18 r=6 m=13 k=25
+  FAIL n=79 D=18 r=7 m=13 k=26
+  FAIL n=79 D=19 r=4 m=13 k=24
+  FAIL n=79 D=19 r=5 m=12 k=25
+  FAIL n=79 D=19 r=5 m=13 k=25
+  FAIL n=79 D=19 r=6 m=12 k=26
+  FAIL n=79 D=19 r=6 m=13 k=26
+  FAIL n=79 D=19 r=7 m=13 k=27
+  FAIL n=79 D=20 r=3 m=13 k=24
+  FAIL n=79 D=20 r=4 m=12 k=25
+  FAIL n=79 D=20 r=4 m=13 k=25
+  FAIL n=79 D=20 r=5 m=12 k=26
+  FAIL n=79 D=20 r=5 m=13 k=26
+  FAIL n=79 D=20 r=6 m=12 k=27
+  FAIL n=79 D=20 r=6 m=13 k=27
+  FAIL n=79 D=21 r=2 m=13 k=24
+  FAIL n=79 D=21 r=3 m=12 k=25
+  FAIL n=79 D=21 r=3 m=13 k=25
+  FAIL n=79 D=21 r=4 m=12 k=26
+  FAIL n=79 D=21 r=4 m=13 k=26
+  FAIL n=79 D=21 r=5 m=11 k=27
+  FAIL n=79 D=21 r=5 m=12 k=27
+  FAIL n=79 D=21 r=5 m=13 k=27
+  FAIL n=79 D=22 r=1 m=13 k=24
+  FAIL n=79 D=22 r=2 m=12 k=25
+  FAIL n=79 D=22 r=2 m=13 k=25
+  FAIL n=79 D=22 r=3 m=12 k=26
+  FAIL n=79 D=22 r=3 m=13 k=26
+  FAIL n=79 D=22 r=4 m=11 k=27
+  FAIL n=79 D=22 r=4 m=12 k=27
+  FAIL n=79 D=22 r=4 m=13 k=27
+  FAIL n=79 D=23 r=0 m=13 k=24
+  FAIL n=79 D=23 r=1 m=12 k=25
+  FAIL n=79 D=23 r=1 m=13 k=25
+  FAIL n=79 D=23 r=2 m=12 k=26
+  FAIL n=79 D=23 r=2 m=13 k=26
+  FAIL n=79 D=23 r=3 m=11 k=27
+  FAIL n=79 D=23 r=3 m=12 k=27
+  FAIL n=79 D=23 r=3 m=13 k=27
+  FAIL n=79 D=24 r=0 m=12 k=25
+  FAIL n=79 D=24 r=0 m=13 k=25
+  FAIL n=79 D=24 r=1 m=12 k=26
+  FAIL n=79 D=24 r=1 m=13 k=26
+  FAIL n=79 D=24 r=2 m=11 k=27
+  FAIL n=79 D=24 r=2 m=12 k=27
+  FAIL n=79 D=24 r=2 m=13 k=27
+  FAIL n=79 D=25 r=0 m=12 k=26
+  FAIL n=79 D=25 r=0 m=13 k=26
+  FAIL n=79 D=25 r=1 m=11 k=27
+  FAIL n=79 D=25 r=1 m=12 k=27
+  FAIL n=79 D=25 r=1 m=13 k=27
+  FAIL n=79 D=26 r=0 m=11 k=27
+  FAIL n=79 D=26 r=0 m=12 k=27
+  FAIL n=79 D=26 r=0 m=13 k=27
+79 N=27 NT=13 q=13 points=3731 fails=73
+  FAIL n=80 D=3 r=0 m=13 k=4
+  FAIL n=80 D=4 r=0 m=13 k=5
+  FAIL n=80 D=5 r=0 m=13 k=6
+  FAIL n=80 D=6 r=0 m=13 k=7
+  FAIL n=80 D=7 r=0 m=13 k=8
+  FAIL n=80 D=8 r=0 m=13 k=9
+  FAIL n=80 D=10 r=0 m=13 k=11
+  FAIL n=80 D=12 r=0 m=13 k=13
+  FAIL n=80 D=13 r=0 m=13 k=14
+  FAIL n=80 D=19 r=5 m=13 k=25
+  FAIL n=80 D=19 r=6 m=13 k=26
+  FAIL n=80 D=19 r=7 m=13 k=27
+  FAIL n=80 D=20 r=4 m=13 k=25
+  FAIL n=80 D=20 r=5 m=12 k=26
+  FAIL n=80 D=20 r=5 m=13 k=26
+  FAIL n=80 D=20 r=6 m=12 k=27
+  FAIL n=80 D=20 r=6 m=13 k=27
+  FAIL n=80 D=21 r=3 m=13 k=25
+  FAIL n=80 D=21 r=4 m=12 k=26
+  FAIL n=80 D=21 r=4 m=13 k=26
+  FAIL n=80 D=21 r=5 m=11 k=27
+  FAIL n=80 D=21 r=5 m=12 k=27
+  FAIL n=80 D=21 r=5 m=13 k=27
+  FAIL n=80 D=22 r=2 m=13 k=25
+  FAIL n=80 D=22 r=3 m=12 k=26
+  FAIL n=80 D=22 r=3 m=13 k=26
+  FAIL n=80 D=22 r=4 m=11 k=27
+  FAIL n=80 D=22 r=4 m=12 k=27
+  FAIL n=80 D=22 r=4 m=13 k=27
+  FAIL n=80 D=23 r=1 m=13 k=25
+  FAIL n=80 D=23 r=2 m=12 k=26
+  FAIL n=80 D=23 r=2 m=13 k=26
+  FAIL n=80 D=23 r=3 m=11 k=27
+  FAIL n=80 D=23 r=3 m=12 k=27
+  FAIL n=80 D=23 r=3 m=13 k=27
+  FAIL n=80 D=24 r=0 m=13 k=25
+  FAIL n=80 D=24 r=1 m=12 k=26
+  FAIL n=80 D=24 r=1 m=13 k=26
+  FAIL n=80 D=24 r=2 m=11 k=27
+  FAIL n=80 D=24 r=2 m=12 k=27
+  FAIL n=80 D=24 r=2 m=13 k=27
+  FAIL n=80 D=25 r=0 m=12 k=26
+  FAIL n=80 D=25 r=0 m=13 k=26
+  FAIL n=80 D=25 r=1 m=11 k=27
+  FAIL n=80 D=25 r=1 m=12 k=27
+  FAIL n=80 D=25 r=1 m=13 k=27
+  FAIL n=80 D=26 r=0 m=11 k=27
+  FAIL n=80 D=26 r=0 m=12 k=27
+  FAIL n=80 D=26 r=0 m=13 k=27
+80 N=27 NT=13 q=13 points=3731 fails=49
+  FAIL n=81 D=3 r=0 m=13 k=4
+  FAIL n=81 D=4 r=0 m=13 k=5
+  FAIL n=81 D=5 r=0 m=13 k=6
+  FAIL n=81 D=19 r=5 m=13 k=25
+  FAIL n=81 D=19 r=6 m=13 k=26
+  FAIL n=81 D=20 r=4 m=13 k=25
+  FAIL n=81 D=20 r=5 m=12 k=26
+  FAIL n=81 D=20 r=5 m=13 k=26
+  FAIL n=81 D=20 r=6 m=13 k=27
+  FAIL n=81 D=21 r=3 m=13 k=25
+  FAIL n=81 D=21 r=4 m=12 k=26
+  FAIL n=81 D=21 r=4 m=13 k=26
+  FAIL n=81 D=21 r=5 m=13 k=27
+  FAIL n=81 D=22 r=2 m=13 k=25
+  FAIL n=81 D=22 r=3 m=12 k=26
+  FAIL n=81 D=22 r=3 m=13 k=26
+  FAIL n=81 D=22 r=4 m=13 k=27
+  FAIL n=81 D=23 r=1 m=13 k=25
+  FAIL n=81 D=23 r=2 m=12 k=26
+  FAIL n=81 D=23 r=2 m=13 k=26
+  FAIL n=81 D=23 r=3 m=13 k=27
+  FAIL n=81 D=24 r=0 m=13 k=25
+  FAIL n=81 D=24 r=1 m=12 k=26
+  FAIL n=81 D=24 r=1 m=13 k=26
+  FAIL n=81 D=24 r=2 m=13 k=27
+  FAIL n=81 D=25 r=0 m=12 k=26
+  FAIL n=81 D=25 r=0 m=13 k=26
+  FAIL n=81 D=25 r=1 m=13 k=27
+  FAIL n=81 D=26 r=0 m=13 k=27
+81 N=27 NT=14 q=13 points=3900 fails=29
+  FAIL n=82 D=20 r=6 m=13 k=27
+  FAIL n=82 D=21 r=5 m=13 k=27
+  FAIL n=82 D=22 r=4 m=13 k=27
+  FAIL n=82 D=23 r=3 m=13 k=27
+  FAIL n=82 D=24 r=2 m=13 k=27
+  FAIL n=82 D=25 r=1 m=13 k=27
+  FAIL n=82 D=26 r=0 m=13 k=27
+82 N=27 NT=14 q=13 points=3900 fails=7
+  FAIL n=83 D=21 r=6 m=13 k=28
+  FAIL n=83 D=22 r=5 m=13 k=28
+  FAIL n=83 D=23 r=4 m=13 k=28
+  FAIL n=83 D=24 r=3 m=13 k=28
+  FAIL n=83 D=25 r=2 m=13 k=28
+  FAIL n=83 D=26 r=1 m=13 k=28
+  FAIL n=83 D=27 r=0 m=13 k=28
+83 N=28 NT=14 q=13 points=4095 fails=7
+  FAIL n=84 D=3 r=0 m=14 k=4
+  FAIL n=84 D=4 r=0 m=14 k=5
+  FAIL n=84 D=5 r=0 m=14 k=6
+  FAIL n=84 D=6 r=0 m=14 k=7
+  FAIL n=84 D=20 r=6 m=14 k=27
+  FAIL n=84 D=20 r=7 m=14 k=28
+  FAIL n=84 D=21 r=5 m=14 k=27
+  FAIL n=84 D=21 r=6 m=13 k=28
+  FAIL n=84 D=21 r=6 m=14 k=28
+  FAIL n=84 D=22 r=4 m=14 k=27
+  FAIL n=84 D=22 r=5 m=13 k=28
+  FAIL n=84 D=22 r=5 m=14 k=28
+  FAIL n=84 D=23 r=3 m=14 k=27
+  FAIL n=84 D=23 r=4 m=13 k=28
+  FAIL n=84 D=23 r=4 m=14 k=28
+  FAIL n=84 D=24 r=2 m=14 k=27
+  FAIL n=84 D=24 r=3 m=13 k=28
+  FAIL n=84 D=24 r=3 m=14 k=28
+  FAIL n=84 D=25 r=1 m=14 k=27
+  FAIL n=84 D=25 r=2 m=13 k=28
+  FAIL n=84 D=25 r=2 m=14 k=28
+  FAIL n=84 D=26 r=0 m=14 k=27
+  FAIL n=84 D=26 r=1 m=13 k=28
+  FAIL n=84 D=26 r=1 m=14 k=28
+  FAIL n=84 D=27 r=0 m=13 k=28
+  FAIL n=84 D=27 r=0 m=14 k=28
+84 N=28 NT=14 q=14 points=4410 fails=26
+  FAIL n=85 D=4 r=0 m=14 k=5
+  FAIL n=85 D=5 r=0 m=14 k=6
+  FAIL n=85 D=5 r=1 m=14 k=7
+  FAIL n=85 D=6 r=0 m=14 k=7
+  FAIL n=85 D=7 r=0 m=14 k=8
+  FAIL n=85 D=8 r=0 m=14 k=9
+  FAIL n=85 D=9 r=0 m=14 k=10
+  FAIL n=85 D=10 r=0 m=14 k=11
+  FAIL n=85 D=11 r=0 m=14 k=12
+  FAIL n=85 D=12 r=0 m=14 k=13
+  FAIL n=85 D=13 r=0 m=14 k=14
+  FAIL n=85 D=14 r=0 m=14 k=15
+  FAIL n=85 D=20 r=6 m=14 k=27
+  FAIL n=85 D=20 r=7 m=14 k=28
+  FAIL n=85 D=21 r=5 m=14 k=27
+  FAIL n=85 D=21 r=6 m=13 k=28
+  FAIL n=85 D=21 r=6 m=14 k=28
+  FAIL n=85 D=21 r=7 m=14 k=29
+  FAIL n=85 D=22 r=4 m=14 k=27
+  FAIL n=85 D=22 r=5 m=13 k=28
+  FAIL n=85 D=22 r=5 m=14 k=28
+  FAIL n=85 D=22 r=6 m=13 k=29
+  FAIL n=85 D=22 r=6 m=14 k=29
+  FAIL n=85 D=23 r=3 m=14 k=27
+  FAIL n=85 D=23 r=4 m=13 k=28
+  FAIL n=85 D=23 r=4 m=14 k=28
+  FAIL n=85 D=23 r=5 m=13 k=29
+  FAIL n=85 D=23 r=5 m=14 k=29
+  FAIL n=85 D=24 r=2 m=14 k=27
+  FAIL n=85 D=24 r=3 m=13 k=28
+  FAIL n=85 D=24 r=3 m=14 k=28
+  FAIL n=85 D=24 r=4 m=13 k=29
+  FAIL n=85 D=24 r=4 m=14 k=29
+  FAIL n=85 D=25 r=1 m=14 k=27
+  FAIL n=85 D=25 r=2 m=13 k=28
+  FAIL n=85 D=25 r=2 m=14 k=28
+  FAIL n=85 D=25 r=3 m=13 k=29
+  FAIL n=85 D=25 r=3 m=14 k=29
+  FAIL n=85 D=26 r=0 m=14 k=27
+  FAIL n=85 D=26 r=1 m=13 k=28
+  FAIL n=85 D=26 r=1 m=14 k=28
+  FAIL n=85 D=26 r=2 m=13 k=29
+  FAIL n=85 D=26 r=2 m=14 k=29
+  FAIL n=85 D=27 r=0 m=13 k=28
+  FAIL n=85 D=27 r=0 m=14 k=28
+  FAIL n=85 D=27 r=1 m=13 k=29
+  FAIL n=85 D=27 r=1 m=14 k=29
+  FAIL n=85 D=28 r=0 m=13 k=29
+  FAIL n=85 D=28 r=0 m=14 k=29
+85 N=29 NT=14 q=14 points=4620 fails=49
+  FAIL n=86 D=4 r=0 m=14 k=5
+  FAIL n=86 D=5 r=0 m=14 k=6
+  FAIL n=86 D=6 r=0 m=14 k=7
+  FAIL n=86 D=7 r=0 m=14 k=8
+  FAIL n=86 D=8 r=0 m=14 k=9
+  FAIL n=86 D=11 r=0 m=14 k=12
+  FAIL n=86 D=14 r=0 m=14 k=15
+  FAIL n=86 D=21 r=6 m=14 k=28
+  FAIL n=86 D=21 r=7 m=14 k=29
+  FAIL n=86 D=22 r=5 m=14 k=28
+  FAIL n=86 D=22 r=6 m=13 k=29
+  FAIL n=86 D=22 r=6 m=14 k=29
+  FAIL n=86 D=23 r=4 m=14 k=28
+  FAIL n=86 D=23 r=5 m=13 k=29
+  FAIL n=86 D=23 r=5 m=14 k=29
+  FAIL n=86 D=24 r=3 m=14 k=28
+  FAIL n=86 D=24 r=4 m=13 k=29
+  FAIL n=86 D=24 r=4 m=14 k=29
+  FAIL n=86 D=25 r=2 m=14 k=28
+  FAIL n=86 D=25 r=3 m=13 k=29
+  FAIL n=86 D=25 r=3 m=14 k=29
+  FAIL n=86 D=26 r=1 m=14 k=28
+  FAIL n=86 D=26 r=2 m=13 k=29
+  FAIL n=86 D=26 r=2 m=14 k=29
+  FAIL n=86 D=27 r=0 m=14 k=28
+  FAIL n=86 D=27 r=1 m=13 k=29
+  FAIL n=86 D=27 r=1 m=14 k=29
+  FAIL n=86 D=28 r=0 m=13 k=29
+  FAIL n=86 D=28 r=0 m=14 k=29
+86 N=29 NT=14 q=14 points=4620 fails=29
+  FAIL n=87 D=21 r=6 m=14 k=28
+  FAIL n=87 D=22 r=5 m=14 k=28
+  FAIL n=87 D=22 r=6 m=14 k=29
+  FAIL n=87 D=23 r=4 m=14 k=28
+  FAIL n=87 D=23 r=5 m=14 k=29
+  FAIL n=87 D=24 r=3 m=14 k=28
+  FAIL n=87 D=24 r=4 m=14 k=29
+  FAIL n=87 D=25 r=2 m=14 k=28
+  FAIL n=87 D=25 r=3 m=14 k=29
+  FAIL n=87 D=26 r=1 m=14 k=28
+  FAIL n=87 D=26 r=2 m=14 k=29
+  FAIL n=87 D=27 r=0 m=14 k=28
+  FAIL n=87 D=27 r=1 m=14 k=29
+  FAIL n=87 D=28 r=0 m=14 k=29
+87 N=29 NT=15 q=14 points=4816 fails=14
+88 N=29 NT=15 q=14 points=4816 fails=0
+89 N=30 NT=15 q=14 points=5040 fails=0
+  FAIL n=90 D=22 r=7 m=15 k=30
+  FAIL n=90 D=23 r=6 m=15 k=30
+  FAIL n=90 D=24 r=5 m=15 k=30
+  FAIL n=90 D=25 r=4 m=15 k=30
+  FAIL n=90 D=26 r=3 m=15 k=30
+  FAIL n=90 D=27 r=2 m=15 k=30
+  FAIL n=90 D=28 r=1 m=15 k=30
+  FAIL n=90 D=29 r=0 m=15 k=30
+90 N=30 NT=15 q=15 points=5400 fails=8
+  FAIL n=91 D=7 r=0 m=15 k=8
+  FAIL n=91 D=8 r=0 m=15 k=9
+  FAIL n=91 D=9 r=0 m=15 k=10
+  FAIL n=91 D=12 r=0 m=15 k=13
+  FAIL n=91 D=14 r=0 m=15 k=15
+  FAIL n=91 D=15 r=0 m=15 k=16
+  FAIL n=91 D=22 r=7 m=15 k=30
+  FAIL n=91 D=23 r=6 m=15 k=30
+  FAIL n=91 D=23 r=7 m=15 k=31
+  FAIL n=91 D=24 r=5 m=15 k=30
+  FAIL n=91 D=24 r=6 m=15 k=31
+  FAIL n=91 D=25 r=4 m=15 k=30
+  FAIL n=91 D=25 r=5 m=15 k=31
+  FAIL n=91 D=26 r=3 m=15 k=30
+  FAIL n=91 D=26 r=4 m=15 k=31
+  FAIL n=91 D=27 r=2 m=15 k=30
+  FAIL n=91 D=27 r=3 m=15 k=31
+  FAIL n=91 D=28 r=1 m=15 k=30
+  FAIL n=91 D=28 r=2 m=15 k=31
+  FAIL n=91 D=29 r=0 m=15 k=30
+  FAIL n=91 D=29 r=1 m=15 k=31
+  FAIL n=91 D=30 r=0 m=15 k=31
+91 N=31 NT=15 q=15 points=5640 fails=22
+  FAIL n=92 D=23 r=7 m=15 k=31
+  FAIL n=92 D=24 r=6 m=15 k=31
+  FAIL n=92 D=25 r=5 m=15 k=31
+  FAIL n=92 D=26 r=4 m=15 k=31
+  FAIL n=92 D=27 r=3 m=15 k=31
+  FAIL n=92 D=28 r=2 m=15 k=31
+  FAIL n=92 D=29 r=1 m=15 k=31
+  FAIL n=92 D=30 r=0 m=15 k=31
+92 N=31 NT=15 q=15 points=5640 fails=8
+93 N=31 NT=16 q=15 points=5865 fails=0
+94 N=31 NT=16 q=15 points=5865 fails=0
+95 N=32 NT=16 q=15 points=6120 fails=0
+  FAIL n=96 D=6 r=0 m=16 k=7
+  FAIL n=96 D=7 r=0 m=16 k=8
+  FAIL n=96 D=7 r=1 m=16 k=9
+  FAIL n=96 D=8 r=0 m=16 k=9
+  FAIL n=96 D=9 r=0 m=16 k=10
+  FAIL n=96 D=10 r=0 m=16 k=11
+  FAIL n=96 D=11 r=0 m=16 k=12
+  FAIL n=96 D=12 r=0 m=16 k=13
+  FAIL n=96 D=13 r=0 m=16 k=14
+  FAIL n=96 D=15 r=0 m=16 k=16
+  FAIL n=96 D=16 r=0 m=16 k=17
+  FAIL n=96 D=17 r=0 m=16 k=18
+96 N=32 NT=16 q=16 points=6528 fails=12
+  FAIL n=97 D=7 r=0 m=16 k=8
+  FAIL n=97 D=8 r=0 m=16 k=9
+  FAIL n=97 D=9 r=0 m=16 k=10
+  FAIL n=97 D=10 r=0 m=16 k=11
+  FAIL n=97 D=12 r=0 m=16 k=13
+97 N=33 NT=16 q=16 points=6800 fails=5
+98 N=33 NT=16 q=16 points=6800 fails=0
+99 N=33 NT=17 q=16 points=7056 fails=0
+100 N=33 NT=17 q=16 points=7056 fails=0
+101 N=34 NT=17 q=16 points=7344 fails=0
+102 N=34 NT=17 q=17 points=7803 fails=0
+103 N=35 NT=17 q=17 points=8109 fails=0
+104 N=35 NT=17 q=17 points=8109 fails=0
+105 N=35 NT=18 q=17 points=8398 fails=0
+106 N=35 NT=18 q=17 points=8398 fails=0
+107 N=36 NT=18 q=17 points=8721 fails=0
+108 N=36 NT=18 q=18 points=9234 fails=0
+109 N=37 NT=18 q=18 points=9576 fails=0
+110 N=37 NT=18 q=18 points=9576 fails=0
+111 N=37 NT=19 q=18 points=9900 fails=0
+112 N=37 NT=19 q=18 points=9900 fails=0
+113 N=38 NT=19 q=18 points=10260 fails=0
+114 N=38 NT=19 q=19 points=10830 fails=0
+115 N=39 NT=19 q=19 points=11210 fails=0
+116 N=39 NT=19 q=19 points=11210 fails=0
+117 N=39 NT=20 q=19 points=11571 fails=0
+118 N=39 NT=20 q=19 points=11571 fails=0
+119 N=40 NT=20 q=19 points=11970 fails=0
+120 N=40 NT=20 q=20 points=12600 fails=0

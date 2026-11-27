@@ -1,0 +1,13 @@
+n=600 k=60 r=0 m=100: model 53.70  hill-climb min 97.73 
+n=600 k=120 r=0 m=95: model 103.37  hill-climb min 175.17 
+n=600 k=180 r=90 m=100: model 116.47  hill-climb min 117.74 
+n=600 k=200 r=100 m=100: model 98.91  hill-climb min 98.91 
+n=600 k=100 r=50 m=70: model 134.65  hill-climb min 202.18 
+n=600 k=160 r=32 m=50: model 187.12  hill-climb min 188.84 
+n=1500 k=150 r=0 m=250: model 139.67  hill-climb min 246.77 
+n=1500 k=300 r=0 m=237: model 271.57  hill-climb min 432.34 
+n=1500 k=450 r=225 m=250: model 294.78  hill-climb min 297.47 
+n=1500 k=500 r=250 m=250: model 248.62  hill-climb min 248.62 
+n=1500 k=250 r=125 m=175: model 342.84  hill-climb min 568.76 
+n=1500 k=400 r=80 m=125: model 470.98  hill-climb min 473.96 
+tests 587 viol 0

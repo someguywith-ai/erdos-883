@@ -1,0 +1,91 @@
+\contentsline {section}{\numberline {1}Introduction}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}The problem}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Literature status (second-hand)}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}What this manuscript claims}{4}{subsection.1.3}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:ranges}.}{5}{section*.3}%
+\contentsline {subsection}{\numberline {1.4}How the proofs work, in one paragraph each}{6}{subsection.1.4}%
+\contentsline {paragraph}{Common skeleton.}{6}{section*.4}%
+\contentsline {paragraph}{Finite criterion.}{6}{section*.5}%
+\contentsline {paragraph}{Asymptotic certificate.}{6}{section*.6}%
+\contentsline {paragraph}{Triangle.}{6}{section*.7}%
+\contentsline {subsection}{\numberline {1.5}Provenance and honesty conventions}{6}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Set-up: residue classes and the structure of $G(A)$}{7}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The four classes}{7}{subsection.2.1}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:classes}.}{8}{section*.9}%
+\contentsline {subsection}{\numberline {2.2}Reduction and parameters}{8}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}The weight $\rho $}{9}{subsection.2.3}%
+\contentsline {section}{\numberline {3}The length identity and the cycle shapes}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The cycle shapes}{10}{subsection.3.1}%
+\contentsline {paragraph}{TU shape ($t\ge 1$).}{10}{section*.10}%
+\contentsline {paragraph}{UU shape.}{10}{section*.11}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:cycle}.}{11}{section*.13}%
+\contentsline {section}{\numberline {4}Combinatorial toolbox}{12}{section.4}%
+\contentsline {section}{\numberline {5}The triangle case $m=1$: Theorem P}{14}{section.5}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:window}.}{15}{section*.15}%
+\contentsline {paragraph}{Literature.}{17}{section*.16}%
+\contentsline {section}{\numberline {6}Range (i): exhaustive search for $6\le n\le 53$}{17}{section.6}%
+\contentsline {paragraph}{Method (R3, R7; independently S4).}{17}{section*.17}%
+\contentsline {paragraph}{Results.}{17}{section*.18}%
+\contentsline {section}{\numberline {7}Range (ii): the finite criterion $C(n)$ for $6\le n\le 140{,}316$}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Definition of $C(n)$}{18}{subsection.7.1}%
+\contentsline {paragraph}{Classes and ranks.}{18}{section*.19}%
+\contentsline {paragraph}{Pool bounds.}{18}{section*.20}%
+\contentsline {paragraph}{Defect-partner thresholds.}{19}{section*.21}%
+\contentsline {paragraph}{Model lists.}{19}{section*.22}%
+\contentsline {paragraph}{Boxes and families.}{20}{section*.23}%
+\contentsline {subsection}{\numberline {7.2}The implication}{21}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Floating point}{22}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Computational results}{22}{subsection.7.4}%
+\contentsline {paragraph}{Coverage check (O5).}{22}{section*.24}%
+\contentsline {subsection}{\numberline {7.5}Validation and audit}{23}{subsection.7.5}%
+\contentsline {paragraph}{P2's own validation.}{23}{section*.25}%
+\contentsline {paragraph}{Q1's audit (22 checks, all confirmed).}{23}{section*.26}%
+\contentsline {subsection}{\numberline {7.6}A second finite verifier (cross-check only)}{24}{subsection.7.6}%
+\contentsline {section}{\numberline {8}Arithmetic toolbox for the asymptotic certificate}{24}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Pool counts}{24}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}The inclusion--exclusion error $e(n)$}{25}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Rankin-type tail bounds}{25}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}CRT counting, certified values and Lemma C}{26}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Independent re-derivation of the analytic inputs (U4)}{27}{subsection.8.5}%
+\contentsline {paragraph}{Rankin bound.}{27}{section*.27}%
+\contentsline {paragraph}{Tail bound.}{28}{section*.28}%
+\contentsline {paragraph}{CRT and Lemma C.}{28}{section*.29}%
+\contentsline {paragraph}{The atom does not depend on $D$.}{28}{section*.30}%
+\contentsline {section}{\numberline {9}Range (iii): the asymptotic certificate for $n\ge 81{,}578$}{28}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Strategy and domination}{28}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}The box model}{29}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}The Cell Lemma for general $M$}{30}{subsection.9.3}%
+\contentsline {paragraph}{Setting.}{30}{section*.31}%
+\contentsline {paragraph}{Remarks on the hypotheses.}{31}{section*.32}%
+\contentsline {paragraph}{Numerical confirmation.}{32}{section*.33}%
+\contentsline {paragraph}{Effect on $n_0$.}{32}{section*.34}%
+\contentsline {subsection}{\numberline {9.4}The certified inequality}{33}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}The certificate at $n_0=81{,}578$}{33}{subsection.9.5}%
+\contentsline {paragraph}{The bulk-model check is redundant (U2 F2).}{33}{section*.35}%
+\contentsline {paragraph}{History of $n_0$.}{34}{section*.36}%
+\contentsline {paragraph}{Sensitivity (P1, exact).}{34}{section*.38}%
+\contentsline {subsection}{\numberline {9.6}Every $n\ge n_0$: the Uniform Lemma}{35}{subsection.9.6}%
+\contentsline {paragraph}{The infinite tail.}{35}{section*.40}%
+\contentsline {paragraph}{Q2's audit of the Uniform Lemma.}{36}{section*.41}%
+\contentsline {section}{\numberline {10}The special regimes of the asymptotic part}{36}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Small $\kappa $: $k<q/20$ (S1)}{36}{subsection.10.1}%
+\contentsline {paragraph}{Strategy.}{36}{section*.42}%
+\contentsline {paragraph}{Why it works.}{37}{section*.43}%
+\contentsline {subsection}{\numberline {10.2}The diagonal strip (O3, Part A)}{37}{subsection.10.2}%
+\contentsline {paragraph}{U1's audit.}{37}{section*.44}%
+\contentsline {subsection}{\numberline {10.3}Vertices with $\rho <1/2$: the $Z_2$ lemma for $n\ge P_7$ (O3, Part B)}{38}{subsection.10.3}%
+\contentsline {paragraph}{Step 9 restated against P1's threshold (U2 F1).}{39}{section*.45}%
+\contentsline {paragraph}{U2's audit.}{40}{section*.46}%
+\contentsline {section}{\numberline {11}Assembly: proof of the main theorem}{41}{section.11}%
+\contentsline {paragraph}{Which hypotheses are used where.}{41}{section*.47}%
+\contentsline {section}{\numberline {12}Dependency structure and lemma-by-lemma status}{42}{section.12}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:dag}.}{42}{section*.49}%
+\contentsline {section}{\numberline {13}Explicit constants}{45}{section.13}%
+\contentsline {section}{\numberline {14}Gaps and caveats}{48}{section.14}%
+\contentsline {paragraph}{Remaining caveats (asymptotic part).}{49}{section*.51}%
+\contentsline {paragraph}{Caveats on the finite part (not hypotheses, but honest limits).}{49}{section*.52}%
+\contentsline {paragraph}{Shared framework.}{50}{section*.53}%
+\contentsline {paragraph}{The range $n\ge 140{,}317$.}{50}{section*.54}%
+\contentsline {paragraph}{Review, formalisation, literature.}{50}{section*.55}%
+\contentsline {section}{\numberline {15}Inconsistencies found between source files}{50}{section.15}%
+\contentsline {section}{\numberline {A}How to reproduce}{52}{appendix.A}%

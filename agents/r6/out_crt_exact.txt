@@ -1,0 +1,3 @@
+P0=31 K=9: C_rho(max over rho-threshold families)=799 at y=0.934372; C_v(max over families {v<=y} used)=799 at y=0.840934
+  units: |error| <= (2/3)C -> 532.67 (c_U=ceil=533);  T: |error| <= C/2 -> 399.5 (R5/dossier used C=799)
+  number of distinct rho values 512 of 512 (ties exist: False), distinct v values 452

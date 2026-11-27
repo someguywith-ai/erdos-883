@@ -1,0 +1,9 @@
+n in 300 900 runs(m-instances): T-links ON 450 fail 0 | T-links OFF 450 fail 0
+stats {('tlinks_used', True): 8531, ('tlinks_used', False): 0}
+fail examples (n,k,r,dE,dS,m) T-on: []
+n in 900 1800 runs(m-instances): T-links ON 305 fail 0 | T-links OFF 305 fail 0
+stats {('tlinks_used', True): 13161, ('tlinks_used', False): 0}
+fail examples (n,k,r,dE,dS,m) T-on: []
+n in 1800 3000 runs(m-instances): T-links ON 193 fail 0 | T-links OFF 193 fail 0
+stats {('tlinks_used', True): 14976, ('tlinks_used', False): 0}
+fail examples (n,k,r,dE,dS,m) T-on: []

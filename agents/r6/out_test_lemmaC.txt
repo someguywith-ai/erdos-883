@@ -1,0 +1,6 @@
+n=140317 units: N=46773, min_y (qF(y)-N(y)) with atoms = 507.59 (>=0 required); rank-domination violations 0; without CRT atom min slack = -25.41
+n=140317 T: N=23386, min_y (qF(y)-N(y)) with atoms = 787.94 (>=0 required); rank-domination violations 0; without CRT atom min slack = -11.06
+n=95001 units: N=31667, min_y (qF(y)-N(y)) with atoms = 507.46 (>=0 required); rank-domination violations 0; without CRT atom min slack = -25.54
+n=95001 T: N=15834, min_y (qF(y)-N(y)) with atoms = 787.19 (>=0 required); rank-domination violations 0; without CRT atom min slack = -11.81
+n=30000 units: N=10000, min_y (qF(y)-N(y)) with atoms = 521.69 (>=0 required); rank-domination violations 0; without CRT atom min slack = -11.31
+n=30000 T: N=5000, min_y (qF(y)-N(y)) with atoms = 787.40 (>=0 required); rank-domination violations 0; without CRT atom min slack = -11.60

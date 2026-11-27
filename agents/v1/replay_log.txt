@@ -1,0 +1,85 @@
+OK Erdos883.Assembly: 37 constants replayed in 6686 ms
+[Erdos883.Assembly exit=0 peakRSS=5311MB]
+OK Erdos883.AssemblyCn: 75 constants replayed in 5640 ms
+[Erdos883.AssemblyCn exit=0 peakRSS=5012MB]
+OK Erdos883.AssemblyShapes: 49 constants replayed in 5995 ms
+[Erdos883.AssemblyShapes exit=0 peakRSS=4653MB]
+OK Erdos883.Bridge: 8 constants replayed in 5836 ms
+[Erdos883.Bridge exit=0 peakRSS=5009MB]
+OK Erdos883.Cert: 38 constants replayed in 5985 ms
+[Erdos883.Cert exit=0 peakRSS=4895MB]
+OK Erdos883.CertSplit: 8 constants replayed in 5855 ms
+[Erdos883.CertSplit exit=0 peakRSS=4752MB]
+OK Erdos883.CnBasic: 57 constants replayed in 6344 ms
+[Erdos883.CnBasic exit=0 peakRSS=4778MB]
+OK Erdos883.CnCheck: 227 constants replayed in 6224 ms
+[Erdos883.CnCheck exit=0 peakRSS=5007MB]
+OK Erdos883.CnLift: 14 constants replayed in 5425 ms
+[Erdos883.CnLift exit=0 peakRSS=5202MB]
+[Erdos883.CnMain KILLED rss>7GB]
+[Erdos883.CnMain exit=143 peakRSS=7408MB]
+OK Erdos883.CnModel: 132 constants replayed in 6371 ms
+[Erdos883.CnModel exit=0 peakRSS=5549MB]
+OK Erdos883.CnShapes: 92 constants replayed in 9637 ms
+[Erdos883.CnShapes exit=0 peakRSS=5550MB]
+OK Erdos883.CnTop: 3 constants replayed in 5328 ms
+[Erdos883.CnTop exit=0 peakRSS=4996MB]
+OK Erdos883.Defs: 10 constants replayed in 4372 ms
+[Erdos883.Defs exit=0 peakRSS=3991MB]
+OK Erdos883.Domination: 217 constants replayed in 6031 ms
+[Erdos883.Domination exit=0 peakRSS=5563MB]
+OK Erdos883.Imports: 0 constants replayed in 5437 ms
+[Erdos883.Imports exit=0 peakRSS=5097MB]
+OK Erdos883.Imports2: 0 constants replayed in 4901 ms
+[Erdos883.Imports2 exit=0 peakRSS=5292MB]
+OK Erdos883.LemmaG: 11 constants replayed in 4464 ms
+[Erdos883.LemmaG exit=0 peakRSS=4093MB]
+OK Erdos883.LengthIdentity: 26 constants replayed in 4278 ms
+[Erdos883.LengthIdentity exit=0 peakRSS=4216MB]
+OK Erdos883.Lists: 69 constants replayed in 4725 ms
+[Erdos883.Lists exit=0 peakRSS=5435MB]
+OK Erdos883.Sieve: 127 constants replayed in 6232 ms
+[Erdos883.Sieve exit=0 peakRSS=5117MB]
+OK Erdos883.SieveW: 43 constants replayed in 5353 ms
+[Erdos883.SieveW exit=0 peakRSS=5605MB]
+[Erdos883.SmallN KILLED rss>7GB]
+[Erdos883.SmallN exit=143 peakRSS=7018MB]
+OK Erdos883.TheoremP: 72 constants replayed in 8396 ms
+[Erdos883.TheoremP exit=0 peakRSS=5539MB]
+OK Erdos883.TreeCert: 70 constants replayed in 5132 ms
+[Erdos883.TreeCert exit=0 peakRSS=5171MB]
+OK Erdos883.TreeCert2: 147 constants replayed in 4953 ms
+[Erdos883.TreeCert2 exit=0 peakRSS=5621MB]
+OK Erdos883.TreeCert3: 69 constants replayed in 4774 ms
+[Erdos883.TreeCert3 exit=0 peakRSS=5366MB]
+OK Erdos883.TreeCert4: 95 constants replayed in 5155 ms
+[Erdos883.TreeCert4 exit=0 peakRSS=5184MB]
+OK Erdos883.TreeCert4b: 53 constants replayed in 4765 ms
+[Erdos883.TreeCert4b exit=0 peakRSS=5521MB]
+OK Erdos883.TreeCert4c: 82 constants replayed in 4762 ms
+[Erdos883.TreeCert4c exit=0 peakRSS=5524MB]
+OK Erdos883.TreeCert4d: 46 constants replayed in 6816 ms
+[Erdos883.TreeCert4d exit=0 peakRSS=5542MB]
+OK Erdos883.TreeCert4e: 5 constants replayed in 4800 ms
+[Erdos883.TreeCert4e exit=0 peakRSS=5493MB]
+OK Erdos883.TreeCert4f: 16 constants replayed in 4872 ms
+[Erdos883.TreeCert4f exit=0 peakRSS=5401MB]
+OK Erdos883.UpTo23: 3 constants replayed in 4285 ms
+[Erdos883.UpTo23 exit=0 peakRSS=3947MB]
+OK Erdos883.UpToN53: 62 constants replayed in 5393 ms
+[Erdos883.UpToN53 exit=0 peakRSS=5520MB]
+OK Erdos883.UpToN84: 85 constants replayed in 5324 ms
+[Erdos883.UpToN84 exit=0 peakRSS=5684MB]
+OK Erdos883.CnCerts.N0054: 49 constants replayed in 5272 ms
+[Erdos883.CnCerts.N0054 exit=0 peakRSS=5401MB]
+OK Erdos883.CnCerts.N0505: 274 constants replayed in 69224 ms
+[Erdos883.CnCerts.N0505 exit=0 peakRSS=6825MB]
+[Erdos883.CnCerts.N0504 KILLED rss>7GB]
+[Erdos883.CnCerts.N0504 exit=143 peakRSS=6853MB]
+[Erdos883.CnCerts.N0600 KILLED rss>7GB]
+[Erdos883.CnCerts.N0600 exit=143 peakRSS=7119MB]
+OK Erdos883.Certs2.N53C17: 111 constants replayed in 261478 ms
+[Erdos883.Certs2.N53C17 exit=0 peakRSS=6407MB]
+OK Erdos883.Certs.N23C7: 134 constants replayed in 302572 ms
+[Erdos883.Certs.N23C7 exit=0 peakRSS=6570MB]
+DONE

@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+
+%-------------------------------------------------------------------
+% Packages
+%-------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{setspace}
+\setstretch{1.28}
+\usepackage[parfill]{parskip}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,decorations.pathreplacing,calc,fit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,width=0.92\textwidth}
+
+\makeatletter\def\verbatim@font{\small\ttfamily}\makeatother
+\setlist{itemsep=0.45em,topsep=0.5em}
+\setlength{\LTpre}{1em}
+\setlength{\LTpost}{1em}
+\emergencystretch=2em
+
+% generous display spacing
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{14pt plus 3pt minus 3pt}%
+  \setlength{\belowdisplayskip}{14pt plus 3pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{12pt plus 3pt}%
+  \setlength{\belowdisplayshortskip}{12pt plus 3pt minus 3pt}%
+}
+
+%-------------------------------------------------------------------
+% Theorem environments
+%-------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+%-------------------------------------------------------------------
+% Macros
+%-------------------------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cert}{\operatorname{cert}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Mass}{\operatorname{Mass}}
+\newcommand{\IL}{\operatorname{IL}}
+\newcommand{\Tb}{\mathsf T}
+\newcommand{\Eb}{\mathsf E}
+\newcommand{\Sb}{\mathsf S}
+\newcommand{\Ub}{\mathsf U}
+\definecolor{cHand}{RGB}{0,110,40}
+\definecolor{cExact}{RGB}{0,70,160}
+\definecolor{cIA}{RGB}{110,40,150}
+\definecolor{cNum}{RGB}{190,100,0}
+\definecolor{cOpen}{RGB}{190,0,0}
+\newcommand{\PH}{\textcolor{cHand}{\textsc{proved by hand}}}
+\newcommand{\ME}{\textcolor{cExact}{\textsc{machine-checked exact}}}
+\newcommand{\MF}{\textcolor{cExact}{\textsc{machine-checked (float, guarded)}}}
+\newcommand{\IA}{\textcolor{cIA}{\textsc{interval arithmetic}}}
+\newcommand{\NO}{\textcolor{cNum}{\textsc{numerical}}}
+\newcommand{\OP}{\textcolor{cOpen}{\textsc{open}}}
+\newcommand{\SK}{\textcolor{cNum}{\textsc{sketch}}}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+
+\title{\bfseries Odd cycles in the coprime graph above the bipartite threshold:\\[0.4em]
+a \emph{conditional}, computer-assisted proof of Erd\H{o}s Problem \#883 (Question 1)\\[0.4em]
+for every $n\ge 6$\\[0.6em]
+\large\mdseries Version 2 --- not yet independently refereed}
+\author{Erd\H{o}s \#883 working group (manuscript rebuilt by agent O5)\\[0.2em]
+\small Source repository: \texttt{/home/user/erdos883}}
+\date{22 November 2026 \quad--- \quad working draft, computer-assisted, not refereed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+For $A\subseteq\{1,\dots,n\}$ let $G(A)$ be its coprime graph ($a\sim b$ iff $\gcd(a,b)=1$), and put
+\[
+f(n)=\lfloor n/2\rfloor+\lfloor n/3\rfloor-\lfloor n/6\rfloor .
+\]
+We present a \textbf{conditional, computer-assisted} argument that for every $n\ge6$ and every $A$ with $|A|>f(n)$, the graph $G(A)$ contains the odd cycle $C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+The proof is split by ranges.
+For $6\le n\le53$ the statement is verified by exhaustive search (two independent programs).
+For $6\le n\le140{,}316$ a finite, rank-monotone sufficient criterion $C(n)$ is checked by machine for every single $n$; its implication ``$C(n)\Rightarrow$ statement'' is proved by hand and the computation has been reproduced by an independent implementation.
+For $n\ge n_0=81{,}578$ an asymptotic certificate in exact rational arithmetic, together with a uniform monotonicity lemma, covers every $n$.
+The triangle case $m=1$ has a short self-contained proof valid for all $n\ge3$.
+\textbf{The result is conditional}: the asymptotic part (the only part covering $n\ge140{,}317$) relies on several inherited lemmas that have been argued by hand and tested but not independently re-audited (the Cell Lemma, the CRT/atom bookkeeping, Rankin constants, the reserve $\mathrm{RES}=16$), and on an unaudited lemma for $n\ge3.7\cdot10^7$.
+No part has been refereed or formally verified, and other unrefereed claims on this problem exist.
+We do \emph{not} claim that the problem is solved.
+Every lemma is listed with its status in Section~\ref{sec:table}; all caveats are collected in Section~\ref{sec:gaps}.
+\end{abstract}
+
+\vspace{1em}
+\tableofcontents
+\newpage
+
+%===================================================================
+\section{Introduction}
+\label{sec:intro}
+%===================================================================
+
+\subsection{The problem}
+
+For $A\subseteq[n]:=\{1,\dots,n\}$ the \emph{coprime graph} $G(A)$ has vertex set $A$, with $a\sim b$ exactly when $\gcd(a,b)=1$.
+The set of integers in $[n]$ divisible by $2$ or by $3$ has size
+\[
+f(n)=\Big\lfloor \frac n2\Big\rfloor+\Big\lfloor\frac n3\Big\rfloor-\Big\lfloor\frac n6\Big\rfloor ,
+\]
+and its coprime graph is bipartite: the evens lie on one side and the odd multiples of $3$ on the other.
+So no odd cycle is forced at size $f(n)$; an ILP check confirms that $f(n)$ is exactly the largest size with bipartite $G(A)$ for $3\le n\le60$ (agent T4).
+
+Erd\H{o}s Problem \#883, Question~1, as quoted by secondary sources, asks:
+
+\begin{quote}
+\emph{If $A\subseteq[n]$ has $|A|>f(n)$, must $G(A)$ contain every odd cycle of length at most $n/3+1$?}
+\end{quote}
+
+An odd length $2m+1\le n/3+1$ is the same as $m\le\lfloor n/6\rfloor$.
+Erd\H{o}s and S\'ark\"ozy (Electron.\ J.\ Combin.\ 4(2) (1997), R8) proved the analogous statement for all odd lengths up to $cn$ with a small constant $c>0$.
+
+\subsection{Literature status (second-hand)}
+
+The canonical page \url{https://www.erdosproblems.com/883} could not be fetched from our sandbox.
+Third-party sources, including the problem list of T.~Tao's \texttt{erdosproblems} repository (snapshot to 30 June 2026), list Question~1 as \textbf{open}.
+Several \textbf{unrefereed} claims of a complete solution exist: a Lean/Zenodo project ``creelie/erdos-sar'', a computer-assisted project ``wizardscurtain/erdos-883-ordered-weight-proof'', and prize-submission pull requests.
+\textbf{We have not checked any of them.}
+All of this information is second-hand (agent T4) and must be re-checked before any claim of priority, novelty or completeness is made.
+
+\subsection{What this manuscript claims}
+
+\begin{theorem}[Main theorem, conditional]
+\label{thm:main}
+Assume the inherited hypotheses H1--H6 of Section~\ref{sec:gaps}.
+Let $n\ge6$ and $A\subseteq[n]$ with $|A|>f(n)$.
+Then $G(A)$ contains $C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+For $n\le5$ the statement is vacuous.
+\end{theorem}
+
+The proof is a union of four statements, each covering a range of $(n,m)$.
+Figure~\ref{fig:ranges} shows how they overlap.
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Exhaustive search} (Section~\ref{sec:exh}): every $6\le n\le53$, every $m$.
+\item \textbf{Finite criterion $C(n)$} (Section~\ref{sec:crit}): every $6\le n\le140{,}316$, every $m$.
+Mode E (exact integer pool counts) for $n\le3000$, mode P (product bounds) for $3001\le n\le140{,}316$.
+\item \textbf{Asymptotic certificate} (Sections~\ref{sec:arith}--\ref{sec:special}): every $n\ge n_0=81{,}578$, every $2\le m\le\lfloor n/6\rfloor$ (and all $m$ in the small-$\kappa$ and strip regimes).
+\item \textbf{Triangle theorem} (Section~\ref{sec:triangle}): $m=1$ for every $n\ge3$.
+\end{enumerate}
+
+Ranges (i) and (ii) overlap on $[6,53]$, and (ii) and (iii) overlap on $[81{,}578,\,140{,}316]$, so every $n\ge 6$ is covered by (ii) or (iii), and (iv) supplies the triangle wherever (iii) needs it.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  bar/.style={line width=7pt},
+  tick/.style={thick}]
+% axis (schematic, not to scale)
+\draw[-{Stealth[length=3mm]},thick] (0,0) -- (14.6,0) node[right]{$n$};
+\foreach \x/\l in {0.3/6, 2.0/53, 5.0/3000, 8.0/{81{,}578}, 10.2/{140{,}316}, 12.6/{P_7}} {
+  \draw[tick] (\x,0.12) -- (\x,-0.12);
+  \node[below=3pt] at (\x,0) {$\l$};
+}
+% bars
+\draw[bar,cExact!70] (0.3,1.0) -- (2.0,1.0);
+\node[right] at (2.15,1.0) {(i) exhaustive search, all $m$};
+\draw[bar,blue!35] (0.3,1.8) -- (5.0,1.8);
+\draw[bar,blue!60] (5.0,1.8) -- (10.2,1.8);
+\node[above] at (2.65,2.0) {(ii) $C(n)$, mode E};
+\node[above] at (7.6,2.0) {(ii) $C(n)$, mode P};
+\draw[bar,cHand!55] (8.0,2.9) -- (14.4,2.9);
+\node[above] at (11.2,3.1) {(iii) asymptotic certificate ($m\ge2$)};
+\draw[bar,red!35,dashed] (12.6,3.95) -- (14.4,3.95);
+\node[left] at (12.45,3.95) {needs $Z_2$ lemma (unaudited)};
+\draw[bar,orange!55] (0.3,4.7) -- (14.4,4.7);
+\node[above] at (7.3,4.9) {(iv) triangle theorem, $m=1$, every $n\ge3$};
+\end{tikzpicture}
+\caption{Coverage of the main theorem by ranges (schematic; the horizontal axis is not to scale). The bars show which $n$ each of the four statements covers. Every $n\ge6$ lies under bar (ii) or bar (iii); bar (iv) covers the case $m=1$, which the box regime of (iii) does not treat. $P_7=37{,}182{,}145$.}
+\label{fig:ranges}
+\end{figure}
+
+\paragraph{Explanation of Figure~\ref{fig:ranges}.}
+The axis is the parameter $n$, with a few landmarks marked.
+The lowest bar is the exhaustive search, which covers only the short range $6\le n\le53$, for every $m$.
+The second bar is the finite criterion $C(n)$, which is checked for each $n$ separately up to $140{,}316$; its light part is mode E (exact counts) and its dark part is mode P (product bounds).
+The third bar is the asymptotic certificate: it starts at $n_0=81{,}578$, overlaps the finite criterion for about $59{,}000$ values of $n$, and continues to infinity.
+Above $P_7=37{,}182{,}145$ it additionally uses a lemma about vertices with $\rho<1/2$ that has not been audited, shown dashed.
+The top bar is the triangle theorem, which covers $m=1$ for all $n$.
+The only part of the axis covered by a single conditional argument is $n\ge140{,}317$, which depends entirely on the asymptotic certificate.
+
+\subsection{How the proofs work, in one paragraph each}
+
+\paragraph{Common skeleton.}
+Write $A$ as the multiples of $2$ or $3$, minus a deleted set $D$, plus a set $U$ of $k$ integers coprime to $6$.
+An exact length identity (Lemma~\ref{lem:length}) shows that an odd cycle needs an odd number of ``defect'' edges touching $U$, and determines how many $\Tb$- and $\Ub$-vertices a $C_{2m+1}$ with one defect uses.
+We fix a cycle shape (Figure~\ref{fig:cycle}) whose free positions must be filled by distinct connector vertices.
+Filling them is a system-of-distinct-representatives problem, solved by a sorted Hall condition (Lemma~G).
+
+\paragraph{Finite criterion.}
+For a fixed $n$, the adversary's choices are summarised by three integers $(D,r,m)$.
+All candidate-count bounds are made nondecreasing in the \emph{rank} of the socket vertices, so the worst adversary is the one whose vertices have the lowest ranks.
+The criterion $C(n)$ covers the finite set of all $(D,r,m)$ by boxes and verifies Lemma~G on a model list for each box.
+
+\paragraph{Asymptotic certificate.}
+For large $n$ the same skeleton is used with continuous parameters $(k/q,\,r/q,\,m/q)$, $q=n/6$.
+Candidate counts depend on $\rho(x)=\prod_{p\mid x,\,p\ge5}(1-1/p)$, whose distribution is controlled by the Chinese Remainder Theorem modulo $\prod_{5\le p\le 31}p$ and a Rankin-type tail.
+An exact rational certificate over $12{,}180$ boxes shows Lemma~G with a margin at $n_0=81{,}578$, and a uniform lemma transfers the certificate to every larger $n$.
+
+\paragraph{Triangle.}
+Any five of six consecutive integers contain three pairwise coprime ones; a pigeonhole argument over a partition of $[n]$ into windows of six finishes the proof.
+
+\subsection{Provenance and honesty conventions}
+
+This manuscript collects the work of many agents (labelled R1--R7, S1--S4, T1--T6, O1--O4, P1--P3, Q1--Q2) recorded in the repository; the chronology is in \texttt{docs/STATE.md} and \texttt{docs/LOG.md}.
+Each lemma carries one of the labels
+
+\begin{center}
+\PH,\quad \ME,\quad \MF,\quad \IA,\quad \NO,\quad \OP,
+\end{center}
+
+together with an audit flag naming the agent, if any, who independently re-checked it.
+We write \SK{} when a hand argument exists only at sketch level.
+``Exact'' means integer or rational arithmetic; ``interval'' means \texttt{mpmath.iv}; ``float, guarded'' means double precision with an explicit error margin that has been argued but not enclosed by interval arithmetic.
+Floating-point results without a guard are evidence only.
+
+\begin{remark}[Changes from version~1]
+Version~1 of this manuscript (\code{docs/manuscript_v1.pdf}) claimed only $n\ge82{,}558$ and left $54\le n\le82{,}557$ unproved.
+Since then: the triangle case was proved (P3); a proof-grade finite criterion $C(n)$ was built (P2) and audited by an independent implementation (Q1); the asymptotic threshold was re-certified at $81{,}578$ with a proof of monotonicity in $n$ (P1, audited by Q2); the strip was re-derived and the $Z_2$ lemma written (O3); and the old ``pipeline'' evidence was found not to transfer to arbitrary $A$ (O4), so it is no longer used.
+\end{remark}
+
+%===================================================================
+\section{Set-up: residue classes and the structure of \texorpdfstring{$G(A)$}{G(A)}}
+\label{sec:setup}
+%===================================================================
+
+\subsection{The four classes}
+
+Partition $[n]$ by residues modulo $6$:
+
+\begin{itemize}
+\item $\Tb=\{x\le n: x\equiv 3 \pmod 6\}$, the odd multiples of $3$;
+\item $\Eb=\{x\le n: x\equiv 2,4\pmod 6\}$, the evens not divisible by $3$;
+\item $\Sb=\{x\le n: x\equiv 0\pmod 6\}$;
+\item $\Ub=\{x\le n: \gcd(x,6)=1\}$, the \emph{units}.
+\end{itemize}
+
+Write $q=n/6$ (a real number), $N=|\Ub|$, $N_T=|\Tb|$, $N_E=|\Eb|$ and $A_0=\Tb\cup\Eb\cup\Sb$.
+Then $|\Tb|=\lfloor (n+3)/6\rfloor$, $|\Sb|=\lfloor n/6\rfloor$, $|\Eb|=2q+O(1)$ and $N=2q+O(1)$.
+
+\begin{lemma}[Class structure; \PH]
+\label{lem:classes}
+\begin{enumerate}[label=(\alph*)]
+\item $f(n)=|A_0|=n-N$.
+\item There are no edges inside $\Eb$, inside $\Tb$, inside $\Sb$, between $\Eb$ and $\Sb$, or between $\Tb$ and $\Sb$.
+\item Consequently the only possible edge types are $\Eb\Tb$, $\Eb\Ub$, $\Tb\Ub$, $\Sb\Ub$ and $\Ub\Ub$, and $G(A_0)$ is bipartite with parts $\Eb\cup\Sb$ and $\Tb$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $A_0$ is the set of $x\le n$ divisible by $2$ or $3$; inclusion--exclusion gives $f(n)$, and its complement is $\Ub$.
+(b) Two elements of $\Eb\cup\Sb$ are both even; two elements of $\Tb\cup\Sb$ are both divisible by $3$.
+(c) follows from (b).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  cls/.style={circle,draw,thick,minimum size=2.1cm,align=center,font=\small},
+  ed/.style={very thick},
+  every node/.style={font=\small}]
+\node[cls,fill=blue!8]   (E) at (0,0)   {$\Eb$\\ $2,4 \bmod 6$\\ $\approx 2q$};
+\node[cls,fill=orange!12] (T) at (6.4,0) {$\Tb$\\ $3 \bmod 6$\\ $\approx q$};
+\node[cls,fill=gray!12]  (S) at (0,-4.4) {$\Sb$\\ $0 \bmod 6$\\ $\approx q$};
+\node[cls,fill=green!10] (U) at (6.4,-4.4) {$\Ub$\\ $1,5 \bmod 6$\\ $\approx 2q$};
+\draw[ed] (E) -- node[above]{connectors} node[below]{(cost $0$)} (T);
+\draw[ed] (E) -- node[sloped,above,pos=0.5]{pads / links (cost $0$)} (U);
+\draw[ed,red!75!black] (T) -- node[right,align=left]{odd defect\\or $T$-link\\(cost $1$ each)} (U);
+\draw[ed] (S) -- node[below]{links (cost $0$)} (U);
+\draw[ed,red!75!black] (U) to[out=-30,in=30,looseness=5] node[right,align=left]{$\Ub\Ub$\\(cost $1$)} (U);
+\draw[dashed,gray] (E) -- node[left,align=right]{no edges\\(both even)} (S);
+\draw[dashed,gray] (T.east) .. controls (11.5,0.2) and (10.4,-8.6) .. node[below=3pt,pos=0.78]{no edges (both $\equiv 0 \bmod 3$)} (S.south);
+\end{tikzpicture}
+\caption{The four residue classes and the edges that can occur in a coprime graph. Solid lines are possible edge types; dashed lines are impossible. There are also no edges inside $\Eb$, $\Tb$ or $\Sb$. ``Cost'' refers to Lemma~\ref{lem:length}: each $\Tb\Ub$ or $\Ub\Ub$ edge on a cycle lowers its length by one relative to $2(t+j)$.}
+\label{fig:classes}
+\end{figure}
+
+\paragraph{Explanation of Figure~\ref{fig:classes}.}
+The four circles are the residue classes, labelled with their residues mod~$6$ and their approximate sizes in units of $q=n/6$.
+The three classes $\Eb$, $\Tb$, $\Sb$ make up the bipartite extremal set $A_0$: inside it, the only edges run between $\Eb$ and $\Tb$ (top line).
+So an odd cycle must use at least one unit.
+The units (bottom right) are the only class that can see all three other classes, and the only class with internal edges (the loop).
+Edges from a unit to $\Eb$ or $\Sb$ (black) are ``free'' in the length count below, while edges from a unit to $\Tb$ or to another unit (red) each change the parity.
+The dashed lines record the impossible edge types: $\Eb$--$\Sb$ (both even) and $\Tb$--$\Sb$ (both divisible by~$3$).
+
+\subsection{Reduction and parameters}
+
+Containing $C_{2m+1}$ is monotone in $A$, so it suffices to treat $|A|=f(n)+1$.
+Since $f(n)=n-N$, the complement $D:=[n]\setminus A$ then has $|D|=N-1$.
+Write
+\[
+A=(A_0\setminus D)\cup U,\qquad U=A\cap\Ub,\qquad k=|U|\ge1 .
+\]
+Split the deletions from $A_0$ by class as $D_T\cup D_E\cup D_S$ and put
+\[
+r=|D_T|,\qquad D_{\mathrm{ES}}=|D_E|+|D_S| .
+\]
+Counting $|A|=f(n)+1$ gives the basic identity
+\[
+r+D_{\mathrm{ES}}=k-1 .
+\]
+We usually write $D$ for $D_{\mathrm{ES}}$ when no confusion can arise, and $T_A=\Tb\setminus D_T$, $E_A$, $S_A$ for the surviving parts of the classes.
+The normalised parameters used in the asymptotic part are
+\[
+\kappa=k/q\in(0,2],\qquad \rho_T=r/q\in[0,1],\qquad \mu=m/q\in(0,1],\qquad \delta=D/q .
+\]
+
+\subsection{The weight \texorpdfstring{$\rho$}{rho}}
+
+For $x\in\N$ let
+\[
+\rho(x)=\prod_{p\mid x,\ p\ge5}\Big(1-\frac1p\Big).
+\]
+For squarefree $g$ coprime to $6$, $\rho(g)$ is the density of integers coprime to $g$.
+We call a vertex \emph{light} if $\rho$ is \emph{large} (few small prime factors) and \emph{heavy} if $\rho$ is small.
+This convention (from R1) resolves an apparent terminology conflict between several source files.
+
+%===================================================================
+\section{The length identity and the cycle shapes}
+\label{sec:shape}
+%===================================================================
+
+\begin{lemma}[Exact length identity; \PH, brute-force checked by T4]
+\label{lem:length}
+Let $C$ be a cycle in $G(A)$.
+Let $t$ and $j$ be the numbers of vertices of $C$ in $\Tb$ and in $\Ub$, and let $\varepsilon_{XY}$ be the number of edges of $C$ between classes $X$ and $Y$.
+Then
+\[
+|C| \;=\; 2t+2j-\varepsilon_{TU}-\varepsilon_{UU}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $e$ and $s$ be the numbers of vertices of $C$ in $\Eb$ and $\Sb$.
+Every vertex has degree $2$ on $C$, so by Lemma~\ref{lem:classes} we get four equations:
+\begin{align*}
+2e&=\varepsilon_{ET}+\varepsilon_{EU}, & 2t&=\varepsilon_{ET}+\varepsilon_{TU},\\[6pt]
+2s&=\varepsilon_{SU}, & 2j&=\varepsilon_{EU}+\varepsilon_{TU}+\varepsilon_{SU}+2\varepsilon_{UU}.
+\end{align*}
+Subtracting the second from the first gives
+\[
+e=t+\tfrac12(\varepsilon_{EU}-\varepsilon_{TU}).
+\]
+The fourth equation gives
+\[
+\tfrac12(\varepsilon_{EU}+\varepsilon_{SU})=j-\tfrac12\varepsilon_{TU}-\varepsilon_{UU}.
+\]
+Substituting both into $|C|=e+t+s+j$ yields the claim.
+\end{proof}
+
+\begin{corollary}
+$C$ is odd if and only if $\varepsilon_{TU}+\varepsilon_{UU}$ is odd.
+A cycle with exactly one such edge (the \emph{odd defect}) has length $2(t+j)-1$.
+So $C_{2m+1}$ with a single defect needs exactly $t+j=m+1$.
+\end{corollary}
+
+An earlier inherited version of the identity, $|C|=2t+j-\varepsilon_{TU}+\varepsilon_{UU}$, is false (T4 found 237 violations in 290 random cycles); the form above had none.
+
+\subsection{The cycle shapes}
+
+Fix integers $t\ge0$, $j\ge1$ with $t+j=m+1$.
+
+\paragraph{TU shape ($t\ge1$).}
+Choose distinct bridges $w_1,\dots,w_j=u^*$ in $U$, a block of distinct $\tau_1,\dots,\tau_t\in T_A$ with $\gcd(u^*,\tau_1)=1$, and distinct connector vertices.
+The cycle is
+\[
+u^*-\tau_1-e_1-\tau_2-e_2-\cdots-\tau_t-e_t-w_1-l_1-w_2-\cdots-w_{j-1}-l_{j-1}-u^* .
+\]
+Here $e_1,\dots,e_t\in E_A$, and the links $l_i$ lie in the pool
+\[
+P:=E_A\cup S_A\cup(T_A\setminus\{\tau_1,\dots,\tau_t\}).
+\]
+A link taken from $T_A$ is a \emph{$T$-link}.
+
+\paragraph{UU shape.}
+With an edge $u^*u'$ between two units, $t\ge1$, and $j-2$ further bridges $w_1,\dots,w_{j-2}$:
+\[
+u^*-u'-e_1-\tau_1-e_2-\cdots-\tau_t-e_{t+1}-w_1-l_1-\cdots-w_{j-2}-l_{j-2}-u^* .
+\]
+For $t=0$ (shape UU0) it is
+\[
+u'-l_1-w_1-\cdots-w_{j-2}-l_{j-1}-u^*-u' .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  Tv/.style={rectangle,draw,thick,fill=orange!20,minimum size=6mm,inner sep=1pt},
+  Ev/.style={circle,draw,thick,fill=blue!12,minimum size=6mm,inner sep=1pt},
+  Uv/.style={diamond,draw,thick,fill=green!18,minimum size=9mm,inner sep=0.3pt},
+  Lv/.style={circle,draw,thick,dashed,fill=gray!15,minimum size=8mm,inner sep=0.5pt},
+  ed/.style={thick}]
+\node[Tv] (t1) at (0,2.4) {$\tau_1$};
+\node[Ev] (e1) at (1.35,2.4) {$e_1$};
+\node[Tv] (t2) at (2.7,2.4) {$\tau_2$};
+\node     (d1) at (3.85,2.4) {$\cdots$};
+\node[Tv] (tt) at (5.0,2.4) {$\tau_t$};
+\node[Ev] (et) at (6.35,2.4) {$e_t$};
+\node[Uv] (w1) at (7.7,1.2) {$w_1$};
+\node[Lv] (l1) at (6.35,0) {$l_1$};
+\node[Uv] (w2) at (5.0,0) {$w_2$};
+\node     (d2) at (3.85,0) {$\cdots$};
+\node[Uv] (wj) at (2.7,0) {\scriptsize$w_{j\!-\!1}$};
+\node[Lv] (lj) at (1.35,0) {\scriptsize$l_{j\!-\!1}$};
+\node[Uv] (us) at (-1.3,1.2) {$u^*$};
+\draw[ed,red!80!black,line width=2.2pt] (us) -- (t1);
+\node[text=red!70!black,align=center] at (-1.45,2.35) {defect\\edge};
+\draw[ed] (t1)--(e1)--(t2)--(d1)--(tt)--(et);
+\draw[ed] (et) -- node[right]{\ pad} (w1);
+\draw[ed] (w1)--(l1)--(w2)--(d2)--(wj)--(lj)--(us);
+\draw[decorate,decoration={brace,amplitude=6pt}] (-0.3,3.0) -- (6.7,3.0)
+   node[midway,above=7pt,align=center]{$T$-block: $t$ vertices of $T_A$, $t-1$ connectors, then the pad $e_t$};
+\draw[decorate,decoration={brace,amplitude=6pt,mirror}] (1.0,-0.6) -- (8.1,-0.6)
+   node[midway,below=7pt,align=center]{bridge chain: $j$ units and $j-1$ links in $E_A\cup S_A\cup(T_A\setminus\text{block})$};
+\begin{scope}[shift={(9.3,2.6)}]
+\node[Tv] at (0,0) {}; \node[right] at (0.4,0) {$\Tb$};
+\node[Ev] at (0,-0.75) {}; \node[right] at (0.4,-0.75) {$\Eb$};
+\node[Uv] at (0,-1.55) {}; \node[right] at (0.4,-1.55) {$\Ub$};
+\node[Lv] at (0,-2.35) {}; \node[right,align=left] at (0.4,-2.35) {link};
+\end{scope}
+\end{tikzpicture}
+\caption{The TU cycle shape. The thick red edge $u^*\tau_1$ is the single odd defect. The upper path is the $T$-block, joined by connectors from $E_A$; the pad $e_t$ joins the block to the bridge chain; the lower path is the bridge chain, joined by links. Every edge other than the defect edge is incident to a ``demand'': a connector vertex coprime to both of its neighbours must be found.}
+\label{fig:cycle}
+\end{figure}
+
+\paragraph{Explanation of Figure~\ref{fig:cycle}.}
+Read the cycle clockwise from the left.
+The unit $u^*$ is joined directly to $\tau_1$; this is the only edge of the cycle of type $\Tb\Ub$ or $\Ub\Ub$, so it carries the odd parity.
+Along the top, consecutive block elements $\tau_i,\tau_{i+1}$ (both odd multiples of $3$) cannot be adjacent, so each pair needs an $\Eb$-vertex coprime to both.
+The pad $e_t$ connects the last block vertex to the first bridge $w_1$.
+Along the bottom, consecutive bridges are joined by a link, which may be even (from $\Eb$ or $\Sb$) or an unused element of $T_A$ (a $T$-link, which adds two $\Tb\Ub$ edges and so keeps the parity).
+The vertex count is $j+t+t+(j-1)=2(t+j)-1=2m+1$.
+The positions drawn as circles (connectors, pad, links) are the $m$ \emph{demands} that Lemma~G must fill.
+
+\begin{lemma}[Cycle assembly; \PH{} (R2 A1); checked numerically by R2, T4, T6, Q1]
+\label{lem:assembly}
+Suppose, in either shape, that the $m$ demands
+
+\begin{itemize}
+\item $t-1$ connectors $(\tau_i,\tau_{i+1})$ and the pad(s), with candidates in $E_A$;
+\item $j-1$ links in the TU shape, or $j-2$ in the UU shape (plus the link to $u'$ in UU0), with candidates in $P$,
+\end{itemize}
+
+have a system of distinct representatives, where a candidate must be coprime to both of its sockets.
+Then $G(A)$ contains $C_{2m+1}$.
+\end{lemma}
+
+\begin{proof}
+Bridges, block vertices, $E$-connectors and links come from $\Ub$, the block, $\Eb$ and $P$.
+These are pairwise disjoint except that $E$-connectors and $E$-links share $E_A$; since all demands are served by one system of distinct representatives, the chosen vertices are distinct.
+$T$-links are taken from $T_A$ minus the block, so they avoid the block.
+All required edges exist by construction, and the vertex count is $2(t+j)-1=2m+1$ in every shape.
+\end{proof}
+
+R2 built 1{,}529 actual cycles for $50\le n\le 3000$ (about 40{,}000 $T$-links) and T4 about 1{,}400 more; Q1 built about $2.0$ million real cycles while auditing $C(n)$.
+All were verified independently (distinct vertices, all edges coprime, length $2m+1$); there were no failures.

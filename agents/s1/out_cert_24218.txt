@@ -1,0 +1,15 @@
+n=24218 q=4036.33 atom_T=0.19799 J_T=453 kmax=0.05 g=0.005
+  top=1.000: min over l of M = 0.262338 at l=1.000 (LB level 1.2623)
+  top=0.995: min over l of M = 0.267338 at l=0.995 (LB level 1.2623)
+  top=0.990: min over l of M = 0.265062 at l=0.990 (LB level 1.2404)
+  top=0.985: min over l of M = 0.258529 at l=0.985 (LB level 1.2382)
+  top=0.980: min over l of M = 0.250916 at l=0.980 (LB level 1.2279)
+  top=0.975: min over l of M = 0.252789 at l=0.975 (LB level 1.2278)
+  top=0.970: min over l of M = 0.257789 at l=0.970 (LB level 1.2278)
+  top=0.965: min over l of M = 0.254765 at l=0.965 (LB level 1.2198)
+  top=0.960: min over l of M = 0.259765 at l=0.960 (LB level 1.2198)
+  top=0.955: min over l of M = 0.264765 at l=0.955 (LB level 1.2198)
+  top=0.950: min over l of M = 0.269765 at l=0.950 (LB level 1.2198)
+  top=0.945: min over l of M = 0.274765 at l=0.945 (LB level 1.2198)
+  top=0.940: min over l of M = 0.274951 at l=0.940 (LB level 1.2064)
+WORST M_T = 792546673313609222933/3158608654964530625000 = 0.25091639 at top=0.98, l=0.98

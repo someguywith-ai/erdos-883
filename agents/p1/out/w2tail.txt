@@ -1,0 +1,14 @@
+W2 >= 8 from n = 33649 ; check W2(n-1) = 7 ; 2^k*6/n_k = 0.04564771612826533
+W2 >= 9 from n = 187891 ; check W2(n-1) = 8 ; 2^k*6/n_k = 0.016349904998110606
+W2 >= 10 from n = 1113959 ; check W2(n-1) = 9 ; 2^k*6/n_k = 0.005515463315974825
+W2 >= 11 from n = 7159295 ; check W2(n-1) = 10 ; 2^k*6/n_k = 0.0017163701174487153
+W2 >= 12 from n = 46750697 ; check W2(n-1) = 11 ; 2^k*6/n_k = 0.0005256820021314335
+W2 >= 13 from n = 320489005 ; check W2(n-1) = 12 ; 2^k*6/n_k = 0.0001533656357415444
+W >= 4 from n = 5005
+W >= 5 from n = 85085
+W >= 6 from n = 1616615
+W >= 7 from n = 37182145
+W >= 8 from n = 1078282205
+e(n)*N_T/n sup candidates k=11,12,13: [2048.0, 627.2520882415935, 182.99830485604335] ; k>=14 bound: 50.33026875994562
+sqrt(p_{k+1}) >= 2 for all k, so 2^k/sqrt(P_k) is nonincreasing; sup e(n) N_T / n over n >= N_T = 2048
+THR coef sup over n>=N_T (times N_T): 66.0  (W(N_T) = 6 )

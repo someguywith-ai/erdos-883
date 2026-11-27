@@ -1,0 +1,6 @@
+n=100000 q=16666.7 need=0.016355  (flat allowance 0.01 replaced by exact cell-lemma allowance)
+ explicit: worst adjusted margin 0.034586 at ['7/10', '0', '19/20']; boxes below need 0; max RUNS 14
+ bulk    : worst adjusted margin 0.034706 at ['7/10', '0', '19/20']; boxes below need 0; max RUNS 14
+n=150000 q=25000.0 need=0.010915  (flat allowance 0.01 replaced by exact cell-lemma allowance)
+ explicit: worst adjusted margin 0.045762 at ['7/10', '0', '19/20']; boxes below need 0; max RUNS 14
+ bulk    : worst adjusted margin 0.052301 at ['7/10', '0', '19/20']; boxes below need 0; max RUNS 14

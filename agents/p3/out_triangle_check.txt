@@ -1,0 +1,31 @@
+window lemma failures x<=1e5: 0
+s=1 f=0 every (f+1)-subset has triangle: False
+s=2 f=1 every (f+1)-subset has triangle: False
+s=3 f=2 every (f+1)-subset has triangle: True
+s=4 f=3 every (f+1)-subset has triangle: True
+s=5 f=3 every (f+1)-subset has triangle: True
+s=6 f=4 every (f+1)-subset has triangle: True
+s=7 f=4 every (f+1)-subset has triangle: True
+s=8 f=5 every (f+1)-subset has triangle: True
+brute n=3 f=2 : True
+brute n=4 f=3 : True
+brute n=5 f=3 : True
+brute n=6 f=4 : True
+brute n=7 f=4 : True
+brute n=8 f=5 : True
+brute n=9 f=6 : True
+brute n=10 f=7 : True
+brute n=11 f=7 : True
+brute n=12 f=8 : True
+brute n=13 f=8 : True
+brute n=14 f=9 : True
+brute n=15 f=10 : True
+brute n=16 f=11 : True
+brute n=17 f=11 : True
+brute n=18 f=12 : True
+brute n=19 f=12 : True
+brute n=20 f=13 : True
+brute n=21 f=14 : True
+brute n=22 f=15 : True
+brute n=23 f=15 : True
+brute n=24 f=16 : True

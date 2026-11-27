@@ -1,0 +1,57 @@
+\contentsline {section}{\numberline {1}Introduction}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}The problem}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Literature status (second-hand)}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}What this manuscript claims}{4}{subsection.1.3}%
+\contentsline {paragraph}{What is \emph {not} claimed.}{5}{section*.2}%
+\contentsline {subsection}{\numberline {1.4}How the proof works, in one paragraph}{5}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Provenance and honesty conventions}{5}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Set-up: residue classes and the structure of $G(A)$}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The four classes}{5}{subsection.2.1}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:classes}.}{6}{section*.4}%
+\contentsline {subsection}{\numberline {2.2}Reduction and parameters}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}The weight $\rho $}{7}{subsection.2.3}%
+\contentsline {section}{\numberline {3}The length identity and the cycle shape}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The cycle shapes}{8}{subsection.3.1}%
+\contentsline {paragraph}{TU shape ($t\ge 1$).}{9}{section*.5}%
+\contentsline {paragraph}{UU shape.}{9}{section*.6}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:cycle}.}{9}{section*.8}%
+\contentsline {section}{\numberline {4}Combinatorial toolbox}{10}{section.4}%
+\contentsline {section}{\numberline {5}Arithmetic toolbox}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Pool counts}{12}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The inclusion--exclusion error $e(n)$}{13}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Rankin-type tail bounds}{14}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}CRT counting and the certified value}{15}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Strategy and domination}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}The strategy}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Domination}{17}{subsection.6.2}%
+\contentsline {section}{\numberline {7}The certified inequality and the threshold $n_0$}{18}{section.7}%
+\contentsline {subsection}{\numberline {7.1}The box model}{18}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}The cell allowance}{19}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}The master inequality}{19}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}The certificates}{20}{subsection.7.4}%
+\contentsline {paragraph}{At $n=82{,}558$}{20}{section*.11}%
+\contentsline {paragraph}{At $n=140{,}317$}{21}{section*.12}%
+\contentsline {subsection}{\numberline {7.5}All $n\ge n_0$}{21}{subsection.7.5}%
+\contentsline {section}{\numberline {8}The small-$\kappa $ regime $k<q/20$}{21}{section.8}%
+\contentsline {paragraph}{Strategy.}{21}{section*.13}%
+\contentsline {paragraph}{Why it works.}{21}{section*.14}%
+\contentsline {section}{\numberline {9}The diagonal strip}{22}{section.9}%
+\contentsline {paragraph}{Transfer to $n_0=82{,}558$.}{22}{section*.15}%
+\contentsline {section}{\numberline {10}The tail: vertices with $\rho <1/2$ (only for $n\ge P_7$)}{23}{section.10}%
+\contentsline {paragraph}{What is open.}{23}{section*.16}%
+\contentsline {section}{\numberline {11}Assembly}{24}{section.11}%
+\contentsline {paragraph}{The case $k=1$.}{24}{section*.17}%
+\contentsline {section}{\numberline {12}Finite $n$}{25}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Exhaustive verification for $n\le 53$}{25}{subsection.12.1}%
+\contentsline {paragraph}{Method (R3, R7; independently S4).}{25}{section*.18}%
+\contentsline {paragraph}{Results.}{25}{section*.19}%
+\contentsline {subsection}{\numberline {12.2}The pipeline for $14\le n\le 140{,}316$}{26}{subsection.12.2}%
+\contentsline {paragraph}{Why this is not a proof.}{26}{section*.20}%
+\contentsline {section}{\numberline {13}Dependency structure}{26}{section.13}%
+\contentsline {paragraph}{Explanation of Figure~\ref {fig:dag}.}{26}{section*.22}%
+\contentsline {section}{\numberline {14}Explicit constants}{31}{section.14}%
+\contentsline {paragraph}{How $n_0$ is derived.}{32}{section*.24}%
+\contentsline {section}{\numberline {15}Gaps and caveats}{32}{section.15}%
+\contentsline {paragraph}{Further caveats (not hypotheses of Theorem~\ref {thm:main}).}{33}{section*.25}%
+\contentsline {section}{\numberline {16}Inconsistencies found between source files}{34}{section.16}%
+\contentsline {section}{\numberline {A}How to reproduce}{35}{appendix.A}%

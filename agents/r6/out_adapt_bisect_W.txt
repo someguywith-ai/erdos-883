@@ -1,0 +1,4 @@
+85085 need 0.07337 worst leaf 0.06639 unresolved 8 H 1/320
+lo ok? False
+90043 need 0.06934 worst leaf 0.06938 unresolved 0 H 1/160
+87564 need 0.07130 worst leaf 0.07061 unresolved 1 H 1/320

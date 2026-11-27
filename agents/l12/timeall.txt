@@ -1,0 +1,8 @@
+Erdos883/CnCerts4/Q1001.lean rc=0 time=38.2s peakRSS=3725MB 
+/home/user/erdos883/agents/l12/certs/LQ1001.lean rc=0 time=20.9s peakRSS=2473MB 
+/home/user/erdos883/agents/l12/certs/LG1001.lean rc=0 time=159.1s peakRSS=3128MB 
+/home/user/erdos883/agents/l12/certs/LQ1997.lean rc=0 time=40.6s peakRSS=2534MB 
+/home/user/erdos883/agents/l12/certs/LG1997.lean rc=0 time=387.1s peakRSS=3858MB 
+/home/user/erdos883/agents/l12/certs/LQ2999.lean rc=0 time=62.8s peakRSS=2497MB 
+/home/user/erdos883/agents/l12/certs/LG2999.lean 
+LG2999 skipped (killed: memory > 3GB) rc=skip

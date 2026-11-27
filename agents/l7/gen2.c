@@ -1,0 +1,128 @@
+// L2 certificate generator v2: hitting-set search tree for "no D, |D| <= N-1, kills all C_L in G([n])",
+// restricted to D that are down-closed for  y < x, y | x^6  (a WLOG proved in Lean, Erdos883/TreeCert2.lean).
+// Semantics (must match Lean goT2): node (b, D, K) with cycle c avoiding D; for x in c (cycle order) with x notin K:
+//   New = ({x} u pred(x)) \ D; if New meets K_cur or |New| > b: no subtree; else child (b-|New|, D u New, K_cur);
+//   then K_cur += x.
+// usage: cert_gen2 n m [cap]   (prints preorder cycles to stdout if EMIT is set; stats to stderr)
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+typedef unsigned long long u64;
+static int n, L; static u64 adj[65], P[65];
+static u64 nodes; static long CAP = 100, steps, LIM; static int emit; static int ROT; static int WGT;
+static int path[64], best[64], J;
+static u64 gD, gK; static int gb;
+static int gcd(int a, int b) { while (b) { int t = a % b; a = b; b = t; } return a; }
+#define BIT(x) (1ULL << (x))
+// cost of vertex v at current node: 1 if branching on it gives a live subtree
+static int isfree(int v) {
+  if (gK & BIT(v)) return 0;
+  u64 nw = (BIT(v) | P[v]) & ~gD;
+  if (nw & gK) return 0;
+  if (__builtin_popcountll(nw) > gb) return 0;
+  return 1;
+}
+static int fr[65];
+static int dfs(int s, int v, int len, u64 allowed, int cost) {
+  if (++steps > LIM) return 0;
+  if (len == L) { if ((adj[v] >> s) & 1) { memcpy(best, path, sizeof(int) * L); return 1; } return 0; }
+  u64 c = adj[v] & allowed;
+  while (c) { int w = __builtin_ctzll(c); c &= c - 1; int nc = cost + fr[w];
+    if (nc > J) continue;
+    path[len] = w;
+    if (dfs(s, w, len + 1, allowed & ~BIT(w), nc)) return 1; }
+  return 0;
+}
+static int findcycle(u64 alive) {
+  int Jmax = L;
+  for (int v = 1; v <= n; v++) fr[v] = (alive >> v & 1) ? isfree(v) : 0;
+  if (WGT) { // weighted cost: a free vertex whose deletion is cheap (small New) costs more
+    for (int v = 1; v <= n; v++) if (fr[v]) fr[v] = 1 + (gb - __builtin_popcountll((BIT(v) | P[v]) & ~gD)) / WGT;
+    Jmax = L * (1 + gb / WGT);
+  }
+  for (J = 0; J <= Jmax; J++) {
+    steps = 0; LIM = (J == Jmax) ? (1L << 62) : CAP;
+    u64 rem = alive;
+    while (rem) { int s = __builtin_ctzll(rem); rem &= rem - 1;
+      if (fr[s] > J) continue;
+      u64 allowed = alive & ~((BIT(s) << 1) - 1);
+      path[0] = s;
+      if (dfs(s, s, 1, allowed, fr[s])) return 1; }
+  }
+  return 0;
+}
+static u64 full; static int PACK; static u64 packleaves;
+static int packcyc[64][64];
+// try to find b+1 cycles avoiding D whose free parts are pairwise disjoint; free vertices used are
+// forbidden for later cycles. Uses capped search only (failure just means "branch normally").
+static int trypack(int b, u64 D) {
+  u64 used = 0; int cnt = 0;
+  while (cnt <= b) {
+    u64 alive = full & ~D & ~used;
+    for (int v = 1; v <= n; v++) fr[v] = (alive >> v & 1) ? isfree(v) : 0;
+    int ok = 0;
+    for (J = 0; J <= L && !ok; J++) {
+      steps = 0; LIM = PACK;
+      u64 rem = alive;
+      while (rem && !ok) { int s0 = __builtin_ctzll(rem); rem &= rem - 1;
+        if (fr[s0] > J) continue;
+        u64 allowed = alive & ~((BIT(s0) << 1) - 1);
+        path[0] = s0;
+        if (dfs(s0, s0, 1, allowed, fr[s0])) ok = 1; }
+    }
+    if (!ok) return 0;
+    memcpy(packcyc[cnt], best, sizeof(int) * L);
+    for (int i = 0; i < L; i++) if (fr[best[i]]) used |= BIT(best[i]);
+    cnt++;
+  }
+  return 1;
+}
+static int solve(int b, u64 D, u64 K) { // returns 1 if killable
+  nodes++;
+  gD = D; gK = K; gb = b;
+  if (PACK && b > 0 && trypack(b, D)) {
+    packleaves++;
+    if (emit) { printf("P\n"); for (int j = 0; j <= b; j++) { for (int i = 0; i < L; i++) printf("%d ", packcyc[j][i]); putchar('\n'); } }
+    return 0;
+  }
+  gD = D; gK = K; gb = b;
+  if (!findcycle(full & ~D)) return 1;
+  int c[64]; memcpy(c, best, sizeof(int) * L);
+  if (ROT) { // choose a rotation/reflection of the cycle (branch order) by a heuristic score
+    int bestc[64]; long bs = -(1L << 60);
+    for (int dir = 0; dir < 2; dir++) for (int r = 0; r < L; r++) {
+      int t[64]; for (int i = 0; i < L; i++) t[i] = dir ? c[(r - i + L) % L] : c[(r + i) % L];
+      long sc = 0; int pos = 0;
+      for (int i = 0; i < L; i++) { int x = t[i]; if (!isfree(x)) continue;
+        int w = b - __builtin_popcountll((BIT(x) | P[x]) & ~D); pos++;
+        sc += (ROT == 1 ? 1 : -1) * (long)pos * w; }
+      if (sc > bs) { bs = sc; memcpy(bestc, t, sizeof(int) * L); } }
+    memcpy(c, bestc, sizeof(int) * L);
+  }
+  if (emit) { for (int i = 0; i < L; i++) printf("%d ", c[i]); putchar('\n'); }
+  u64 Kc = K;
+  for (int i = 0; i < L; i++) { int x = c[i];
+    if (Kc & BIT(x)) continue;
+    u64 nw = (BIT(x) | P[x]) & ~D;
+    if (!(nw & Kc) && __builtin_popcountll(nw) <= b) {
+      if (solve(b - __builtin_popcountll(nw), D | nw, Kc)) return 1;
+    }
+    Kc |= BIT(x); }
+  return 0;
+}
+int main(int argc, char **argv) {
+  n = atoi(argv[1]); int m = atoi(argv[2]); if (argc > 3) CAP = atol(argv[3]);
+  emit = getenv("EMIT") != 0; if (getenv("ROT")) ROT = atoi(getenv("ROT")); if (getenv("PACK")) PACK = atol(getenv("PACK")); if (getenv("WGT")) WGT = atoi(getenv("WGT")); int prec2 = getenv("PREC2") != 0; L = 2 * m + 1;
+  int N = 0; for (int x = 1; x <= n; x++) if (gcd(x, 6) == 1) N++;
+  full = 0; for (int x = 1; x <= n; x++) full |= BIT(x);
+  for (int a = 1; a <= n; a++) { adj[a] = 0; P[a] = 0;
+    for (int b = 1; b <= n; b++) if (a != b && gcd(a, b) == 1) adj[a] |= BIT(b);
+    u64 a6 = 1; for (int t = 0; t < 6; t++) a6 *= a;
+    for (int y = 1; y <= n; y++) { u64 y6 = 1; for (int t = 0; t < 6; t++) y6 *= y;
+      if (y != a && a6 % y == 0 && (prec2 ? (y6 % a != 0 || y < a) : y < a)) P[a] |= BIT(y); } }
+  if (getenv("BUD")) N = atoi(getenv("BUD")) + 1;
+  int r = solve(N - 1, 0, 0);
+  fprintf(stderr, "n=%d m=%d bud=%d: %s nodes=%llu packleaves=%llu\n", n, m, N - 1, r ? "KILLABLE" : "none", nodes, packleaves);
+  return r;
+}

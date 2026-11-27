@@ -1,0 +1,3 @@
+pairs 16500 rho(ab)<rho(a)rho(b) violations 0 count-bound violations 0
+min slack (actual - (|pool|*rho(ab) - 2^omega(ab))) {'T': 1.0, 'E': 1.0, 'S': 1.0, 'EuS': 1.0}
+sanity: n=3000,a=1: coprime T = 500 |T|= 500 q= 500.0

@@ -1,0 +1,17 @@
+1205 N=402 NT=201 q=200 PASS fails=0 leaves=1648 wleaves=242317 evals=1583912782
+1206 N=402 NT=201 q=201 PASS fails=0 leaves=211 wleaves=42411 evals=127055884
+1207 N=403 NT=201 q=201 PASS fails=0 leaves=1857 wleaves=284363 evals=1714471273
+1211 N=404 NT=202 q=201 PASS fails=0 leaves=1656 wleaves=244684 evals=1618259513
+1212 N=404 NT=202 q=202 PASS fails=0 leaves=212 wleaves=42824 evals=128271296
+1218 N=406 NT=203 q=203 PASS fails=0 leaves=213 wleaves=43239 evals=131542928
+1219 N=407 NT=203 q=203 PASS fails=0 leaves=1879 wleaves=290629 evals=1763848527
+1224 N=408 NT=204 q=204 PASS fails=0 leaves=214 wleaves=43656 evals=131892237
+1225 N=409 NT=204 q=204 PASS fails=0 leaves=1893 wleaves=294355 evals=1785463771
+1230 N=410 NT=205 q=205 PASS fails=0 leaves=215 wleaves=44075 evals=136526242
+1235 N=412 NT=206 q=205 PASS fails=0 leaves=1693 wleaves=255200 evals=1731978243
+1236 N=412 NT=206 q=206 PASS fails=0 leaves=216 wleaves=44496 evals=137922462
+1241 N=414 NT=207 q=206 PASS fails=0 leaves=1703 wleaves=258025 evals=1749443599
+1242 N=414 NT=207 q=207 PASS fails=0 leaves=217 wleaves=44919 evals=140979796
+1243 N=415 NT=207 q=207 PASS fails=0 leaves=1921 wleaves=303092 evals=1888895446
+1247 N=416 NT=208 q=207 PASS fails=0 leaves=1711 wleaves=260531 evals=1771227467
+1248 N=416 NT=208 q=208 PASS fails=0 leaves=218 wleaves=45344 evals=141564406

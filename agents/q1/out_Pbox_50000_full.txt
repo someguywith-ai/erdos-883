@@ -1,0 +1,1 @@
+Pbox n=50000 boxes=9067 (famA=707 famB=174 famC=8186 UU0=141) points=126850 claimfail=0 nooption=0

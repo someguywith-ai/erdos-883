@@ -1,0 +1,2 @@
+defect attempts 0
+valid cycles 30 corrupted-connector rejected 30 bad-defect rejected 0

@@ -1,0 +1,24 @@
+G02999P0.lean boxdecls=250 rc=0 time=49.1s peakRSS=2292MB maxrss(children)=2291MB  
+G02999P1.lean boxdecls=106 rc=0 time=42.3s peakRSS=2159MB maxrss(children)=2159MB  
+G02999P2.lean boxdecls=66 rc=0 time=65.5s peakRSS=2164MB maxrss(children)=2164MB  
+G02999P3.lean boxdecls=35 rc=0 time=84.5s peakRSS=2260MB maxrss(children)=2259MB  
+G02999P4.lean boxdecls=20 rc=0 time=67.5s peakRSS=2398MB maxrss(children)=2397MB  
+G02999P5.lean boxdecls=12 rc=0 time=82.0s peakRSS=2635MB maxrss(children)=2634MB  
+G02999P6.lean boxdecls=8 rc=0 time=69.8s peakRSS=2578MB maxrss(children)=2578MB  
+G02999P7.lean boxdecls=9 rc=0 time=61.5s peakRSS=2562MB maxrss(children)=2562MB  
+G02999P8.lean boxdecls=18 rc=0 time=93.6s peakRSS=2847MB maxrss(children)=2847MB  
+G02999.lean boxdecls=0 rc=0 time=2.4s peakRSS=1842MB maxrss(children)=1857MB  
+G02999 total wall 620s
+G02993P0.lean boxdecls=217 rc=0 time=32.1s peakRSS=2258MB maxrss(children)=2260MB  
+G02993P1.lean boxdecls=104 rc=0 time=36.0s peakRSS=2143MB maxrss(children)=2143MB  
+G02993P2.lean boxdecls=68 rc=0 time=37.0s peakRSS=2126MB maxrss(children)=2126MB  
+G02993P3.lean boxdecls=50 rc=0 time=53.5s peakRSS=2176MB maxrss(children)=2177MB  
+G02993P4.lean boxdecls=22 rc=0 time=64.7s peakRSS=2240MB maxrss(children)=2246MB  
+G02993P5.lean boxdecls=15 rc=0 time=59.8s peakRSS=2366MB maxrss(children)=2365MB  
+G02993P6.lean boxdecls=11 rc=0 time=61.0s peakRSS=2464MB maxrss(children)=2464MB  
+G02993P7.lean boxdecls=12 rc=0 time=58.3s peakRSS=2312MB maxrss(children)=2312MB  
+G02993P8.lean boxdecls=18 rc=0 time=65.2s peakRSS=2405MB maxrss(children)=2405MB  
+G02993P9.lean boxdecls=21 rc=0 time=59.5s peakRSS=2488MB maxrss(children)=2488MB  
+G02993P10.lean boxdecls=29 rc=0 time=61.8s peakRSS=2434MB maxrss(children)=2434MB  
+G02993.lean boxdecls=0 rc=0 time=2.2s peakRSS=1861MB maxrss(children)=1861MB  
+G02993 total wall 593s

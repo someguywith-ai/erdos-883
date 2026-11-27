@@ -1,0 +1,1 @@
+[EXACT n=82558 cU=533 cT=799 eps=61/10000000] explicit worst margin 5536459/330232000 = 0.01676536 at ['3/5', '0', '19/20']; bulk worst 1999/112000 = 0.01784821 at ['3/5', '0', '19/20']; strip worst 0.277364 at k=6/25; boxes without option: explicit 0 bulk 0

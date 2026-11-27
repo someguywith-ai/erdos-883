@@ -1,0 +1,3 @@
+F2 notes for F1/F3: see agents/f2/STATEMENTS.txt (exact Lean statements, conventions, how to
+feed Lemma G via dgood_of_keys + uniform_scale + shift_insert / lemmaG_shift, and the remaining
+evaluator glue: runsAt chain list = (List.range A_c).map (pair LB 2a+c)).

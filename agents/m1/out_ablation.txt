@@ -1,0 +1,5 @@
+P1 model (eta=1/10, CRT atoms 533/q,799/q, eps, tau)       gap        5.056 demands  (G_pv = 0.00037 q)  option ('TU', 3, 0)
+eta = 0 (diagnostic)                                       gap     5594.041 demands  (G_pv = 0.41144 q)  option ('TU', 8, 0)
+CRT atoms = 0, eps = 0 (diagnostic)                        gap     1136.682 demands  (G_pv = 0.08360 q)  option ('TU', 3, 0)
+eta = 0 and atoms = 0 (diagnostic)                         gap     6586.004 demands  (G_pv = 0.48440 q)  option ('TU', 9, 0)
+interval-exact two-sided model at n = n0 (valid)           gap     5349.570 demands  (G_pv = 0.39346 q)  option ('TU', 9, 0)

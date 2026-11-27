@@ -1,0 +1,5 @@
+997 boxes 582 tested 580 bad 0
+998 boxes 582 tested 579 bad 0
+999 boxes 367 tested 365 bad 0
+1000 boxes 367 tested 362 bad 0
+TOTAL tested 1886 bad 0 poswise-checked 1120

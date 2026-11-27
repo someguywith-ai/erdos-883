@@ -1,0 +1,81 @@
+n=81579 q=27193/2 (13596.5000)  J(jumps of Q)=451  windows=2522
+  M_T = 27877/63800 = 0.43694357 at top'=197/200, l'=197/200
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 2.4966 demands at top'=189/200, l'=87/100  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=256, 4^W=256
+  slack as stated / V6-corrected lemma (+0): 4419.0958 demands (e=2^W2: exact 35242289/7975); with e=4^W: 4419.0958
+  slack U1-style (+J_max+1 = 514): 3905.0958 demands (e=2^W2: exact 31143139/7975); with e=4^W: 3905.0958
+  slack W1 conservative (+2J_max = 1026): 3393.0958 demands (e=2^W2: exact 27059939/7975); with e=4^W: 3393.0958
+n=85084 q=42542/3 (14180.6667)  J(jumps of Q)=451  windows=2522
+  M_T = 7049/15950 = 0.44194357 at top'=49/50, l'=49/50
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 3.8342 demands at top'=191/200, l'=93/100  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=256, 4^W=256
+  slack as stated / V6-corrected lemma (+0): 4713.1178 demands (e=2^W2: exact 150348459/31900); with e=4^W: 4713.1178
+  slack U1-style (+J_max+1 = 514): 4199.1178 demands (e=2^W2: exact 133951859/31900); with e=4^W: 4199.1178
+  slack W1 conservative (+2J_max = 1026): 3687.1178 demands (e=2^W2: exact 117619059/31900); with e=4^W: 3687.1178
+n=85085 q=85085/6 (14180.8333)  J(jumps of Q)=451  windows=2522
+  M_T = 7049/15950 = 0.44194357 at top'=49/50, l'=49/50
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 3.4734 demands at top'=24/25, l'=37/40  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=256, 4^W=1024
+  slack as stated / V6-corrected lemma (+0): 4713.1823 demands (e=2^W2: exact 10934583/2320); with e=4^W: 3945.1823
+  slack U1-style (+J_max+1 = 514): 4199.1823 demands (e=2^W2: exact 9742103/2320); with e=4^W: 3431.1823
+  slack W1 conservative (+2J_max = 1026): 3687.1823 demands (e=2^W2: exact 8554263/2320); with e=4^W: 2919.1823
+n=140317 q=140317/6 (23386.1667)  J(jumps of Q)=451  windows=2522
+  M_T = 26/55 = 0.47272727 at top'=1, l'=1
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 2.4016 demands at top'=193/200, l'=181/200  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=256, 4^W=1024
+  slack as stated / V6-corrected lemma (+0): 8995.0396 demands (e=2^W2: exact 118734523/13200); with e=4^W: 8227.0396
+  slack U1-style (+J_max+1 = 514): 8481.0396 demands (e=2^W2: exact 111949723/13200); with e=4^W: 7713.0396
+  slack W1 conservative (+2J_max = 1026): 7969.0396 demands (e=2^W2: exact 105191323/13200); with e=4^W: 7201.0396
+n=187891 q=187891/6 (31315.1667)  J(jumps of Q)=451  windows=2522
+  M_T = 4085201103678957/8356687088750000 = 0.48885414 at top'=197/200, l'=197/200
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 2.7456 demands at top'=47/50, l'=181/200  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=512, 4^W=1024
+  slack as stated / V6-corrected lemma (+0): 12556.2148 demands (e=2^W2: exact 3350720088797707/266857500000); with e=4^W: 12044.2148
+  slack U1-style (+J_max+1 = 514): 12042.2148 demands (e=2^W2: exact 3213555333797707/266857500000); with e=4^W: 11530.2148
+  slack W1 conservative (+2J_max = 1026): 11530.2148 demands (e=2^W2: exact 3076924293797707/266857500000); with e=4^W: 11018.2148
+n=1113959 q=1113959/6 (185659.8333)  J(jumps of Q)=451  windows=2522
+  M_T = 158853306541271409/309197422283750000 = 0.51376013 at top'=197/200, l'=197/200
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 2.8358 demands at top'=97/100, l'=97/100  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=1024, 4^W=1024
+  slack as stated / V6-corrected lemma (+0): 83631.3285 demands (e=2^W2: exact 139279405370665159/1665397500000); with e=4^W: 83631.3285
+  slack U1-style (+J_max+1 = 514): 83117.3285 demands (e=2^W2: exact 138423391055665159/1665397500000); with e=4^W: 83117.3285
+  slack W1 conservative (+2J_max = 1026): 82605.3285 demands (e=2^W2: exact 137570707535665159/1665397500000); with e=4^W: 82605.3285
+n=1616615 q=1616615/6 (269435.8333)  J(jumps of Q)=451  windows=2522
+  M_T = 67/130 = 0.51538462 at top'=49/50, l'=49/50
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 3.1375 demands at top'=19/20, l'=189/200  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=1024, 4^W=4096
+  slack as stated / V6-corrected lemma (+0): 122502.1125 demands (e=2^W2: exact 9800169/80); with e=4^W: 119430.1125
+  slack U1-style (+J_max+1 = 514): 121988.1125 demands (e=2^W2: exact 9759049/80); with e=4^W: 118916.1125
+  slack W1 conservative (+2J_max = 1026): 121476.1125 demands (e=2^W2: exact 9718089/80); with e=4^W: 118404.1125
+n=37182145 q=37182145/6 (6197024.1667)  J(jumps of Q)=451  windows=2522
+  M_T = 69519/133400 = 0.52113193 at top'=39/40, l'=39/40
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 2.5042 demands at top'=49/50, l'=49/50  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=2048, 4^W=16384
+  slack as stated / V6-corrected lemma (+0): 2886064.8601 demands (e=2^W2: exact 10043505713/3480); with e=4^W: 2871728.8601
+  slack U1-style (+J_max+1 = 514): 2885550.8601 demands (e=2^W2: exact 10041716993/3480); with e=4^W: 2871214.8601
+  slack W1 conservative (+2J_max = 1026): 2885038.8601 demands (e=2^W2: exact 10039935233/3480); with e=4^W: 2870702.8601
+n=1000000000 q=500000000/3 (166666666.6667)  J(jumps of Q)=451  windows=2522
+  M_T = 69519/133400 = 0.52113193 at top'=39/40, l'=39/40
+  coincidences (F1 breakpoints): total over windows 0, max per window 0
+  max #pieces per window P = 452  (corrected bound J+1 = 452)
+  max true discretisation excess X = 2.0052 demands at top'=39/40, l'=193/200  (lemma bound J+2 = 453; S1 uses 515)
+  e(n)=2^W2=8192, 4^W=16384
+  slack as stated / V6-corrected lemma (+0): 77679945.6722 demands (e=2^W2: exact 155437571290/2001); with e=4^W: 77671753.6722
+  slack U1-style (+J_max+1 = 514): 77679431.6722 demands (e=2^W2: exact 155436542776/2001); with e=4^W: 77671239.6722
+  slack W1 conservative (+2J_max = 1026): 77678919.6722 demands (e=2^W2: exact 155435518264/2001); with e=4^W: 77670727.6722

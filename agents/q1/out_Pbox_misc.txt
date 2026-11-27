@@ -1,0 +1,5 @@
+Pbox n=3001 boxes=244 (famA=37 famB=51 famC=156 UU0=39) points=3391 claimfail=0 nooption=0
+Pbox n=5000 boxes=330 (famA=31 famB=36 famC=263 UU0=27) points=4594 claimfail=0 nooption=0
+Pbox n=20000 boxes=1122 (famA=116 famB=41 famC=965 UU0=31) points=15694 claimfail=0 nooption=0
+Pbox n=81578 boxes=4355 (famA=386 famB=43 famC=3926 UU0=31) points=60942 claimfail=0 nooption=0
+Pbox n=82557 boxes=4393 (famA=557 famB=47 famC=3789 UU0=35) points=61492 claimfail=0 nooption=0

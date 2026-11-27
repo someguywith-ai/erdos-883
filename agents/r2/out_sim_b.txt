@@ -1,0 +1,3 @@
+n in 900 1800 runs(m-instances): T-links ON 303 fail 0 | T-links OFF 303 fail 0
+stats {('tlinks_used', True): 0, ('tlinks_used', False): 0}
+fail examples (n,k,r,dE,dS,m) T-on: []

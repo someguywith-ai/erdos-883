@@ -1,0 +1,7 @@
+n=54 m=2 bud=17: none nodes=11 packleaves=0 time=.011773800
+n=54 m=3 bud=17: none nodes=27 packleaves=0 time=.051418560
+n=54 m=4 bud=17: none nodes=45 packleaves=0 time=.192403633
+n=54 m=5 bud=17: none nodes=77 packleaves=0 time=.379550510
+n=54 m=6 bud=17: none nodes=143 packleaves=0 time=.742819994
+n=54 m=7 bud=17: none nodes=223 packleaves=0 time=2.379993230
+n=54 m=8 bud=17: none nodes=371 packleaves=0 time=34.648427547

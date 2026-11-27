@@ -1,0 +1,460 @@
+%===================================================================
+\section{Arithmetic toolbox for the asymptotic certificate}
+\label{sec:arith}
+%===================================================================
+
+\subsection{Pool counts}
+
+\begin{lemma}[Pool counts; \PH, tested by R5, R6, Q1]
+\label{lem:pool}
+Let $g$ be squarefree, coprime to $6$, with $\omega(g)=w$ prime factors.
+Then
+\[
+\#\{x\le n\text{ even}:\ \gcd(x,g)=1\}\ \ge\ \tfrac n2\,\rho(g)-2^{w-1},
+\]
+\[
+\#\{x\in\Eb:\ \gcd(x,g)=1\}\ \ge\ \tfrac n3\,\rho(g)-\tfrac23\,2^{w},
+\qquad
+\#\{x\in\Tb:\ \gcd(x,g)=1\}\ \ge\ \tfrac n6\,\rho(g)-\tfrac12\,2^{w}.
+\]
+Moreover, if $g$ is the product of the primes $\ge5$ dividing $ab$, then $\rho(g)\ge\rho(a)\rho(b)$.
+\end{lemma}
+
+\begin{proof}
+For evens, write $x=2y$ with $y\le\lfloor n/2\rfloor$; then $\gcd(x,g)=\gcd(y,g)$ and Möbius inversion gives
+\[
+\sum_{d\mid g}\mu(d)\Big\lfloor\frac{n}{2d}\Big\rfloor=\frac n2\rho(g)-\sum_{d\mid g}\mu(d)\Big\{\frac n{2d}\Big\}.
+\]
+Only the $2^{w-1}$ terms with $\mu(d)=+1$ can lower the count, each by less than $1$.
+For $\Eb$: multiplication by $d$ coprime to $6$ permutes the residues $\{2,4\}\bmod 6$, so $\#\{x\in\Eb:d\mid x\}=|\Eb\cap[1,\lfloor n/d\rfloor]|$, which is $n/(3d)$ up to an error in $(-2/3,2/3]$ (Q1's per-term argument).
+$\Tb$ is similar.
+A prime $p$ dividing both $a$ and $b$ contributes $1-1/p\ge(1-1/p)^2$.
+\end{proof}
+
+Hence a connector demand with sockets $a,b$ has at least $2q\rho(a)\rho(b)-D_E-2^{\omega(g)}$ candidates, and a link has at least
+\[
+(3q\rho(a)\rho(b)-D_E-D_S)^+ +(q\rho(a)\rho(b)-r-t)^+ - 2^{\omega(g)}
+\]
+candidates.
+
+\subsection{The inclusion--exclusion error \texorpdfstring{$e(n)$}{e(n)}}
+
+\begin{lemma}[Number of prime factors; \PH{} + \ME{} breakpoints, audited by O1, Q2]
+\label{lem:W2}
+Let $W(n)$ be the largest $w$ such that the product of the first $w$ primes $\ge5$ is at most $n$, and let
+\[
+W_2(n)=\max\{|P_1|+|P_2|\}
+\]
+over disjoint sets $P_1,P_2$ of primes $\ge5$ with $\prod P_1\le n$ and $\prod P_2\le n$.
+Then $\omega(\rad_{\ge5}(ab))\le W_2(n)\le\min(2W(n),\,W(n^2))$ for $a,b\le n$.
+The first $n$ with $W_2(n)\ge 8,9,\dots,13$ are
+\[
+33{,}649,\quad 187{,}891,\quad 1{,}113{,}959,\quad 7{,}159{,}295,\quad 46{,}750{,}697,\quad 320{,}489{,}005,
+\]
+and the first $n$ with $W(n)\ge5,6,7,8$ are $85{,}085$; $1{,}616{,}615$; $37{,}182{,}145$; $1{,}078{,}282{,}205$.
+\end{lemma}
+
+We use $e(n)=2^{W_2(n)}$; on $[33{,}649,\,187{,}890]$ this is $e=256$.
+R6 originally used $e=4^{W(n)}$, which jumps to $1024$ at $n=85{,}085$; that jump is the reason R6's threshold was $140{,}317$.
+
+\subsection{Rankin-type tail bounds}
+
+For $\alpha>0$ and primes $p\ge5$ put
+\[
+g_\alpha(p)=(1-1/p)^{-\alpha}-1,\qquad
+\Pi(\alpha)=\prod_{p\ge5}\Big(1+\frac{g_\alpha(p)}p\Big),\qquad B(\delta,\alpha)=\delta^{\alpha}\Pi(\alpha).
+\]
+
+\begin{theorem}[Rankin bound; \PH]
+\label{thm:rankin}
+For all $x\ge1$, $\delta\in(0,1)$ and $\alpha>0$,
+\[
+\#\{u\le x:\ \gcd(u,6)=1,\ \rho(u)\le\delta\}\ \le\ x\,B(\delta,\alpha),
+\]
+and the same bound holds for $\#\{\tau\in\Tb,\ \tau\le x:\ \rho(\tau)\le\delta\}$.
+\end{theorem}
+
+\begin{proof}
+The indicator of $\rho(u)\le\delta$ is at most $(\delta/\rho(u))^\alpha$, and $\rho(u)^{-\alpha}=\sum_{d}g_\alpha(d)$ over squarefree $d\mid u$ coprime to $6$, with $g_\alpha$ multiplicative.
+Summing over $u$ and using $\#\{u\le x:d\mid u\}\le x/d$ gives the bound $x\,\delta^\alpha\sum_d g_\alpha(d)/d\le x\,\delta^\alpha\Pi(\alpha)$.
+\end{proof}
+
+The same argument restricted to primes $p>P_0$ bounds the number of $x\le n$ whose large-prime part $h(x)=\prod_{p\mid x,\,p>P_0}(1-1/p)$ is below $1-\eta$ by $n(1-\eta)^\alpha\Pi_{>P_0}(\alpha)$.
+
+\begin{proposition}[Certified constants; \IA{} (T2b), re-run independently by T5]
+\label{prop:rankinconst}
+With $P_0=31$ and $\eta=0.10$:
+\[
+\varepsilon_{\mathrm{tail}}(31,0.10)\le 4.6323\cdot10^{-6}\quad(\alpha=190.15),
+\qquad
+f(1/2):=B(1/2,68.59)\le 1.4513\cdot10^{-6},
+\]
+\[
+B(1/2,70)\le 1.4555\cdot10^{-6}\ \ (\beta:=1.46\cdot10^{-6}),
+\qquad
+\sup_{0<\delta\le1/2}B(\delta,70)/\delta\le 2.9109\cdot10^{-6}.
+\]
+\end{proposition}
+
+The products were enclosed with \texttt{mpmath.iv} (80 bits), primes up to $2\cdot10^6$ exactly, and the tail beyond bounded analytically.
+The slack in $\varepsilon_{\mathrm{tail}}$ is only $0.17\%$ and depends on $\alpha$; this is harmless because the tail enters only as an atom whose size does not change the margin.
+We write $\varepsilon_2=1.4513\cdot10^{-6}$ and $\varepsilon_{\mathrm{tot}}=6.1\cdot10^{-6}\ge\varepsilon_{\mathrm{tail}}+\varepsilon_2$.
+
+\begin{lemma}[Small $\rho$ is rare; \PH]
+\label{lem:P7}
+If $\rho(x)<1/2$ then $x$ has at least $7$ distinct prime factors $\ge5$; hence a unit with $\rho<1/2$ is at least
+\[
+P_7=5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23=37{,}182{,}145,
+\]
+and an element of $\Tb$ with $\rho<1/2$ is at least $3P_7$.
+For fewer than $7$ such primes, $\rho\ge0.51307$.
+\end{lemma}
+
+\subsection{CRT counting, certified values and Lemma C}
+
+Let $\mathcal P=\{5,7,11,13,17,19,23,29,31\}$.
+For $x$ coprime to $6$ let $S(x)=\{p\in\mathcal P:p\mid x\}$ and $\rho_{31}(S)=\prod_{p\in S}(1-1/p)$.
+Let $Z_1=\{x:h(x)<9/10\}$ and $Z_2=\{x:\rho(x)<1/2\}$.
+The \emph{certified value} is
+\[
+\cert(x)=\max\big(\tfrac12,\ \tfrac{9}{10}\,\rho_{31}(S(x))\big)\quad(x\notin Z_1\cup Z_2),\qquad \cert(x)=\tfrac12\quad(x\in Z_1\cup Z_2).
+\]
+For $x\notin Z_2$ we have $\cert(x)\le\rho(x)$; for $x\in Z_2$ this fails, which is the reason for Section~\ref{sec:z2}.
+
+\begin{lemma}[CRT counting; \PH{} + \ME{} (R6), atoms re-derived by T6]
+\label{lem:crt}
+Over all threshold families of signatures, the exact maximum of the CRT error coefficient is $C=799$.
+Consequently, with $c_U=\lceil 2\cdot799/3\rceil=533$ and $c_T=799$,
+\[
+\#\{x\in\Ub:\cert(x)\le y\}\le q\,F_U(y),\qquad \#\{x\in\Tb:\cert(x)\le y\}\le q\,F_T(y)
+\]
+for every $y$, where $F_U,F_T$ are the model distribution functions (masses $2$ and $1$ in units of $q$) with an extra atom at the value $1/2$ of mass
+\[
+a_U=6\varepsilon_{\mathrm{tot}}+\frac{533}{q},\qquad a_T=6\varepsilon_{\mathrm{tot}}+\frac{799}{q}.
+\]
+\end{lemma}
+
+\begin{lemma}[Lemma C, rank domination with a placeholder atom (R1); \PH]
+\label{lem:C}
+Let $Q(s)=\min\{y:F(y)\ge s\}$.
+If $\#\{\text{actual values}\le y\}\le qF(y)$ for all $y$, then the $i$-th smallest actual value satisfies $y_{(i)}\ge Q(i/q)$.
+\end{lemma}
+
+\begin{proof}
+$\#\{\le y_{(i)}\}\ge i$, so $F(y_{(i)})\ge i/q$, hence $y_{(i)}\ge Q(i/q)$.
+\end{proof}
+
+The inherited dossier subtracted an underived term $(10/3)C$ for the CRT error; the atom of Lemma~\ref{lem:C} replaces it and is valid for every $D$ (R1, R5, R6; T6 found no false step).
+
+%===================================================================
+\section{Range (iii): the asymptotic certificate for \texorpdfstring{$n\ge81{,}578$}{n>=81578}}
+\label{sec:cert}
+%===================================================================
+
+\subsection{Strategy and domination}
+
+Given $A$ and $m$, the strategy chooses a split $t+j=m+1$; bridges $u^*$ (the unit of $U$ with largest $\cert$) plus the $j-1$ largest-$\cert$ other units, arranged heavy/light; a block consisting of the defect partner $\tau_{\mathrm{def}}$ (TU) or $u'$ (UU) plus the $t-1$ largest-$\cert$ elements of $T_A$; and connectors by Lemma~\ref{lem:G}.
+The strategy may depend on all of $A$.
+
+A lower bound for a demand is \emph{$\rho$-only} if it depends on the sockets only through their certified values, is nondecreasing in them, and otherwise depends only on $(r,t,D_E,D_S)$.
+
+\begin{theorem}[Domination (R1); \PH, audited by T6 with $4{,}000$ random tests]
+\label{thm:dom}
+Fix $(k,r,D_E,D_S,m)$ and $(j,t)$.
+Compare the actual list of $\rho$-only lower bounds with the model list that uses the $k$ lowest-$\cert$ units (bridges = the $j$ highest of them), the $t$ highest-$\cert$ elements of $\Tb$ after deleting the $r$ highest, and $D_E=\min(D,|\Eb|)$.
+If every used vertex satisfies $\cert(x)\le\rho(x)$ (automatic for $n<P_7$), the actual list dominates the model list in the sense of Lemma~\ref{lem:mono}(b).
+\end{theorem}
+
+The proof is Lemma~\ref{lem:rankdom} in $\cert$-order plus Lemma~\ref{lem:interleave}, combined with Lemma~\ref{lem:C} to read the model off $F_U,F_T$.
+Deleting the \emph{highest}-$\rho$ elements of $\Tb$ is the adversary's best move, and the monotone interleave operation removes the \emph{lowest}.
+
+\begin{proposition}[Existence of the defect partner (R2 B2); \PH]
+\label{prop:defect}
+Let $\rho^*=\rho(u^*)\ge Q_U(\kappa)$.
+(TU) The number of $\tau\in T_A$ coprime to $u^*$ with $\rho(\tau)\ge x$ is at least $q(\rho^*-F_T(x)-\rho_T)-2^{\omega(u^*)}$.
+(UU) The number of $u'\in U\setminus\{u^*\}$ coprime to $u^*$ with $\rho(u')\ge y$ is at least $q(\kappa-F_U(y)-2(1-\rho^*))-2^{\omega(u^*)}-1$.
+\end{proposition}
+
+The certificate accepts a value $x$ or $y$ only if the surplus exceeds the existence threshold $\mathrm{THR}=(2^{\max(5,W(n))}+2)/q$.
+
+\subsection{The box model}
+
+The region $\kappa\in[0.05,2]$, $\rho_T\in[0,\min(\kappa,1)]$, $\mu\in(0,1]$ is covered by boxes of side $h=1/20$ ($12{,}180$ boxes, of which $19$ are ``strip'' boxes handled in Section~\ref{sec:strip}).
+For a box the model is pessimistic in every coordinate: unit values at $\kappa_{\mathrm{lo}}$, $\Tb$ values at $\rho_{\mathrm{hi}}$, penalties at $d=\kappa_{\mathrm{hi}}-\rho_{\mathrm{lo}}$, and $\mu=\mu_{\mathrm{hi}}$; $j$ ranges over $13$ grid points and $t=\mu_{\mathrm{hi}}-j$.
+In units of $q$, a link with certified socket values $c,c'$ has model lower bound
+\[
+\lambda_{\mathrm{link}}=(3cc'-d_E-d_S)^+ +(cc'-\rho_{\mathrm{hi}}-t)^+ ,
+\]
+and a connector or pad has
+\[
+\lambda_{\mathrm{conn}}=2cc'-d_E .
+\]
+Each population window is cut into $M$ cells, with values taken at the lower end of each cell.
+The explicit-defect model (R2, R6) places $u^*$, the defect partner, the pads and the end of the bridge path in the same list, each with weight $1/q$, with a rank shift $\mathrm{SH}=4/q$ (Lemma~\ref{lem:X}).
+Both TU and UU options and both orientations are tried, and the bulk model is also required.
+S2's box-cover monotonicities M1--M5 (each an elementary rank or count inequality) show that every real instance $(k,r,m)$ with $m\ge2$ in a box is dominated by the box's model; $m=1$ is left to Theorem~\ref{thm:P}.
+Without $T$-links $406$ boxes fail (all with $\kappa\ge1$), so $T$-links are essential.
+
+\subsection{The Cell Lemma for general \texorpdfstring{$M$}{M}}
+
+\begin{lemma}[Cell Lemma (S2; general $M$ by P1); \PH, confirmed numerically by O1, \emph{inherited, not formally re-audited}]
+\label{lem:cell}
+Take a window of $N$ real elements $y_1\le\cdots\le y_N$ with $N\ge M$, $M$ even.
+Assume $y_i\ge v_{c(i)}$, where $c(i)=\lceil iM/N\rceil$ and $v_1\le\cdots\le v_M$ are valid lower-end quantiles.
+Then for the heavy-first interleave and every threshold $v$,
+\[
+\#\{\text{real pairs with }\mathrm{LB}\le v\}\ \le\ q\,\Mass(v)+q\,\mathcal D+\mathrm{RUNS}(v)+C_0,
+\]
+where $\mathcal D=(2n_b+t)/M$ for the explicit model ($n_b/M+t/M$ for UU with $t=0$), $\mathcal D=(j+t)/M$ for the bulk model, $\mathrm{RUNS}(v)$ is the number of maximal runs of $\{c:\mathrm{LB}_c\le v\}$ summed over the four interleave chains, and $C_0=6$.
+\end{lemma}
+
+The parameter $M$ enters the proof only through $N\ge M$ (step (e): $(c'-1)(N-1)/(M-1)\ge(c'-1)N/M$).
+S2 never enforced $N\ge M$; P1 enforces it per option by requiring every non-empty window to have length at least $(M+2)/q$.
+At $M=400$ this removes every option of the $65$ boxes with $\mu_{\mathrm{hi}}=1/20$; those are certified with $M=200$ (minimum gap $10{,}125$ demands).
+Since the certificate is a separate statement per box and option, $M$ may be chosen per box.
+
+O1 confirmed the allowance numerically with its own integer test ($4{,}000$ random instances, $40$ hill-climbs, $1{,}500$ reversed; dropping the deficit term gives violations of $+56$, so the test has power) and re-derived the proof steps, but the lemma has not been formalised.
+
+\subsection{The certified inequality}
+
+For a box and an option, the Hall list consists of items $(\mathrm{LB}_i,w_i)$; interior classes have weight $n_b/M$ or $t/M$, end pairs weight $u=6/n$.
+The certified slack, in units of $q$, is
+\[
+G_{pv}(u)=\min_{v\in\{\mathrm{LB}_i\}}\Big[v-\Mass(v)-(\mathrm{RUNS}(v)+C_0)\,u\Big]-\mathcal D-(e+\mathrm{RES})\,u-\tau,
+\]
+with
+\[
+e=2^{W_2(n)},\qquad \mathrm{RES}=16,\qquad \tau=3.5\cdot10^{-5},\qquad u=6/n .
+\]
+The \emph{gap in demands} is $G_{pv}\cdot q$.
+S2 used the weaker form $G_{mv}\le G_{pv}$, which replaces $\mathrm{RUNS}(v)$ by $\max_v\mathrm{RUNS}(v)$; both are valid.
+Here $e$ pays the inclusion--exclusion error once (Lemma~\ref{lem:mono}(c)), $\tau q\ge24\varepsilon_2q$ reserves room for the tail demands of Section~\ref{sec:z2}, and $\mathrm{RES}$ covers the remaining $O(1)$ terms (S2's enumeration gives $3$; $16$ is a hedge).
+By Lemma~\ref{lem:shift}, Lemma~G holds for every real instance of the box if $G_{pv}\ge0$ for some option.
+
+\subsection{The certificate at \texorpdfstring{$n_0=81{,}578$}{n0=81578}}
+
+\begin{theorem}[P1; \ME, rerun byte-identically by Q2]
+\label{thm:cert81578}
+At $n=81{,}578$ ($q=13{,}596.33$, $e=256$, $\mathrm{THR}$ coefficient $34$), every one of the $12{,}161$ non-strip boxes passes in both the explicit-defect and the bulk model, with all margins, $\mathrm{RUNS}$ counts and allowances computed in exact rational arithmetic.
+$12{,}096$ boxes use $M=400$ and $65$ boxes use $M=200$.
+The worst box is $(3/5,\,0,\,19/20)$ (explicit model, UU option, $\mathrm{RUNS}=8$), with gap
+\[
+G_{pv}\,q=\frac{12134933}{2400000}=5.0562\ \text{demands}\qquad(\text{S2 form: }3.0562).
+\]
+The bulk-model minimum gap is $47526683/2400000=19.80$ demands.
+At $n=81{,}577$ the same box fails the explicit model by $-258510067/33600000=-7.6938$ demands (its bulk model passes with $+19.80$; both models are required).
+\end{theorem}
+
+Floats are used only to order the options; every reported number is exact, and every option of every box with best hinted gap below $60$ demands is evaluated exactly.
+
+\paragraph{History of $n_0$.}
+Table~\ref{tab:n0} lists all derivations of the threshold and what changed at each step.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+$n_0$ & source & $e$, allowance, $M$ & what changed\\
+\midrule
+$355{,}617$ & dossier & $4^W+\tfrac{10}3C+9$, flat & superseded: the $\tfrac{10}{3}C$ and $+9$ terms had no derivation\\
+$140{,}317$ & R6 & $4^W$, flat $2/M$, $200$ & CRT error moved into an atom (Lemma~\ref{lem:C}); $\mathrm{RES}=16$; binding: $e=4^W$ jumps to $1024$ at $85{,}085$\\
+$84{,}590$ & S2 & $2^{W_2}$, flat, $200$ & $e=2^{W_2(n)}=256$ is the tight inclusion--exclusion bound, constant up to $187{,}890$\\
+$82{,}558$ & S2, O1 & $2^{W_2}$, Cell Lemma, $200$ & flat $2/M$ replaced by the exact Cell-Lemma allowance (the flat argument was incomplete); gap only $0.10$ demands ($2.10$ in $G_{pv}$ form)\\
+$\mathbf{81{,}578}$ & P1, Q2 & $2^{W_2}$, Cell Lemma, $400$ & finer cells $M=400$; per-threshold form $G_{pv}$; $N\ge M$ enforced ($65$ boxes at $M=200$); gap $5.056$ demands\\
+\bottomrule
+\end{tabular}
+\caption{Derivations of the asymptotic threshold. Each row keeps all corrections of the rows above it. The rows $140{,}317$ and $84{,}590$ use the flat allowance, which S2 showed to be incompletely justified, so they are conservative only numerically, not logically.}
+\label{tab:n0}
+\end{table}
+
+\paragraph{Sensitivity (P1, exact).}
+\begin{itemize}
+\item $M=200$: $82{,}558$ (gap $2.103$; $82{,}557$ gives $-23.70$).
+\item $M=400$, gap $\ge5$ in S2's max-RUNS form: $82{,}123$.
+\item $M=800$: $81{,}097$ (gap $\ge0$), $81{,}479$ (gap $\ge5$).
+\item $\mathrm{RUNS}+1$ costs exactly one demand, so the $5$-demand cushion absorbs up to $5$ missed $O(1)$ units in $\mathrm{RES}$, $C_0$ or $\mathrm{RUNS}$.
+\end{itemize}
+The ``least $n$'' claims are least over a scanned window just below ($400$ values at $M=400$, $100$ at $M=800$); below the window, bisection values fail by large margins.
+
+\subsection{Every \texorpdfstring{$n\ge n_0$}{n>=n0}: the Uniform Lemma}
+
+\begin{lemma}[Uniform Lemma (P1); \PH, audited by Q2, conditional on Lemma~\ref{lem:cell}]
+\label{lem:uniform}
+Fix a box, an option and $M$.
+Let $u_{\mathrm{ref}}=6/n_{\mathrm{ref}}$, and let $I$ be an interval of $n\ge n_{\mathrm{ref}}$ on which $e(n)\,u\le e_{\mathrm{ref}}\,u_{\mathrm{ref}}$ and $\mathrm{THR}(n)\le\mathrm{THR}_{\mathrm{ref}}$.
+If the option is admissible at $u_{\mathrm{ref}}$ and $G_{pv}(u_{\mathrm{ref}})\ge g$ (computed with $e_{\mathrm{ref}}$, $\mathrm{THR}_{\mathrm{ref}}$), then for every $n\in I$ the box is certified with a gap of at least $g\,q_{\mathrm{ref}}$ demands.
+\end{lemma}
+
+\begin{proof}
+Write $u=6/n\le u_{\mathrm{ref}}$.
+
+\emph{Admissibility is monotone.}
+Each admissibility rule only weakens as $u$ decreases: $j\ge u$ (TU), $j\ge2u$ (UU), $n_b=j$ iff $j\ge3u$, the window length $\ge(M+2)u$, the two tight-option rules, and the existence of $x$ and $y$ (the surplus $\mathrm{rs}(u)$ does not decrease, $F_T(u,x)$ does not increase, and $\mathrm{THR}(u)\le\mathrm{THR}_{\mathrm{ref}}$).
+
+\emph{Model quantiles are monotone.}
+Every cell value has the form $V[\min\{k:S_k\ge s(u)\}]$ with $s(u)$ decreasing in $u$ (for example $s(u)=\kappa_{\mathrm{lo}}-n_b+wi-537u-6\varepsilon$ for bridges), so cell values at $u$ are pointwise at least those at $u_{\mathrm{ref}}$; hence the $u_{\mathrm{ref}}$ values are valid lower-end quantiles at the true $n$.
+
+\emph{Fixed class sets.}
+Apply Lemma~\ref{lem:cell} at the true $n$ with the $u_{\mathrm{ref}}$ quantiles.
+Every real pair in class $c$ has $\mathrm{LB}\ge\mathrm{LB}_c(u_{\mathrm{ref}})$, so the real pairs with $\mathrm{LB}\le v$ lie in the classes of the \emph{fixed} set $S_{\mathrm{ref}}(v)=\{c:\mathrm{LB}_c(u_{\mathrm{ref}})\le v\}$, and
+\[
+\#\{\mathrm{LB}\le v\}\le q\,\Mass^{\mathrm{int}}_{\mathrm{ref}}(v)+q\mathcal D+\mathrm{RUNS}_{\mathrm{ref}}(v)+\#\{\text{end pairs}\le v\}+C_0 .
+\]
+
+\emph{Conclusion.}
+Dividing by $q$, the slack at $u$ is at least
+\[
+\min_v\Big[v-\Mass^{\mathrm{fix}}_{\mathrm{ref}}(v)-\big(\#\mathrm{end}_{\mathrm{ref}}(v)+\mathrm{RUNS}_{\mathrm{ref}}(v)+C_0+\mathrm{RES}\big)u-e(n)u\Big]-\mathcal D-\tau\ \ge\ G_{pv}(u_{\mathrm{ref}}),
+\]
+because every $u$-coefficient is nonnegative, $u\le u_{\mathrm{ref}}$ and $e(n)u\le e_{\mathrm{ref}}u_{\mathrm{ref}}$.
+\end{proof}
+
+The lemma does \emph{not} claim that $\max_v\mathrm{RUNS}(v)$ is monotone in $n$ (it is not); it uses the per-threshold count of a fixed class set.
+So one exact full-grid run at the start of each plateau of $(e,W)$ covers the whole plateau.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+interval of $n$ & $e$ & THR coef. & P1 min gap & Q2 natural gap at first $n$\\
+\midrule
+$[81{,}578,\ 187{,}890]$ & $256$ & $34$ & $5.056$ & $5.056$\\
+$[187{,}891,\ 1{,}113{,}958]$ & $512$ & $34$ & $564.52$ & $1{,}534.7$\\
+$[1{,}113{,}959,\ 1{,}616{,}614]$ & $1024$ & $34$ & $5{,}496.4$ & $11{,}458.6$\\
+$[1{,}616{,}615,\ 7{,}159{,}294]$ & $1024$ & $66$ & $8{,}451.3$ & $17{,}102.5$\\
+$[7{,}159{,}295,\ \infty)$ & $e^*=2048$ & $66$ & $40{,}010.1$ & $78{,}481.1$\\
+\bottomrule
+\end{tabular}
+\caption{Plateau reference runs at $M=400$ (exact, full grid, both models). Gaps are in demands at the worst box. P1's later figures are lower bounds (its option search was limited by float hints); Q2's natural recomputation gives the larger values in the last column.}
+\label{tab:plateau}
+\end{table}
+
+\paragraph{The infinite tail.}
+For $n\ge N_T=7{,}159{,}295$ the lemma is applied with $e_{\mathrm{ref}}=\sup_{n\ge N_T}e(n)N_T/n=2048$ (the values at the breakpoints $k=11,12,13$ are $2048$, $627.3$, $183.0$, and for $k\ge14$ the bound $2^k/\sqrt{P_k}$ is nonincreasing, giving at most $50.3$) and $\mathrm{THR}_{\mathrm{ref}}=66$.
+
+\paragraph{Q2's audit of the Uniform Lemma.}
+No false step (admissibility monotone; cell targets decrease in $u$; classes at the true window size; floors and $O(1)$ terms scale with $u$).
+$13{,}743$ (box, option, $M$) checks: $0$ lost options.
+Falsification: $200$ values of $n$ ($40$ per plateau, every residue mod $6$, both sides of breakpoints, log-uniform tail to $7.9\cdot10^{11}$), $2{,}315$ box evaluations, $0$ decreases.
+Q2 also confirmed all breakpoints, including that $1{,}616{,}615=5\cdot7\cdot11\cdot13\cdot17\cdot19$ is a $W$-breakpoint where the THR coefficient changes from $34$ to $66$.
+A latent harmless defect: \code{p1core.W2} searches primes $\le53$ only, which would undercount only for $n\ge1.79\cdot10^{10}$, where it is never called.
+
+\begin{theorem}[Box regime for all $n\ge81{,}578$; conditional on H1--H6]
+\label{thm:box}
+For every $n\ge81{,}578$, every $A$ with $|A|=f(n)+1$ whose parameters lie in a non-strip box with $\kappa\ge0.05$, and every $2\le m\le\lfloor n/6\rfloor$, the graph $G(A)$ contains $C_{2m+1}$.
+\end{theorem}
+
+%===================================================================
+\section{The special regimes of the asymptotic part}
+\label{sec:special}
+%===================================================================
+
+\subsection{Small \texorpdfstring{$\kappa$}{kappa}: \texorpdfstring{$k<q/20$}{k<q/20} (S1)}
+\label{sec:smallk}
+
+\begin{theorem}[Theorem S (S1); \PH{} + \ME, audited by O1]
+\label{thm:smallk}
+Let $n\ge24{,}089$, $|A|=f(n)+1$ and $1\le k<q/20$.
+Then $G(A)\supseteq C_{2m+1}$ for every $1\le m\le\lfloor n/6\rfloor$.
+For $n\ge P_7$ the proof additionally uses Section~\ref{sec:z2}.
+\end{theorem}
+
+\paragraph{Strategy.}
+Let $a=|T_A|$ and put
+\[
+j=\max(1,\,m+1-a),\qquad t=m+1-j .
+\]
+Then $j\le r+1\le k$ and $1\le t\le a$.
+Take any $j$ bridges, any $\tau_{\mathrm{def}}\in T_A$ coprime to $u^*$, and the $t-1$ largest-$\cert$ elements of $T_A\setminus\{\tau_{\mathrm{def}}\}$, interleaved; no $T$-links.
+
+\paragraph{Why it works.}
+For $n<P_7$ every vertex has $\rho\ge0.513$, so the defect partner exists with room.
+Every demand touching a bridge has at least $q/2-D_E-e$ candidates, and there are at most $q/200+3+r$ such inserted demands.
+The remaining demands form a $\Tb$-only interleave list whose exact continuum margin $M_T$ must satisfy
+\[
+\Big(M_T-\tfrac1{200}-\tfrac1{20}\Big)q\ \ge\ 518+4^{W(n)} .
+\]
+At $n=81{,}578$, $M_T=27877/63800=0.43694$ against a need of $0.11193$: a slack of $4{,}419$ demands.
+P1's exact bisection gives the least $n$ as $24{,}089$ ($24{,}088$ fails by $0.0145$ demands), refining S1's ``$\le24{,}218$''.
+S1 built $648$ actual adversarial cycles ($k\le0.049q$, $n\le4\cdot10^5$), all correct.
+O1 confirmed the composition with the box regime: S1 covers $k<q/20$ and the first box starts at $\kappa_{\mathrm{lo}}=1/20$, so there is no gap at $\kappa=0.05$; at $82{,}558$ S1 needs $774$ and has $6{,}763$.
+S1's theorem also covers $k=1$ and every $m$, including $m=1$.
+
+\subsection{The diagonal strip (O3, Part A)}
+\label{sec:strip}
+
+The strip boxes are exactly the $19$ boxes with $\rho_{T,\mathrm{lo}}=\kappa_{\mathrm{lo}}=a\in\{1/20,\dots,19/20\}$ and $\mu_{\mathrm{lo}}=19/20$; every real instance in them has $D\le q/20-1$, $k\le q$ and $0.95q\le m\le\lfloor q\rfloor$ (O3 Lemma A.1).
+There all of $U$ must be used as bridges.
+
+\begin{theorem}[Strip theorem (R5, re-derived by O3); \PH{} + \ME, \emph{not independently audited}]
+\label{thm:strip}
+For every $n\ge46{,}440$ and every instance in a strip box, the construction with $j=\min(k',m+1)$, $t=m+1-j$ (TU, UU, or the fallback $(j,t)=(m,1)$) satisfies Lemma~G, so $C_{2m+1}$ exists.
+\end{theorem}
+
+The proof compares the real list with an exact continuum model on a grid $g=1/200$ with offsets $\kappa_T-\kappa_U\in\{0,g,2g\}$.
+The conditions are
+\[
+M_s(q)\,q-\Delta_{\mathrm{disc}}-e(n)-D\ \ge\ s+\tau q,\qquad q/2-D-e(n)\ \ge\ s+\tau q,
+\]
+with $\Delta_{\mathrm{disc}}=906$, $s=2gq+13$, $D\le q/20$, together with an exact defect-existence check (min of max(TU slack, UU slack) $=0.143$).
+The continuum margins are $M_s=2039/9625=0.2118$ at $46{,}440$ and $863/3025=0.2853$ at $82{,}558$ and at $81{,}578$.
+At $n_0=81{,}578$ the first condition has slack $1{,}887.6$ demands $=0.1388\,q$ (P1's re-run of O3's code).
+O3 also repaired four gaps in R5's original proof: a non-integer window size (offset lemma), a missing offset $2g$, an unproved defect interface (now an exact check), and a missing fallback for ``any $m$''.
+
+\subsection{Vertices with \texorpdfstring{$\rho<1/2$}{rho<1/2}: the \texorpdfstring{$Z_2$}{Z2} lemma for \texorpdfstring{$n\ge P_7$}{n>=P7} (O3, Part B)}
+\label{sec:z2}
+
+For $n<P_7=37{,}182{,}145$ we have $Z_2=\emptyset$ (Lemma~\ref{lem:P7}) and this subsection is vacuous.
+
+\begin{theorem}[Theorem Z2 (O3); \PH{} + \IA{} spot checks, \emph{unaudited}]
+\label{thm:z2}
+Let $n\ge P_7$ and assume the box certificate at $n$.
+Then for every $A$ with $|A|=f(n)+1$ and every $m\le\lfloor n/6\rfloor$, an adaptive discard of at most $D$ vertices with $\rho<\delta_D$, the box/strip/small-$\kappa$ strategy, and the re-insertion of demands with a kept $Z_2$ socket as a tail list $\Theta$ give a family satisfying Lemma~G.
+\end{theorem}
+
+Ingredients:
+\begin{itemize}
+\item \emph{Adaptive discard} (R5 Lemma 2.1): $x\le D$ discarded vertices, all in $Z_2$; if $\delta_D<1/2$ then $D\le12q\beta(2s)^{70}$ for every kept vertex with $\rho=s<1/2$.
+\item \emph{Tail list} (R5 Prop.~2.4): $|\Theta|\le24\varepsilon_2q$, each tail demand has at least $\ell(s)=2qs^2-12q\beta(2s)^{70}-e(n)$ candidates, and $\Theta$ is good under $(T^*)$: $e(n)\le1.99979\,q\,\delta_0(n)^2$ and $e\le q/10$, with $\delta_0(n)=\tfrac12(2n\beta)^{-1/70}$; the ratio is $8.62$ at $P_7$ and grows.
+\item \emph{Defect endpoints}: for $\kappa\ge0.05$, $u^*$ is never in $Z_2$ (since $F_U(1/2)\le0.039<0.05$); $\tau_{\mathrm{def}}$ or $u'$ may be, and then its one demand joins $\Theta$.
+For $\kappa<0.05$ S1's Lemma S7, re-proved more simply by O3, gives $\tau_{\mathrm{def}}$ even if all kept units lie in $Z_2$.
+\item \emph{Correction to R5 Prop.~2.6}: when discards push $j$ or $t$ past availability, extra vertices are needed; with S2's bound rule and a grid-separation lemma this costs $+1$, giving the requirement $\Delta_b\ge2c(1/2)+1$, which holds for $q\ge5.92\cdot10^6$, i.e.\ for all $n\ge P_7$.
+\end{itemize}
+The inequalities were evaluated in interval arithmetic at $n=P_7$, $4\cdot10^7$, $10^9$, $10^{12}$ only; the passage to all $n$ uses monotone analytic bounds.
+O3 wrote Theorem Z2 relative to $n_0=82{,}558$; nothing in it changes at $81{,}578$ since it applies only for $n\ge P_7$, and O3's side check of the hard-coded $W=5$ in the threshold becomes $34\cdot85{,}085/81{,}578=35.46\ge34$.
+
+%===================================================================
+\section{Assembly: proof of the main theorem}
+\label{sec:assembly}
+%===================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, granting H1--H6]
+Let $n\ge6$, $1\le m\le\lfloor n/6\rfloor$ and $|A|>f(n)$; by monotonicity assume $|A|=f(n)+1$.
+
+\begin{enumerate}
+\item If $m=1$, Theorem~\ref{thm:P} gives a triangle (no hypotheses).
+\item If $n\le140{,}316$, Theorem~\ref{thm:Cnruns} gives $C(n)$ and Theorem~\ref{thm:Cn} gives $C_{2m+1}$ (for every $m$, including $m=1$).
+For $n\le53$, Theorem~\ref{thm:finite} gives the same conclusion independently.
+\item If $n\ge140{,}317$ (indeed for $n\ge81{,}578$) and $m\ge2$, compute $(\kappa,\rho_T,\mu)$.
+\begin{itemize}
+\item If $\kappa<0.05$, apply Theorem~\ref{thm:smallk} ($n\ge24{,}089$).
+\item If $(\kappa,\rho_T,\mu)$ lies in a strip box, apply Theorem~\ref{thm:strip} ($n\ge46{,}440$).
+\item Otherwise apply Theorem~\ref{thm:box} ($n\ge81{,}578$).
+\item If $n\ge P_7$, each of these uses Theorem~\ref{thm:z2}.
+\end{itemize}
+\end{enumerate}
+The thresholds compose as
+\[
+n_0=\max(81{,}578,\ 46{,}440,\ 24{,}089)=81{,}578\ \le\ 140{,}317,
+\]
+so every $n\ge6$ is covered.
+\end{proof}
+
+\paragraph{Which hypotheses are used where.}
+Steps 1 and 2 use only hand-proved combinatorial lemmas and the machine verification of $C(n)$; they do \emph{not} use H1--H6.
+Step 3 uses all of H1--H6.
+In particular, the theorem for $6\le n\le140{,}316$ is conditional only on the correctness of the hand proofs of Theorem~\ref{thm:Cn} and its lemmas and of the $C(n)$ computation, both of which have been independently audited (Q1).

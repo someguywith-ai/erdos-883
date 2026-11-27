@@ -1,0 +1,7 @@
+n=42 N=14 bud=13 m=1: none nodes=560
+n=42 N=14 bud=13 m=2: none nodes=1374
+n=42 N=14 bud=13 m=3: none nodes=5508
+n=42 N=14 bud=13 m=4: none nodes=22621
+n=42 N=14 bud=13 m=5: none nodes=80648
+n=42 N=14 bud=13 m=6: none nodes=268988
+n=42 N=14 bud=13 m=7: none nodes=781301
