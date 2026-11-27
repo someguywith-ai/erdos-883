@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Erdős 883 proof roadmap</title>
+<style>
+body{margin:0;background:#fff;font-family:"DejaVu Sans",Helvetica,Arial,sans-serif}
+text{font-family:inherit;fill:#1a1a1a}
+.t{font-size:19px;font-weight:700}
+.s{font-size:14.5px}
+.m{font-family:"DejaVu Sans Mono",monospace;font-size:13px;fill:#444}
+.h{font-size:15px;font-weight:700;fill:#555;letter-spacing:1px}
+.edge{stroke:#555;stroke-width:2;fill:none;marker-end:url(#a)}
+.lab{font-size:14px;font-weight:700;fill:#333}
+</style></head><body>
+<svg id="r" xmlns="http://www.w3.org/2000/svg" width="1500" height="1640" viewBox="0 0 1500 1640">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#555"/></marker></defs>
+
+<!-- title -->
+<text x="750" y="42" text-anchor="middle" style="font-size:28px;font-weight:700">Erdős #883 (Question 1) — how the Lean proof is assembled</text>
+<text x="750" y="70" text-anchor="middle" class="s">Read top to bottom: each arrow is a case split or a reduction; every leaf box is a Lean theorem (kernel-checked, standard axioms only).</text>
+
+<!-- goal -->
+<rect x="350" y="92" width="800" height="96" rx="12" fill="#1f3a5f"/>
+<text x="750" y="124" text-anchor="middle" class="t" style="fill:#fff">GOAL  ·  theorem Erdos883.erdos883 : MainConjecture</text>
+<text x="750" y="150" text-anchor="middle" class="s" style="fill:#e8eef6">∀ n, ∀ A ⊆ {1,…,n} with |A| &gt; ⌊n/2⌋+⌊n/3⌋−⌊n/6⌋, ∀ 1 ≤ m ≤ ⌊n/6⌋ :</text>
+<text x="750" y="172" text-anchor="middle" class="s" style="fill:#e8eef6">the coprime graph on A contains a cycle C₂ₘ₊₁ on distinct vertices   (Final.lean)</text>
+
+<!-- step 1 -->
+<path class="edge" d="M750,188 L750,222"/>
+<rect x="400" y="224" width="700" height="70" rx="10" fill="#eef2f7" stroke="#8aa0bd" stroke-width="1.5"/>
+<text x="750" y="252" text-anchor="middle" class="t">Step 1 · Shrink A to exactly f(n)+1 elements</text>
+<text x="750" y="277" text-anchor="middle" class="s">A cycle in a subset is a cycle in A, so it suffices to treat |A| = f(n)+1   (midReduction_holds)</text>
+
+<!-- split on m -->
+<path class="edge" d="M750,294 L750,322"/>
+<path class="edge" d="M750,322 L330,322 L330,352"/>
+<path class="edge" d="M750,322 L1010,322 L1010,352"/>
+<text x="520" y="314" class="lab">m = 1</text>
+<text x="880" y="314" class="lab">m ≥ 2</text>
+
+<rect x="110" y="354" width="440" height="92" rx="10" fill="#e3f1e6" stroke="#5c9a6b" stroke-width="1.5"/>
+<text x="330" y="382" text-anchor="middle" class="t">Triangles — Theorem P</text>
+<text x="330" y="402" text-anchor="middle" class="s">Direct proof for every n: a triangle of</text>
+<text x="330" y="420" text-anchor="middle" class="s">pairwise coprime elements always exists</text>
+<text x="330" y="438" text-anchor="middle" class="m">mainConjectureAt_one</text>
+
+<rect x="690" y="354" width="640" height="92" rx="10" fill="#eef2f7" stroke="#8aa0bd" stroke-width="1.5"/>
+<text x="1010" y="382" text-anchor="middle" class="t">Step 2 · Measure the shape of A   (q = n/6)</text>
+<text x="1010" y="406" text-anchor="middle" class="s">κ = k/q,  k = #units in A  (x ≡ ±1 mod 6)</text>
+<text x="1010" y="428" text-anchor="middle" class="s">ρ_T = r/q,  r = #odd multiples of 3 missing from A;   μ = m/q</text>
+
+<!-- K / R / nonboundary -->
+<path class="edge" d="M1010,446 L1010,474"/>
+<path class="edge" d="M1010,474 L240,474 L240,504"/>
+<path class="edge" d="M1010,474 L700,474 L700,504"/>
+<path class="edge" d="M1010,474 L1180,474 L1180,504"/>
+<text x="250" y="496" class="lab">κ &gt; 2</text>
+<text x="710" y="496" class="lab">ρ_T &gt; 1</text>
+<text x="1190" y="496" class="lab">κ ≤ 2 and ρ_T ≤ 1</text>
+
+<rect x="40" y="506" width="400" height="104" rx="10" fill="#e3f1e6" stroke="#5c9a6b" stroke-width="1.5"/>
+<text x="240" y="534" text-anchor="middle" class="t">Case K — many units</text>
+<text x="240" y="558" text-anchor="middle" class="s">Units are coprime to almost everything;</text>
+<text x="240" y="578" text-anchor="middle" class="s">build C₂ₘ₊₁ explicitly (unconditional)</text>
+<text x="240" y="600" text-anchor="middle" class="m">caseK  (AsymBoundary.lean)</text>
+
+<rect x="480" y="506" width="440" height="104" rx="10" fill="#fdf1dc" stroke="#c99a3e" stroke-width="1.5"/>
+<text x="700" y="534" text-anchor="middle" class="t">Case R — many 3-multiples missing</text>
+<text x="700" y="558" text-anchor="middle" class="s">Transfer the instance to n′ = 6⌊n/6⌋+2,</text>
+<text x="700" y="578" text-anchor="middle" class="s">where it lands in the non-boundary case</text>
+<text x="700" y="600" text-anchor="middle" class="m">caseR  (reduction)</text>
+<path class="edge" d="M920,558 L957,558" style="stroke-dasharray:6 4"/>
+
+<rect x="960" y="506" width="440" height="104" rx="10" fill="#eef2f7" stroke="#8aa0bd" stroke-width="1.5"/>
+<text x="1180" y="534" text-anchor="middle" class="t">Non-boundary instances</text>
+<text x="1180" y="558" text-anchor="middle" class="s">Split by the size of n</text>
+<text x="1180" y="582" text-anchor="middle" class="m">nonBoundary_all  (MidMain.lean)</text>
+
+<!-- three ranges of n -->
+<path class="edge" d="M1180,610 L1180,660"/>
+<path class="edge" d="M1180,660 L250,660 L250,700"/>
+<path class="edge" d="M1180,660 L750,660 L750,700"/>
+<path class="edge" d="M1180,660 L1250,660 L1250,700"/>
+
+<text x="40" y="690" class="h">RANGE OF n</text>
+
+<!-- low -->
+<rect x="40" y="702" width="420" height="250" rx="12" fill="#e3f1e6" stroke="#5c9a6b" stroke-width="1.5"/>
+<text x="250" y="732" text-anchor="middle" class="t">Small n :  n ≤ 4800</text>
+<text x="250" y="756" text-anchor="middle" class="s">(Lean also proves n ≤ 10000 directly)</text>
+<text x="60" y="790" class="s">• n ≤ 53: search-tree certificates</text>
+<text x="60" y="815" class="s">• 54 ≤ n ≤ 4800: C(n) certificates —</text>
+<text x="76" y="837" class="s">a finite list of cycles per n, checked</text>
+<text x="76" y="859" class="s">by the kernel, plus a lifting lemma</text>
+<text x="60" y="884" class="s">• independent cross-check: n ≤ 84</text>
+<text x="250" y="918" text-anchor="middle" class="m">erdos883_upTo_4800 / _10000</text>
+<text x="250" y="938" text-anchor="middle" class="m">CnCerts, CnCertsX, UpToN53, CnLift</text>
+
+<!-- mid -->
+<rect x="490" y="702" width="520" height="250" rx="12" fill="#fdf1dc" stroke="#c99a3e" stroke-width="1.5"/>
+<text x="750" y="732" text-anchor="middle" class="t">Mid range :  4801 ≤ n &lt; 81578</text>
+<text x="750" y="756" text-anchor="middle" class="s">7 intervals  [4801, 6545, 10000, 16000, 25000, 33649, 50000, 81578)</text>
+<text x="510" y="790" class="s">In each interval, three regimes (next row), each</text>
+<text x="510" y="812" class="s">proved as   certificate  +  soundness theorem :</text>
+<text x="510" y="840" class="s">• certificate = finite inequality table,</text>
+<text x="526" y="862" class="s">checked by decide +kernel</text>
+<text x="510" y="887" class="s">• soundness = proof that the table implies the cycle</text>
+<text x="750" y="918" text-anchor="middle" class="m">MidCertsAll: midBoxCerts, midStripCerts, midSmallKCerts</text>
+<text x="750" y="938" text-anchor="middle" class="m">MidSound*: midBoxSound, midStripSound, midSmallKSound</text>
+
+<!-- asym -->
+<rect x="1040" y="702" width="420" height="250" rx="12" fill="#e8e3f4" stroke="#7d6bb0" stroke-width="1.5"/>
+<text x="1250" y="732" text-anchor="middle" class="t">Large n :  n ≥ 81578</text>
+<text x="1250" y="756" text-anchor="middle" class="s">Analytic model with explicit error terms</text>
+<text x="1060" y="790" class="s">• CRT atom counting, Rankin tail bounds</text>
+<text x="1060" y="815" class="s">• Cell Lemma, Shift Lemma, Uniform Lemma</text>
+<text x="1060" y="840" class="s">• Theorem Z2 tail beyond P₇ = 37,182,145</text>
+<text x="1060" y="865" class="s">• same three regimes, uniform in n</text>
+<text x="1060" y="887" class="s">   (plateaus of n share one certificate)</text>
+<text x="1250" y="918" text-anchor="middle" class="m">asymTop_of_remaining′</text>
+<text x="1250" y="938" text-anchor="middle" class="m">(AsymBoundary, AsymZ2*, AsymBox*)</text>
+
+<!-- regimes row -->
+<path class="edge" d="M750,952 L750,992"/>
+<path class="edge" d="M1250,952 L1250,972 L750,972"/>
+<path class="edge" d="M750,992 L250,992 L250,1024"/>
+<path class="edge" d="M750,992 L750,1024"/>
+<path class="edge" d="M750,992 L1250,992 L1250,1024"/>
+<text x="40" y="982" class="h">THE THREE REGIMES  (used in both the mid range and large n)</text>
+
+<rect x="40" y="1026" width="420" height="200" rx="12" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="250" y="1056" text-anchor="middle" class="t">① Small κ :  κ &lt; 1/20</text>
+<text x="60" y="1088" class="s">Few units in A, so A is close to the</text>
+<text x="60" y="1110" class="s">extremal set {2 | x or 3 | x}; the cycle is</text>
+<text x="60" y="1132" class="s">routed through the few extra elements.</text>
+<text x="250" y="1180" text-anchor="middle" class="m">RegimeSmallKappa  (n ≥ 81578)</text>
+<text x="250" y="1202" text-anchor="middle" class="m">midSmallKSound + midSmallKCerts</text>
+
+<rect x="490" y="1026" width="520" height="200" rx="12" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="750" y="1056" text-anchor="middle" class="t">② Strip boxes</text>
+<text x="510" y="1088" class="s">Cut the region 1/20 ≤ κ ≤ 2, ρ_T ≤ 1, μ ≤ 1 into</text>
+<text x="510" y="1110" class="s">boxes of side 1/20 in (κ, ρ_T, μ). The 19 boxes with</text>
+<text x="510" y="1132" class="s">ρ_T ≈ κ and μ ≈ 1 (the hardest, tight edge)</text>
+<text x="510" y="1154" class="s">get a dedicated argument (Theorem Z2 for large n).</text>
+<text x="750" y="1202" text-anchor="middle" class="m">RegimeStrip  ·  midStripSound + midStripCerts</text>
+
+<rect x="1040" y="1026" width="420" height="200" rx="12" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="1250" y="1056" text-anchor="middle" class="t">③ All other boxes</text>
+<text x="1060" y="1088" class="s">For each box: a certificate that the</text>
+<text x="1060" y="1110" class="s">model's worst case still leaves enough</text>
+<text x="1060" y="1132" class="s">edges to close C₂ₘ₊₁ (BoxSound shows</text>
+<text x="1060" y="1154" class="s">a passing certificate ⇒ the cycle).</text>
+<text x="1250" y="1180" text-anchor="middle" class="m">BoxCertificates + BoxSound</text>
+<text x="1250" y="1202" text-anchor="middle" class="m">midBoxCerts + midBoxSound</text>
+
+<!-- bottom: certificates and trust -->
+<path class="edge" d="M750,1226 L750,1262"/>
+<rect x="40" y="1264" width="1420" height="176" rx="12" fill="#f4f4f4" stroke="#999" stroke-width="1.5"/>
+<text x="750" y="1296" text-anchor="middle" class="t">How it is checked</text>
+<text x="70" y="1330" class="s">• Mathematical lemmas (Theorem P, Cases K/R, regime soundness, Cell/Shift/Rankin lemmas): ordinary Lean proofs.</text>
+<text x="70" y="1358" class="s">• Finite computations: ≈ 846 box-certificate modules (n ≥ 81578) and the 7 mid-range interval certificate sets,</text>
+<text x="86" y="1382" class="s">all evaluated by the Lean kernel with decide +kernel — no native_decide, no external program trusted.</text>
+<text x="70" y="1414" class="s">• #print axioms Erdos883.erdos883  ⇒  [propext, Classical.choice, Quot.sound]   — no sorry, no extra axioms.</text>
+
+<!-- assembly -->
+<rect x="250" y="1468" width="1000" height="140" rx="12" fill="#1f3a5f"/>
+<text x="750" y="1500" text-anchor="middle" class="t" style="fill:#fff">Assembly (Final.lean)</text>
+<text x="750" y="1530" text-anchor="middle" class="m" style="fill:#dfe7f2;font-size:14px">erdos883 := mainConjecture_of_certs  boxCertificates_holds</text>
+<text x="750" y="1552" text-anchor="middle" class="m" style="fill:#dfe7f2;font-size:14px">midBoxCerts  midStripCerts  midSmallKCerts</text>
+<text x="750" y="1586" text-anchor="middle" class="s" style="fill:#e8eef6">(all soundness / regime propositions are already theorems inside mainConjecture_of_certs)</text>
+<path class="edge" d="M750,1440 L750,1466"/>
+</svg>
+</body></html>
