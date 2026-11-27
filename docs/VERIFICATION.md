@@ -1,0 +1,16 @@
+# Independent verification of `Erdos883.erdos883 : MainConjecture` (2026-11-27)
+
+Three independent auditor agents checked the result. Their full reports are in agents/v8, v9 and v10, each as `REPORT.md`.
+
+| Question | Auditor | Result |
+|---|---|---|
+| Is the right problem proved? | V8 | Yes. The statement is exactly Erdős #883 Question 1 ("all odd cycles of length ≤ n/3+1"), for every n. No discrepancy was found. Question 2 (K(1,ℓ,ℓ), already solved by Sárközy in 1999) is not covered. |
+| Is the Lean proof trustworthy? | V9 | Yes. Axioms are only [propext, Classical.choice, Quot.sound], the build is up to date, and Mathlib is the genuine v4.36.0. 15,550 constants were re-checked in a fresh kernel environment, covering all non-certificate modules plus 53 sampled certificate modules, with 0 rejections. A negative control was rejected as expected. A second kernel (nanoda) passed a subset. |
+| Does the mathematics make sense? | V10 | Yes. Exhaustive search over every A of size f(n)+1 for n ≤ 50 found 0 counterexamples. A further 468k near-extremal sets for n ≤ 100 also found 0. The threshold is sharp, every case of n and m is covered, and nothing contradicts the literature. |
+
+## Open caveats
+- About 3,300 certificate modules were kernel-checked only by the original build, not re-checked independently.
+- The toolchain binary was not verified against an official release.
+- erdosproblems.com was unreachable from the sandbox. The problem text was taken from mirrors (google-deepmind/formal-conjectures and teorth/erdosproblems).
+- Stale comments remain in `Defs.lean`, `Main.lean` and `AsymBoxT10.lean`. Editing them would trigger a full rebuild, so they are left as is.
+- An independent human expert review is still recommended before any announcement.

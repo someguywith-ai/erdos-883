@@ -1,0 +1,27 @@
+imported in 4593 ms; modules: 7260; constants: 765392
+dependency closure of Erdos883.erdos883: 386808 constants
+AXIOM in closure: Quot.sound (unsafe=false) from Init.Prelude
+AXIOM in closure: Classical.choice (unsafe=false) from Init.Prelude
+AXIOM in closure: propext (unsafe=false) from Init.Core
+closure constants from Erdos883.* modules: 374956 in 3511 modules
+checked set S: 24 constants; base (unchecked) set: 386784 constants
+Quot re-added through kernel
+TAMPERED Erdos883.AsymBoxCert.C0.s01_00_0
+KERNEL REJECTED in module Erdos883.AsymBoxCertC0A01B0: while replaying declaration 'Erdos883.AsymBoxCert.C0.s01_00_0':
+(kernel) declaration type mismatch, 'Erdos883.AsymBoxCert.C0.s01_00_0' has type
+  Eq
+    (Erdos883.AsymBoxCert.segOK Erdos883.AsymBoxCert.KP0 81578 256 34 Erdos883.AsymBoxCert.TU0 Erdos883.AsymBoxCert.TT0
+      1 0 0
+      (List.cons (Prod.mk 50 (Prod.mk Erdos883.Asym.Box.Kind.TU (Prod.mk 4 Bool.false)))
+        (List.cons (Prod.mk 50 (Prod.mk Erdos883.Asym.Box.Kind.TU (Prod.mk 8 Bool.false)))
+          (List.cons (Prod.mk 50 (Prod.mk Erdos883.Asym.Box.Kind.TU (Prod.mk 8 Bool.false)))
+            (List.cons (Prod.mk 50 (Prod.mk Erdos883.Asym.Box.Kind.TU (Prod.mk 8 Bool.false)))
+              (List.cons (Prod.mk 50 (Prod.mk Erdos883.Asym.Box.Kind.TU (Prod.mk 8 Bool.false))) List.nil))))))
+    Bool.true
+but it is expected to have type
+  False
+
+real	1m38.467s
+user	1m30.417s
+sys	0m4.085s
+exit=1

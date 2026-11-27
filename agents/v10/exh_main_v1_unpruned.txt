@@ -1,0 +1,63 @@
+n=6 |A|=5 m<=1 classes=5 leaves=0 checks=7 dfsnodes=12 FAILS=0
+  time 0s
+n=7 |A|=5 m<=1 classes=6 leaves=3 checks=19 dfsnodes=30 FAILS=0
+  time 0s
+n=8 |A|=6 m<=1 classes=6 leaves=3 checks=25 dfsnodes=30 FAILS=0
+  time 0s
+n=9 |A|=7 m<=1 classes=6 leaves=1 checks=19 dfsnodes=30 FAILS=0
+  time 0s
+n=10 |A|=8 m<=1 classes=7 leaves=0 checks=19 dfsnodes=30 FAILS=0
+  time 0s
+n=11 |A|=8 m<=1 classes=8 leaves=1 checks=41 dfsnodes=63 FAILS=0
+  time 0s
+n=12 |A|=9 m<=2 classes=8 leaves=7 checks=173 dfsnodes=816 FAILS=0
+  time 0s
+n=13 |A|=9 m<=2 classes=9 leaves=18 checks=373 dfsnodes=2261 FAILS=0
+  time 0s
+n=14 |A|=10 m<=2 classes=10 leaves=0 checks=373 dfsnodes=2261 FAILS=0
+  time 0s
+n=15 |A|=11 m<=2 classes=11 leaves=0 checks=306 dfsnodes=2072 FAILS=0
+  time 0s
+n=16 |A|=12 m<=2 classes=11 leaves=0 checks=352 dfsnodes=2063 FAILS=0
+  time 0s
+n=17 |A|=12 m<=2 classes=12 leaves=1 checks=716 dfsnodes=5099 FAILS=0
+  time 0s
+n=18 |A|=13 m<=3 classes=12 leaves=66 checks=2126 dfsnodes=70587 FAILS=0
+  time 0s
+n=19 |A|=13 m<=3 classes=13 leaves=129 checks=4504 dfsnodes=166728 FAILS=0
+  time 0s
+n=20 |A|=14 m<=3 classes=13 leaves=129 checks=5864 dfsnodes=205881 FAILS=0
+  time 0s
+n=21 |A|=15 m<=3 classes=14 leaves=0 checks=5413 dfsnodes=203154 FAILS=0
+  time 0s
+n=22 |A|=16 m<=3 classes=15 leaves=0 checks=5413 dfsnodes=203154 FAILS=0
+  time 1s
+n=23 |A|=16 m<=3 classes=16 leaves=1 checks=10389 dfsnodes=428600 FAILS=0
+  time 0s
+n=24 |A|=17 m<=4 classes=16 leaves=246 checks=27331 dfsnodes=8189486 FAILS=0
+  time 0s
+n=25 |A|=17 m<=4 classes=16 leaves=283 checks=35585 dfsnodes=9385269 FAILS=0
+  time 0s
+n=26 |A|=18 m<=4 classes=17 leaves=0 checks=35585 dfsnodes=9385269 FAILS=0
+  time 0s
+n=27 |A|=19 m<=4 classes=17 leaves=0 checks=20861 dfsnodes=4182203 FAILS=0
+  time 0s
+n=28 |A|=20 m<=4 classes=17 leaves=0 checks=31788 dfsnodes=6413693 FAILS=0
+  time 0s
+n=29 |A|=20 m<=4 classes=18 leaves=1 checks=57706 dfsnodes=13854749 FAILS=0
+  time 1s
+n=30 |A|=21 m<=5 classes=19 leaves=167 checks=128990 dfsnodes=333094489 FAILS=0
+  time 5s
+n=31 |A|=21 m<=5 classes=20 leaves=2176 checks=253497 dfsnodes=920018253 FAILS=0
+  time 19s
+n=32 |A|=22 m<=5 classes=20 leaves=2176 checks=261910 dfsnodes=941744033 FAILS=0
+  time 19s
+n=33 |A|=23 m<=5 classes=21 leaves=838 checks=255627 dfsnodes=931776185 FAILS=0
+  time 17s
+n=34 |A|=24 m<=5 classes=22 leaves=0 checks=255627 dfsnodes=931776185 FAILS=0
+  time 19s
+n=35 |A|=24 m<=5 classes=23 leaves=952 checks=517660 dfsnodes=2540724500 FAILS=0
+  time 52s
+n=36 |A|=25 m<=6 classes=23 leaves=74870 checks=2384507 dfsnodes=35093675380 FAILS=0
+  time 782s
+n=37 run interrupted by auditor (to run adversarial first)

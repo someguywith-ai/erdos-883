@@ -130,3 +130,4 @@ S4 (agents/s4): independent from-scratch hitting-set search (hs.c) reproduces AL
 - 2026-11-27 10:13 UTC: check-in. Box certs 620 rc=0, 0 failures; watcher re-armed.
 - 2026-11-27 12:10 UTC: G5 DONE (870 rc=0). Final.lean built; Erdos883.erdos883 : MainConjecture, axioms standard. Explicit restatement also verified.
 - 2026-11-27 14:50 UTC: user asked for independent verification. Launched V8 (statement faithfulness vs erdosproblems.com/883), V9 (Lean trust/kernel audit of import closure), V10 (brute-force + case-coverage + literature sanity). Reports in agents/v8, v9, v10.
+- 2026-11-27 17:01 UTC: V8/V9/V10 audits complete, all positive; docs/VERIFICATION.md written.

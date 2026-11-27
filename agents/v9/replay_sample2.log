@@ -1,0 +1,42 @@
+imported in 4242 ms; modules: 7260; constants: 765392
+dependency closure of Erdos883.erdos883: 386808 constants
+AXIOM in closure: Quot.sound (unsafe=false) from Init.Prelude
+AXIOM in closure: Classical.choice (unsafe=false) from Init.Prelude
+AXIOM in closure: propext (unsafe=false) from Init.Core
+closure constants from Erdos883.* modules: 374956 in 3511 modules
+checked set S: 1452 constants; base (unchecked) set: 385356 constants
+Quot re-added through kernel
+OK Erdos883.CnCertsX.Q2921: 71 constants replayed in 26771 ms
+OK Erdos883.CnCertsX.Q3323: 74 constants replayed in 30453 ms
+OK Erdos883.CnCertsX.Q4793: 74 constants replayed in 38651 ms
+OK Erdos883.AsymBoxCertC0A13B1: 50 constants replayed in 204829 ms
+OK Erdos883.AsymBoxCertC1A04B0: 50 constants replayed in 259521 ms
+OK Erdos883.AsymBoxCertC1A31B3: 50 constants replayed in 120984 ms
+OK Erdos883.AsymBoxCertC2A03B0: 41 constants replayed in 207364 ms
+OK Erdos883.AsymBoxCertC2A16B3: 23 constants replayed in 68857 ms
+OK Erdos883.AsymBoxCertC2A35B2: 50 constants replayed in 112226 ms
+OK Erdos883.AsymBoxCertC3A12B2: 32 constants replayed in 122100 ms
+OK Erdos883.AsymBoxCertC4A07B1: 32 constants replayed in 136972 ms
+OK Erdos883.AsymBoxCertC4A14B2: 50 constants replayed in 187712 ms
+OK Erdos883.AsymBoxCertC4A15B3: 14 constants replayed in 31109 ms
+OK Erdos883.AsymBoxCertC4A34B2: 50 constants replayed in 106528 ms
+OK Erdos883.AsymBoxCertC4A38B0: 50 constants replayed in 107665 ms
+OK Erdos883.MidCerts.I04801A17: 17 constants replayed in 34135 ms
+OK Erdos883.MidCerts.I04801A19P1: 64 constants replayed in 127302 ms
+OK Erdos883.MidCerts.I06545A22P0: 64 constants replayed in 126443 ms
+OK Erdos883.MidCerts.I06545S15: 112 constants replayed in 166842 ms
+OK Erdos883.MidCerts.I10000A29: 33 constants replayed in 47745 ms
+OK Erdos883.MidCerts.I10000S07: 112 constants replayed in 150767 ms
+OK Erdos883.MidCerts.I16000A24P0: 64 constants replayed in 94065 ms
+OK Erdos883.MidCerts.I16000A38P0: 64 constants replayed in 89659 ms
+OK Erdos883.MidCerts.I33649A37: 33 constants replayed in 46768 ms
+OK Erdos883.MidCerts.I33649S08: 112 constants replayed in 196448 ms
+OK Erdos883.MidCerts.I50000A27: 33 constants replayed in 54448 ms
+OK Erdos883.MidCerts.I50000A37: 33 constants replayed in 50932 ms
+root in replayed env: Erdos883.erdos883; type identical: true
+DONE: 1452 constants replayed through the kernel; total 2968318 ms
+
+real	49m29.314s
+user	46m41.714s
+sys	1m24.573s
+exit=0
