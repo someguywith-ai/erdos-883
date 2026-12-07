@@ -8,7 +8,7 @@ import Erdos883.MidSoundK
 /-!
 # Erdős #883 conditional only on certificates (G4)
 
-NOT BUILT by G4: `MidFinal` imports `Main`/`CnMainX`, which the background builders are rebuilding.
+The certificates themselves are discharged in `Final.lean`.
 `MainConjecture` from the box certificates (`BoxCertificates`) and the three mid-range certificate
 propositions; every soundness / regime proposition is a theorem.
 -/

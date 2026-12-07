@@ -83,10 +83,10 @@
 
 \title{\bfseries Odd cycles in the coprime graph above the bipartite threshold\\[0.5em]
 \Large A complete argument for Erd\H{o}s Problem \#883, Question~1\\[0.7em]
-\large\mdseries Lean-verified for $n\le 4800$ and for triangles; computer-assisted hand proof for $n\ge 4801$\\[0.3em]
+\large\mdseries Fully formalised in Lean~4 + Mathlib: \texttt{Erdos883.erdos883}\\[0.3em]
 \large\mdseries\itshape Review-ready draft --- not yet independently refereed}
 \author{Erd\H{o}s \#883 working group\\[0.2em]
-\small (consolidated manuscript, agent W1; sources in \texttt{/home/user/erdos883})}
+\small (consolidated manuscript; Lean sources at \texttt{github.com/KartikSxna/erdos-883})}
 \date{23 November 2026}
 
 \begin{document}
@@ -114,11 +114,27 @@ The argument has three parts.
 
 \medskip
 \noindent
-\textbf{Status.} Parts (ii) and (iii) are \emph{not} machine-checked.
-Every lemma they use has been written out and audited by at least one agent other than its author, but all authors and auditors are AI agents working in one framework, and no human referee has read the argument.
-Where a source contains only a sketch, this text says so explicitly.
-The result should be regarded as a complete, computer-assisted proposal awaiting independent expert review, not as an established theorem.
+\textbf{Status.} When this text was written (23 November 2026), parts (ii) and (iii) were not machine-checked.
+They have since been formalised in full: the Lean theorem \texttt{Erdos883.erdos883} proves Question~1 for every $n$ (see the note below).
+No human referee has yet read either the argument or the formalisation.
 \end{abstract}
+
+\bigskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\textbf{Status note (December 2026).}
+After this manuscript was written (23 November 2026), the \emph{entire} argument was formalised.
+
+\smallskip
+The theorem \texttt{Erdos883.erdos883 : MainConjecture} in \texttt{lean/Erdos883/Final.lean} proves Question~1 for every $n$.
+It depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+All certificates are checked by the Lean kernel (\texttt{decide +kernel}).
+
+\smallskip
+Statements below such as ``not formalised'' or ``conditional'' describe the state on 23 November 2026 and are now superseded.
+The Lean development uses the split $n\le4800$ / $4801\le n<81{,}578$ / $n\ge81{,}578$.
+Where this text and the Lean code differ, the Lean code is authoritative.
+See \texttt{README.md} and \texttt{docs/VERIFICATION.md} in the repository.}}
+
 
 \vspace{1.2em}
 \begin{center}

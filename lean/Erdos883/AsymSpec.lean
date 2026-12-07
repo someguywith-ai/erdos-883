@@ -265,7 +265,7 @@ def InBox (n : ℕ) (A : Finset ℕ) (m ia ib ic : ℕ) : Prop :=
 
 /-- The five reference runs (P1 `full_*_M400.txt`, Q2 rerun; tail: L14 with `Ktail`): explicit-model box certificate at
 each plateau start, `M = 400` with per-box fallback `200, 100, 50`.
-**This is a pure computation** (not yet kernel-checked). -/
+**This is a pure computation**, kernel-checked in `AsymBoxCertAll.boxCertificates_holds`. -/
 def BoxCertificates : Prop :=
   ∀ p ∈ plateaus, Box.boxCertAt p.1 p.2.1 p.2.2.1 p.2.2.2 [400, 200, 100, 50]
 

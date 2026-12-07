@@ -17,29 +17,24 @@ All statements refer to the definitions in `Erdos883/Defs.lean`:
 every `A ⊆ [1,n]` with `|A| > f n`, and every `1 ≤ m ≤ n/6`, `A` contains an odd cycle `C_{2m+1}`
 in its coprime graph.
 
+**The full theorem is `Erdos883.erdos883 : MainConjecture` in `Erdos883/Final.lean`.**
+This file only collects the small-`n` and special-case theorems that the full proof uses.
+
 ## Proved here (no `sorry`, no `native_decide`, axioms `propext`, `Classical.choice`, `Quot.sound`)
 
-* `erdos883_upTo_4800`: the conjecture for every `n ≤ 4800` and every `m` (L11's checkpoint `Cn.mainConjectureUpTo_4800` in `CnMainX`: mode E up to 1800, then L12's `CnCheck4` interval certificates `CnCertsX/` for `1800 < n ≤ 4800`). `erdos883_upTo_600` and `erdos883_upTo_1700` are kept for reference.
-  This uses Theorem P for `m = 1`, the search-tree certificates for `n ≤ 53` (`UpToN53`), and,
-  for `54 ≤ n ≤ 600`, the kernel-checked `C(n)` certificates (`CnCerts/`) combined with the
-  lifting argument `CnLift` (`Cn.mainConjectureUpTo_600`).
-* `erdos883_upTo_84_independent`: the conjecture for `n ≤ 84`, proved by search-tree certificates
-  only (`UpToN84`). It is independent of the `C(n)` machinery and serves as a cross-check of
-  `erdos883_upTo_600` on `54 ≤ n ≤ 84`.
-* `erdos883_triangle`: the conjecture for `m = 1` (triangles) and every `n` (Theorem P).
-* `erdos883_proved`: the combined statement. For all `n`, `A`, `m` with `n ≤ 4800` or `m = 1`,
-  `A` contains `C_{2m+1}`.
-* `erdos883_of_supplies`: a **conditional** reduction. If the supply condition `Supplies A m`
-  holds for every `n`, every admissible `A` and every `1 ≤ m ≤ n/6`, then `MainConjecture` holds.
-  Lemma G is proved, not assumed (`Assembly.lemmaGStatement_holds`).
+* `erdos883_upTo_4800`, `erdos883_upTo_10000`: the conjecture for every `n ≤ 4800` (resp. `10000`)
+  and every `m`, by kernel-checked `C(n)` certificates (`CnCerts/`, `CnCertsX/`), the search-tree
+  certificates for `n ≤ 53` (`UpToN53`) and the lifting argument `CnLift`.
+  `erdos883_upTo_600` and `erdos883_upTo_1700` are kept for reference.
+* `erdos883_upTo_84_independent`: the conjecture for `n ≤ 84` by search-tree certificates only
+  (`UpToN84`), an independent cross-check.
+* `erdos883_triangle`: the case `m = 1` (triangles) for every `n` (Theorem P).
+* `erdos883_proved`: the combination of the two: `n ≤ 4800` or `m = 1`.
+* `erdos883_of_supplies`: an older conditional reduction, kept for reference; it is not used by
+  the final proof.
 
-## Not proved here
-
-* `MainConjecture` itself, i.e. the cases `n > 4800` with `m ≥ 2`.
-* `Supplies A m` for general `n`. The pool-count bounds (`Sieve`, `SieveW`, agent L4) and the
-  rank/list domination lemmas (`Domination`, agent L5) are proved abstractly. They are imported
-  here so that they are checked together, but they are **not** yet linked into an end-to-end
-  theorem. The external computation of `C(n)` for `4800 < n ≤ 140316` is not formalized.
+The cases `n > 4800`, `m ≥ 2` are handled by the mid-range (`Mid*`) and asymptotic (`Asym*`)
+developments and assembled in `MidFinal.lean`, `AsymBoxT10.lean` and `Final.lean`.
 -/
 
 namespace Erdos883

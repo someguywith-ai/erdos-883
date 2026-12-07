@@ -36,7 +36,7 @@ def HasTriangle (A : Finset ℕ) : Prop :=
   ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
     Nat.Coprime a b ∧ Nat.Coprime a c ∧ Nat.Coprime b c
 
-/-- **Erdős #883, question 1** (statement only, not proved here). -/
+/-- **Erdős #883, question 1.** Proved as `Erdos883.erdos883` in `Erdos883/Final.lean`. -/
 def MainConjecture : Prop :=
   ∀ n : ℕ, ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 n → f n < A.card →
     ∀ m : ℕ, 1 ≤ m → m ≤ n / 6 → HasCycle A (2 * m + 1)

@@ -1,6 +1,6 @@
 # Independent verification of `Erdos883.erdos883 : MainConjecture` (2026-11-27)
 
-Three independent auditor agents checked the result. Their full reports are in agents/v8, v9 and v10, each as `REPORT.md`.
+Three independent auditor agents checked the result. Their full reports are in `archive/agents/v8`, `archive/agents/v9` and `archive/agents/v10`, each as `REPORT.md`.
 
 | Question | Auditor | Result |
 |---|---|---|
@@ -12,5 +12,5 @@ Three independent auditor agents checked the result. Their full reports are in a
 - About 3,300 certificate modules were kernel-checked only by the original build, not re-checked independently.
 - The toolchain binary was not verified against an official release.
 - erdosproblems.com was unreachable from the sandbox. The problem text was taken from mirrors (google-deepmind/formal-conjectures and teorth/erdosproblems).
-- Stale comments remain in `Defs.lean`, `Main.lean` and `AsymBoxT10.lean`. Editing them would trigger a full rebuild, so they are left as is.
+- Some historical comments remain in the development. The most visible stale ones (in `Defs.lean`, `Main.lean`, `AsymBoxT10.lean`, `AsymSpec.lean`) have since been corrected (comment-only edits).
 - An independent human expert review is still recommended before any announcement.
