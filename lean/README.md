@@ -3,6 +3,7 @@
 **Main theorem:** `Erdos883.erdos883 : MainConjecture`, in `Erdos883/Final.lean`.
 **Definitions:** `Erdos883/Defs.lean`.
 **Fully unfolded restatement:** `Erdos883Explicit.lean`.
+**Formal Conjectures statement, verbatim:** `Erdos883/FormalConjectures883.lean` (`Erdos883.erdos_883.parts.i`).
 
 ```bash
 lake exe cache get

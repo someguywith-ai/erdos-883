@@ -10,7 +10,12 @@ Three independent auditor agents checked the result. Their full reports are in `
 
 ## Open caveats
 - About 3,300 certificate modules were kernel-checked only by the original build, not re-checked independently.
-- The toolchain binary was not verified against an official release.
+- ~~The toolchain binary was not verified against an official release.~~ **Resolved (2026-12-08).** The toolchain archive is byte-identical to the official Lean v4.36.0 release, and all 18,248 installed files match it. See `BUILD_EVIDENCE.md`.
 - erdosproblems.com was unreachable from the sandbox. The problem text was taken from mirrors (google-deepmind/formal-conjectures and teorth/erdosproblems).
 - Some historical comments remain in the development. The most visible stale ones (in `Defs.lean`, `Main.lean`, `AsymBoxT10.lean`, `AsymSpec.lean`) have since been corrected (comment-only edits).
 - An independent human expert review is still recommended before any announcement.
+
+## Update (2026-12-08)
+
+- **Formal Conjectures form.** `lean/Erdos883/FormalConjectures883.lean` states Formal Conjectures' `erdos_883.parts.i` verbatim, together with the definitions it uses, copied verbatim. It proves the statement from `Erdos883.erdos883`. Axioms: `[propext, Classical.choice, Quot.sound]`.
+- **An external review** ([erdosproblemaday.com](https://erdosproblemaday.com/submission/mjvtz9)) independently confirmed that the Lean statement is equivalent to Formal Conjectures' Question 1, and found no `sorry`, added axiom or `native_decide`. It recorded the result as **unverified**, because the reviewers did not rebuild the project.

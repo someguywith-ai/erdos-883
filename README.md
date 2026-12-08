@@ -1,7 +1,8 @@
 # Erdős Problem #883 (Question 1): a Lean 4 proof
 
-This repository contains a complete, machine-checked proof in Lean 4 with Mathlib of **Question 1 of
-[Erdős Problem #883](https://www.erdosproblems.com/883)**.
+This repository contains an independent formalization in Lean 4 with Mathlib of **Question 1 of
+[Erdős Problem #883](https://www.erdosproblems.com/883)**. It is a machine-checked proof claim and has **not been refereed**.
+Other people have made earlier claims on this question; see [Other claims](#other-claims-on-question-1).
 
 > **Theorem.** Let $f(n)=\lfloor n/2\rfloor+\lfloor n/3\rfloor-\lfloor n/6\rfloor$ be the number of integers
 > in $\{1,\dots,n\}$ that are divisible by 2 or 3.
@@ -40,6 +41,26 @@ These are Lean's three standard axioms. The proof uses no `sorry`, no `native_de
 
 For readers who do not want to trust the project's definitions,
 [`lean/Erdos883Explicit.lean`](lean/Erdos883Explicit.lean) restates the theorem with every definition unfolded. It mentions only Mathlib notions, and it is proved by `Erdos883.erdos883`.
+
+## The Formal Conjectures statement
+
+[`lean/Erdos883/FormalConjectures883.lean`](lean/Erdos883/FormalConjectures883.lean) states **`erdos_883.parts.i` verbatim**
+from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
+(`FormalConjectures/ErdosProblems/883.lean`). It copies verbatim the definitions that statement uses
+(`SimpleGraph.cycleLengths`, `SimpleGraph.oddCycleLengths`, `Erdos883.coprimeGraph`), and proves the statement from `Erdos883.erdos883`:
+
+```lean
+theorem erdos_883.parts.i :
+    ∀ (n : ℕ) (A : Finset ℕ),
+      A ⊆ Finset.Icc 1 n →
+      n / 2 + n / 3 - n / 6 < A.card →
+      ∀ l : ℕ, Odd l → 3 ≤ l → l ≤ n / 3 + 1 →
+        l ∈ (coprimeGraph.induce (A : Set ℕ)).oddCycleLengths
+-- 'Erdos883.erdos_883.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Formal Conjectures is pinned to Lean v4.33.1, while this project uses v4.36.0. So the theorem is checked here rather than inside
+that repository.
 
 ## How the proof works
 
@@ -95,6 +116,15 @@ A successful build prints:
 'Erdos883.erdos883' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
+To also check the Formal Conjectures form, run `lake build Erdos883.FormalConjectures883`.
+
+**Build evidence.** [`docs/BUILD_EVIDENCE.md`](docs/BUILD_EVIDENCE.md) records:
+- the toolchain hashes; the toolchain used is byte-identical to the official Lean v4.36.0 release;
+- the Mathlib commit;
+- the original build logs, which list every certificate module with its exit code, time and peak memory;
+- the final `lake build` log;
+- the exact, comment-only differences between the built tree and this repository.
+
 ## Independent verification
 
 Three separate audits were run after the proof was complete. Each auditor worked without access to the others' conclusions.
@@ -104,10 +134,23 @@ Full reports: [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
 - **Kernel replay.** 15,550 constants were re-checked through the kernel in a fresh environment with 0 rejections. They comprise every non-certificate module plus 53 random certificate modules. A deliberately falsified certificate was rejected. A second, independent kernel (nanoda) also passed the statement and a sample of certificates.
 - **Mathematics.** Exhaustive search for $n \le 50$ found no counterexample. So did 468k near-extremal sets for $n \le 100$. The case split covers every $n$ and $m$.
 
+## Other claims on Question 1
+
+This work was developed independently of the claims below. As far as we know, none of them, and not this one either, has been refereed:
+
+- **Donald Della Pietra (July 2026).** A proof claim with a Lean formalization: [donalddellapietra/erdos-883-proof](https://github.com/donalddellapietra/erdos-883-proof).
+- **Cecil Jentges (October 2026).** An all-n argument: [wizardscurtain/erdos-883-ordered-weight-proof](https://github.com/wizardscurtain/erdos-883-ordered-weight-proof).
+- **hamiltoneyeinc (2 December 2026).** A claimed Lean proof of the Formal Conjectures statement: [hamiltoneyeinc/erdos883-lean](https://github.com/hamiltoneyeinc/erdos883-lean) (Formal Conjectures pull request #9158).
+- **creelie/erdos-sar.** A Lean/Zenodo project, also recorded in our manuscript: [creelie/erdos-sar](https://github.com/creelie/erdos-sar).
+
+This project did not import or adapt code from any of them. During its literature check, one agent read the public README descriptions of `creelie/erdos-sar` and `wizardscurtain/erdos-883-ordered-weight-proof`, as recorded in `archive/agents/t4/REPORT.md`. The first three entries above are as listed in the [erdosproblemaday.com review](https://erdosproblemaday.com/submission/mjvtz9) of this repository.
+
 ## What is not covered
 
 - **Question 2 of #883** is not formalized here. It asks for complete tripartite $K(1,\ell,\ell)$ subgraphs, and Sárközy solved it in 1999.
-- **The manuscript has not been refereed.** The trust in the result rests on the Lean kernel check.
+- **No referee yet.** Neither the manuscript nor the formalization has been refereed. The trust in the result rests on the Lean kernel check.
+- **Partial independent re-check.** An independent kernel re-check covered every non-certificate module and 53 random certificate modules, but not
+  the remaining roughly 3,300 certificate modules. Those were checked by the original build, whose logs are published.
 
 ## How this was made
 
