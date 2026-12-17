@@ -61,10 +61,59 @@ The logs above come from a source tree that differs from this repository's `lean
 - **Axioms:** `'Erdos883.erdos_883.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - **Toolchain difference:** Formal Conjectures itself is pinned to Lean v4.33.1, while this project uses v4.36.0. So the file is checked in this project's environment, not inside the Formal Conjectures repository.
 
+## Public rebuild on GitHub Actions (2026-12-17)
+
+The workflow [`.github/workflows/rebuild.yml`](../.github/workflows/rebuild.yml) ("Full rebuild") rebuilt the whole project from source on GitHub-hosted runners.
+
+| Item | Value |
+|---|---|
+| Run | [50027755244](https://github.com/someguywith-ai/erdos-883/actions/runs/50027755244) |
+| Commit | `d271566fd5d5569907d3aa1f1dc6f247375ac920` |
+| Result | **success**: 42 of 42 jobs passed (base, 40 shards, final) |
+| What was rebuilt | All 4,716 Erdos883 modules, compiled and kernel-checked from source: 254 in the base job, 4,428 across the 40 shards, and 34 in the final job. Mathlib was taken from its official pre-built cache (`lake exe cache get`). |
+| Toolchain | `leanprover/lean4:v4.36.0`, installed by elan from `lean/lean-toolchain` |
+
+Timing (UTC):
+
+| Phase | Start → end | Duration |
+|---|---|---|
+| Base job | 10:07:00 → 10:37:38 | 31 min |
+| 40 shard jobs | 10:37:41 → 13:53:56 | 3 h 16 min overall; each shard took 19–72 min, mean 43 min |
+| Final job | 13:53:59 → 14:00:40 | 7 min |
+| Whole run | 10:07:00 → 14:00:40 | about 3 h 54 min |
+
+Key lines from the final job's log:
+
+```
+# Check every shard module is up to date
+All targets up-to-date (11603 jobs).
+
+# Build remaining top-level modules
+ℹ [11370/11376] Built Erdos883.Final (5.5s)
+⚠ [11372/11376] Built Erdos883.FormalConjectures883 (6.3s)
+Build completed successfully (11376 jobs).
+
+# Confirm whole project is up to date
+All targets up-to-date (11376 jobs).
+
+# Check axioms
+'Erdos883.erdos883' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos883.erdos_883.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM CHECK PASSED
+```
+
+The `⚠` on `FormalConjectures883` marks two warnings. Both say that the file imports Mathlib modules that are designed for Lean's module system. They do not affect the result.
+
+The full logs are on the run page while GitHub keeps them (90 days by default). The per-job build outputs were stored for only 3 days.
+
 ## What has not been independently re-checked
 
-Of roughly 3,500 modules in the proof's dependency closure, an independent kernel replay covered:
-- every non-certificate module;
-- 53 randomly sampled certificate modules.
+Every module has now been compiled and kernel-checked twice:
+- once by the original build, recorded in the logs above;
+- once in the public GitHub Actions run above, from a clean checkout.
 
-The remaining certificate modules (about 3,300) have been checked only by the original build's kernel run, as recorded in the logs above. A full independent rebuild costs several CPU-days. See the README for the commands.
+Earlier, an independent kernel replay had re-checked every non-certificate module and 53 randomly sampled certificate modules. A second kernel (nanoda) had also passed the statement and a sample of certificates.
+
+What remains:
+- **No outside rebuild yet.** The GitHub Actions rebuild used this project's own workflow and scripts, and Mathlib's pre-built cache. No one outside the project has yet repeated the rebuild. `bash lean/ci/rebuild.sh` does it with one command (see the README).
+- **No second-kernel check of all certificates.** The second kernel (nanoda) has checked only a sample of the certificate modules, not all of them.
