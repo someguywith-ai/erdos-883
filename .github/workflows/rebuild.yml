@@ -1,0 +1,183 @@
+# Full rebuild of the Lean formalization from source, split across GitHub-hosted runners.
+#
+#   base   : builds the 254 shared modules listed in lean/ci/base.txt
+#   shard  : 40 parallel jobs; each builds the modules in lean/ci/shards/NN.txt on top of the base
+#   final  : combines all outputs, builds the remaining top-level modules (including the
+#            Formal Conjectures statement), checks that nothing is out of date, and checks axioms.
+#
+# Mathlib is taken pre-built from its official cache (`lake exe cache get`). Every Erdos883
+# module is compiled and checked by the Lean kernel from source in this workflow.
+# Run it from the Actions tab ("Full rebuild" -> "Run workflow").
+
+name: Full rebuild
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ELAN_URL: https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL "$ELAN_URL" | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check partition
+        working-directory: lean
+        run: python3 ci/check_partition.py
+      - name: Fetch pre-built Mathlib
+        working-directory: lean
+        run: |
+          lake --version
+          lake exe cache get
+      - name: Build base modules
+        working-directory: lean
+        run: |
+          touch "$RUNNER_TEMP/marker"
+          sleep 1
+          lake build $(cat ci/base.txt)
+      - name: Pack outputs
+        working-directory: lean
+        run: |
+          find .lake/build -type f -newer "$RUNNER_TEMP/marker" > "$RUNNER_TEMP/files.txt"
+          wc -l < "$RUNNER_TEMP/files.txt"
+          tar --zstd -cf "$RUNNER_TEMP/base.tar.zst" -T "$RUNNER_TEMP/files.txt"
+          ls -lh "$RUNNER_TEMP/base.tar.zst"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-base
+          path: ${{ runner.temp }}/base.tar.zst
+          retention-days: 3
+          compression-level: 0
+
+  shard:
+    needs: base
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09",
+                "10", "11", "12", "13", "14", "15", "16", "17", "18", "19",
+                "20", "21", "22", "23", "24", "25", "26", "27", "28", "29",
+                "30", "31", "32", "33", "34", "35", "36", "37", "38", "39"]
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL "$ELAN_URL" | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pre-built Mathlib
+        working-directory: lean
+        run: lake exe cache get
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-base
+          path: ${{ runner.temp }}/in
+      - name: Unpack base
+        working-directory: lean
+        run: |
+          tar --zstd -xf "$RUNNER_TEMP/in/base.tar.zst"
+          rm -rf "$RUNNER_TEMP/in"
+          lake build --no-build $(cat ci/base.txt)
+      - name: Build shard ${{ matrix.shard }}
+        working-directory: lean
+        run: |
+          touch "$RUNNER_TEMP/marker"
+          sleep 1
+          lake build $(cat ci/shards/${{ matrix.shard }}.txt)
+      - name: Pack outputs
+        working-directory: lean
+        run: |
+          find .lake/build -type f -newer "$RUNNER_TEMP/marker" > "$RUNNER_TEMP/files.txt"
+          wc -l < "$RUNNER_TEMP/files.txt"
+          tar --zstd -cf "$RUNNER_TEMP/shard-${{ matrix.shard }}.tar.zst" -T "$RUNNER_TEMP/files.txt"
+          ls -lh "$RUNNER_TEMP/shard-${{ matrix.shard }}.tar.zst"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.tar.zst
+          retention-days: 3
+          compression-level: 0
+
+  final:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost /usr/local/share/powershell /usr/share/swift /usr/local/.ghcup
+          sudo docker image prune --all --force || true
+          df -h /
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL "$ELAN_URL" | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pre-built Mathlib
+        working-directory: lean
+        run: lake exe cache get
+      - name: Download base output
+        uses: actions/download-artifact@v4
+        with:
+          name: build-base
+          path: ${{ runner.temp }}/in
+      - name: Unpack base
+        working-directory: lean
+        run: |
+          tar --zstd -xf "$RUNNER_TEMP/in/base.tar.zst"
+          rm -rf "$RUNNER_TEMP/in"
+      - name: Download shard outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: build-shard-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/in
+      - name: Unpack shard outputs
+        working-directory: lean
+        run: |
+          ls "$RUNNER_TEMP/in" | wc -l
+          for f in "$RUNNER_TEMP"/in/shard-*.tar.zst; do
+            tar --zstd -xf "$f"
+            rm -f "$f"
+          done
+          df -h /
+      - name: Check every shard module is up to date
+        working-directory: lean
+        run: lake build --no-build $(cat ci/base.txt ci/shards/*.txt)
+      - name: Build remaining top-level modules
+        working-directory: lean
+        run: lake build 2>&1 | tee build.log
+      - name: Confirm whole project is up to date
+        working-directory: lean
+        run: lake build --no-build 2>&1 | tail -n 3
+      - name: Check axioms
+        working-directory: lean
+        run: bash ci/check_axioms.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-build-log
+          path: lean/build.log
